@@ -1,0 +1,320 @@
+Bisulfite Genome Indexer version v0.25.1 (last modified: 19 May 2022)
+
+Total number of conversions performed:
+C->T:	523955890
+G->A:	524279703
+Bismark Genome Preparation - Step III: Launching the Bowtie 2 indexer
+Settings:
+  Output files: "BS_GA.*.bt2"
+  Line rate: 6 (line is 64 bytes)
+  Lines per side: 1 (side is 64 bytes)
+  Offset rate: 4 (one in 16)
+  FTable chars: 10
+  Strings: unpacked
+  Max bucket size: default
+  Max bucket size, sqrt multiplier: default
+  Max bucket size, len divisor: 4
+  Difference-cover sample period: 1024
+  Endianness: little
+  Actual local endianness: little
+  Sanity checking: disabled
+  Assertions: disabled
+  Random seed: 0
+  Sizeofs: void*:8, int:4, long:8, size_t:8
+Input files DNA, FASTA:
+  genome_mfa.GA_conversion.fa
+Building a SMALL index
+Reading reference sizes
+Settings:
+  Output files: "BS_CT.*.bt2"
+  Line rate: 6 (line is 64 bytes)
+  Lines per side: 1 (side is 64 bytes)
+  Offset rate: 4 (one in 16)
+  FTable chars: 10
+  Strings: unpacked
+  Max bucket size: default
+  Max bucket size, sqrt multiplier: default
+  Max bucket size, len divisor: 4
+  Difference-cover sample period: 1024
+  Endianness: little
+  Actual local endianness: little
+  Sanity checking: disabled
+  Assertions: disabled
+  Random seed: 0
+  Sizeofs: void*:8, int:4, long:8, size_t:8
+Input files DNA, FASTA:
+  genome_mfa.CT_conversion.fa
+Building a SMALL index
+Reading reference sizes
+  Time reading reference sizes: 00:00:12
+Calculating joined length
+Writing header
+Reserving space for joined string
+Joining reference sequences
+  Time reading reference sizes: 00:00:12
+Calculating joined length
+Writing header
+Reserving space for joined string
+Joining reference sequences
+  Time to join reference sequences: 00:00:12
+bmax according to bmaxDivN setting: 628129978
+Using parameters --bmax 471097484 --dcv 1024
+  Doing ahead-of-time memory usage test
+  Time to join reference sequences: 00:00:12
+bmax according to bmaxDivN setting: 628129978
+Using parameters --bmax 471097484 --dcv 1024
+  Doing ahead-of-time memory usage test
+  Passed!  Constructing with these parameters: --bmax 471097484 --dcv 1024
+Constructing suffix-array element generator
+Building DifferenceCoverSample
+  Building sPrime
+  Passed!  Constructing with these parameters: --bmax 471097484 --dcv 1024
+Constructing suffix-array element generator
+Building DifferenceCoverSample
+  Building sPrime
+  Building sPrimeOrder
+  Building sPrimeOrder
+  V-Sorting samples
+  V-Sorting samples
+  V-Sorting samples time: 00:01:01
+  Allocating rank array
+  Ranking v-sort output
+  V-Sorting samples time: 00:01:02
+  Allocating rank array
+  Ranking v-sort output
+  Ranking v-sort output time: 00:00:17
+  Invoking Larsson-Sadakane on ranks
+  Ranking v-sort output time: 00:00:17
+  Invoking Larsson-Sadakane on ranks
+  Invoking Larsson-Sadakane on ranks time: 00:00:27
+  Sanity-checking and returning
+Building samples
+Reserving space for 12 sample suffixes
+Generating random suffixes
+QSorting 12 sample offsets, eliminating duplicates
+QSorting sample offsets, eliminating duplicates time: 00:00:00
+Multikey QSorting 12 samples
+  (Using difference cover)
+  Multikey QSorting samples time: 00:00:00
+Calculating bucket sizes
+  Invoking Larsson-Sadakane on ranks time: 00:00:27
+  Sanity-checking and returning
+Building samples
+Reserving space for 12 sample suffixes
+Generating random suffixes
+QSorting 12 sample offsets, eliminating duplicates
+QSorting sample offsets, eliminating duplicates time: 00:00:00
+Multikey QSorting 12 samples
+  (Using difference cover)
+  Multikey QSorting samples time: 00:00:00
+Calculating bucket sizes
+Splitting and merging
+  Splitting and merging time: 00:00:00
+Avg bucket size: 3.58931e+08 (target: 471097483)
+Converting suffix-array elements to index image
+Allocating ftab, absorbFtab
+Entering Ebwt loop
+Getting block 1 of 7
+  Reserving size (471097484) for bucket 1
+  Calculating Z arrays for bucket 1
+  Entering block accumulator loop for bucket 1:
+  bucket 1: 10%
+Splitting and merging
+  Splitting and merging time: 00:00:00
+Split 1, merged 6; iterating...
+  bucket 1: 20%
+  bucket 1: 30%
+  bucket 1: 40%
+  bucket 1: 50%
+  bucket 1: 60%
+  bucket 1: 70%
+  bucket 1: 80%
+  bucket 1: 90%
+  bucket 1: 100%
+  Sorting block of length 386556565 for bucket 1
+  (Using difference cover)
+Splitting and merging
+  Splitting and merging time: 00:00:00
+Avg bucket size: 3.14065e+08 (target: 471097483)
+Converting suffix-array elements to index image
+Allocating ftab, absorbFtab
+Entering Ebwt loop
+Getting block 1 of 8
+  Reserving size (471097484) for bucket 1
+  Calculating Z arrays for bucket 1
+  Entering block accumulator loop for bucket 1:
+  bucket 1: 10%
+  bucket 1: 20%
+  bucket 1: 30%
+  bucket 1: 40%
+  bucket 1: 50%
+  bucket 1: 60%
+  bucket 1: 70%
+  bucket 1: 80%
+  bucket 1: 90%
+  bucket 1: 100%
+  Sorting block of length 402814384 for bucket 1
+  (Using difference cover)
+  Sorting block time: 00:02:57
+Returning block of 386556566 for bucket 1
+Getting block 2 of 7
+  Reserving size (471097484) for bucket 2
+  Calculating Z arrays for bucket 2
+  Entering block accumulator loop for bucket 2:
+  bucket 2: 10%
+  bucket 2: 20%
+  bucket 2: 30%
+  bucket 2: 40%
+  bucket 2: 50%
+  bucket 2: 60%
+  bucket 2: 70%
+  bucket 2: 80%
+  bucket 2: 90%
+  bucket 2: 100%
+  Sorting block of length 436326376 for bucket 2
+  (Using difference cover)
+  Sorting block time: 00:03:09
+Returning block of 402814385 for bucket 1
+Getting block 2 of 8
+  Reserving size (471097484) for bucket 2
+  Calculating Z arrays for bucket 2
+  Entering block accumulator loop for bucket 2:
+  bucket 2: 10%
+  bucket 2: 20%
+  bucket 2: 30%
+  bucket 2: 40%
+  bucket 2: 50%
+  bucket 2: 60%
+  bucket 2: 70%
+  bucket 2: 80%
+  bucket 2: 90%
+  bucket 2: 100%
+  Sorting block of length 253252000 for bucket 2
+  (Using difference cover)
+  Sorting block time: 00:03:24
+Returning block of 436326377 for bucket 2
+  Sorting block time: 00:01:57
+Returning block of 253252001 for bucket 2
+Getting block 3 of 7
+  Reserving size (471097484) for bucket 3
+  Calculating Z arrays for bucket 3
+  Entering block accumulator loop for bucket 3:
+Getting block 3 of 8
+  Reserving size (471097484) for bucket 3
+  Calculating Z arrays for bucket 3
+  Entering block accumulator loop for bucket 3:
+  bucket 3: 10%
+  bucket 3: 10%
+  bucket 3: 20%
+  bucket 3: 20%
+  bucket 3: 30%
+  bucket 3: 30%
+  bucket 3: 40%
+  bucket 3: 40%
+  bucket 3: 50%
+  bucket 3: 50%
+  bucket 3: 60%
+  bucket 3: 60%
+  bucket 3: 70%
+  bucket 3: 70%
+  bucket 3: 80%
+  bucket 3: 80%
+  bucket 3: 90%
+  bucket 3: 90%
+  bucket 3: 100%
+  Sorting block of length 445779569 for bucket 3
+  (Using difference cover)
+  bucket 3: 100%
+  Sorting block of length 424986789 for bucket 3
+  (Using difference cover)
+  Sorting block time: 00:03:22
+Returning block of 424986790 for bucket 3
+  Sorting block time: 00:03:42
+Returning block of 445779570 for bucket 3
+Getting block 4 of 8
+  Reserving size (471097484) for bucket 4
+  Calculating Z arrays for bucket 4
+  Entering block accumulator loop for bucket 4:
+  bucket 4: 10%
+  bucket 4: 20%
+  bucket 4: 30%
+  bucket 4: 40%
+Getting block 4 of 7
+  Reserving size (471097484) for bucket 4
+  Calculating Z arrays for bucket 4
+  Entering block accumulator loop for bucket 4:
+  bucket 4: 50%
+  bucket 4: 10%
+  bucket 4: 60%
+  bucket 4: 20%
+  bucket 4: 70%
+  bucket 4: 30%
+  bucket 4: 80%
+  bucket 4: 40%
+  bucket 4: 90%
+  bucket 4: 50%
+  bucket 4: 100%
+  Sorting block of length 370103298 for bucket 4
+  (Using difference cover)
+  bucket 4: 60%
+  bucket 4: 70%
+  bucket 4: 80%
+  bucket 4: 90%
+  bucket 4: 100%
+  Sorting block of length 293620513 for bucket 4
+  (Using difference cover)
+  Sorting block time: 00:02:18
+Returning block of 293620514 for bucket 4
+  Sorting block time: 00:02:53
+Returning block of 370103299 for bucket 4
+Getting block 5 of 7
+  Reserving size (471097484) for bucket 5
+  Calculating Z arrays for bucket 5
+  Entering block accumulator loop for bucket 5:
+  bucket 5: 10%
+  bucket 5: 20%
+Getting block 5 of 8
+  Reserving size (471097484) for bucket 5
+  Calculating Z arrays for bucket 5
+  Entering block accumulator loop for bucket 5:
+  bucket 5: 30%
+  bucket 5: 10%
+  bucket 5: 40%
+  bucket 5: 20%
+  bucket 5: 50%
+  bucket 5: 30%
+  bucket 5: 60%
+  bucket 5: 40%
+  bucket 5: 70%
+  bucket 5: 50%
+  bucket 5: 80%
+  bucket 5: 60%
+  bucket 5: 90%
+  bucket 5: 70%
+  bucket 5: 100%
+  Sorting block of length 447813385 for bucket 5
+  (Using difference cover)
+  bucket 5: 80%
+  bucket 5: 90%
+  bucket 5: 100%
+  Sorting block of length 371656618 for bucket 5
+  (Using difference cover)
+  Sorting block time: 00:02:53
+Returning block of 371656619 for bucket 5
+Getting block 6 of 8
+  Reserving size (471097484) for bucket 6
+  Calculating Z arrays for bucket 6
+  Entering block accumulator loop for bucket 6:
+  Sorting block time: 00:03:37
+Returning block of 447813386 for bucket 5
+  bucket 6: 10%
+  bucket 6: 20%
+  bucket 6: 30%
+  bucket 6: 40%
+  bucket 6: 50%
+  bucket 6: 60%
+Getting block 6 of 7
+  Reserving size (471097484) for bucket 6
+  Calculating Z arrays for bucket 6
+  Entering block accumulator loop for bucket 6:
+  bucket 6: 70%

@@ -10,8 +10,8 @@
 
 set -euo pipefail
 
-conda activate /myriadfs/home/ucbt021/Scratch/conda_envs/wgbs # try mamba if doesn't work
-module load bowtie2/2.2.5
+source ~/Scratch/miniforge3/etc/profile.d/conda.sh
+conda activate /myriadfs/home/ucbt021/Scratch/conda_envs/wgbs
 
 REFDIR=/acfs/users/ucbt021/porpoise_data/reference
 GENOME_FA_GZ=${REFDIR}/GCF_963924675.1_mPhoPho1.1_genomic.fna.gz
