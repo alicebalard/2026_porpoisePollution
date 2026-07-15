@@ -1,0 +1,11 @@
+name: wgbs
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  - bismark
+  - bowtie2
+  - samtools
+  - fastqc
+  - multiqc
+  - pigz
