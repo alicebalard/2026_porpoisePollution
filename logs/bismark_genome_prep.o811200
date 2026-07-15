@@ -318,3 +318,20 @@ Getting block 6 of 7
   Calculating Z arrays for bucket 6
   Entering block accumulator loop for bucket 6:
   bucket 6: 70%
+  bucket 6: 10%
+  bucket 6: 80%
+  bucket 6: 20%
+  bucket 6: 90%
+  bucket 6: 30%
+  bucket 6: 100%
+  Sorting block of length 140374168 for bucket 6
+  (Using difference cover)
+  bucket 6: 40%
+  bucket 6: 50%
+  bucket 6: 60%
+  bucket 6: 70%
+  bucket 6: 80%
+  bucket 6: 90%
+  bucket 6: 100%
+  Sorting block of length 207984030 for bucket 6
+  (Using difference cover)
