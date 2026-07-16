@@ -24,9 +24,11 @@ zcat "$GENOME_FA_GZ" > "$WORKDIR/genome.fa"
 
 bismark_genome_preparation --bowtie2 "$WORKDIR"
 
-# Copy the finished index back to permanent storage - everything in
-# $TMPDIR disappears when the job ends
-mkdir -p "${REFDIR}/bismark_genome"
-cp -r "$WORKDIR"/* "${REFDIR}/bismark_genome/"
+# Copy the finished index back to permanent storage - Scratch, not ACFS
+# (ACFS is read-only from compute nodes; only the login node can write there)
+INDEX_DEST=/home/ucbt021/Scratch/porpoise_data/reference/bismark_genome
+mkdir -p "$INDEX_DEST"
+cp -r "$WORKDIR"/* "$INDEX_DEST/"
 
-echo "Done. Bisulfite_Genome index copied to ${REFDIR}/bismark_genome/Bisulfite_Genome/"
+echo "Done. Bisulfite_Genome index copied to ${INDEX_DEST}/Bisulfite_Genome/"
+echo "To do: move Bisulfite_Genome index from ${INDEX_DEST}/Bisulfite_Genome/ to ${REFDIR}/bismark_genome/Bisulfite_Genome/ outside of the job"
