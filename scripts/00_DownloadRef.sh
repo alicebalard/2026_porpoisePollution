@@ -1,6 +1,10 @@
 #!/bin/bash
 
-cd /acfs/users/ucbt021/porpoise_data/reference
+REFDIR=/myriadfs/home/ucbt021/Scratch/porpoise_data/reference
+
+mkdir -p $REFDIR
+
+cd $REFDIR
 
 BASE=https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/963/924/675/GCF_963924675.1_mPhoPho1.1
 
@@ -14,3 +18,6 @@ wget ${BASE}/md5checksums.txt                                   # for verifying 
 grep -E "GCF_963924675.1_mPhoPho1.1_genomic.fna.gz|GCF_963924675.1_mPhoPho1.1_genomic.gff.gz|GCF_963924675.1-RS_2024_06_gene_ontology.gaf.gz" md5checksums.txt | md5sum -c -
 
 ## all OK
+
+## rename for bismark
+mv GCF_963924675.1_mPhoPho1.1_genomic.fna.gz GCF_963924675.1_mPhoPho1.1_genomic.fa.gz
