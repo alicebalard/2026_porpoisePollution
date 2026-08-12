@@ -26,25 +26,26 @@
 ###############
 
 ## Nextflow's own footprint is small — it just orchestrates and submits each pipeline step as its own SGE job via the sge executor already configured in ucl_myriad.config. The standard way to run it is as a persistent process on the login node (not as an SGE job itself), since compute nodes typically lack the outbound internet access needed to pull the pipeline code and containers the first time
+GENOME="/myriadfs/home/ucbt021/Scratch/porpoise_data/reference/GCF_963924675.1_mPhoPho1.1_genomic.fa"
+OUTDIR="/myriadfs/home/ucbt021/Scratch/porpoise_data/methylseq_out_24G"
 
-GENOME="/myriadfs/home/ucbt021/Scratch/porpoise_data/reference/GCF_963924675.1_mPhoPho1.1_genomic.fa.gz"
-OUTDIR="/myriadfs/home/ucbt021/Scratch/porpoise_data/methylseq_out"
+mkdir -p $OUTDIR
 
 module load java/temurin-17/17.0.2_8
 module load apptainer
 
 export NXF_SYNTAX_PARSER=v1   # methylseq 2.6.0's nextflow.config predates Nextflow's new strict (v2) config parser
 
-## Test: works!
-## nextflow run nf-core/methylseq -r 2.6.0 -profile test,ucl_myriad --outdir $OUTDIR
+# -c for extra config to avoid error
 
 ## Launch
-nextflow run nf-core/methylseq -r 2.6.0 \
+nextflow run nf-core/methylseq -r 4.2.0 \
 	 -profile ucl_myriad \
-	 --email alice.cam.balard@gmail.com \
+	 -c /myriadfs/home/ucbt021/bin/customNextflow_24C.config \
 	 --input ~/Scratch/2026_porpoisePollution/samplesheet.csv \
 	 --fasta $GENOME \
 	 --em_seq \
 	 --save_reference \
 	 --outdir $OUTDIR \
 	 -resume
+

@@ -2,3 +2,6 @@ logs
 gitignore/
 scripts/.nextflow*
 scripts/prev/
+scripts/work/
+samplesheet.csv
+scripts/.sendmail_tmp.html

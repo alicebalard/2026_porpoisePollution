@@ -21,3 +21,6 @@ grep -E "GCF_963924675.1_mPhoPho1.1_genomic.fna.gz|GCF_963924675.1_mPhoPho1.1_ge
 
 ## rename for bismark
 mv GCF_963924675.1_mPhoPho1.1_genomic.fna.gz GCF_963924675.1_mPhoPho1.1_genomic.fa.gz
+
+## unzip for Nextflow
+gunzip -k /myriadfs/home/ucbt021/Scratch/porpoise_data/reference/GCF_963924675.1_mPhoPho1.1_genomic.fa.gz
