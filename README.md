@@ -1,6 +1,9 @@
 # 2026_porpoisePollution
 Collaboration with Rosie Williams ZSL on impact of pollution on DNA methylation (EM-seq)
 
+![Phocoena phocoena. Credit: Ecomare/Salko de Wolf Den Hoorn Texel](https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Ecomare_-_bruinvis_Berend_%28berend3%29.jpg/1280px-Ecomare_-_bruinvis_Berend_%28berend3%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail)
+*Phocoena phocoena*. Credit: Ecomare/Salko de Wolf Den Hoorn Texel
+ 
 ## Load reference genome:
 ./00_DownloadRef.sh 
 
