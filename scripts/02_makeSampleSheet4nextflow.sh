@@ -3,7 +3,7 @@
 # and the raw FASTQ directory tree. One row per lane per sample — the pipeline
 # concatenates rows sharing the same `sample` value automatically.
 #
-# Usage: ./01_makeSampleSheet4nextflow.sh
+# Usage: ./02_makeSampleSheet4nextflow.sh
 
 set -euo pipefail
 
