@@ -5,7 +5,7 @@ library(here)
 library(cowplot)
 
 # ---- Config ----
-cov_dir <- here("gitignore/coverageFiles/destrandedCov/")
+cov_dir <- here("gitignore/coverageFiles/destrandedCov/") ## on myriad: /myriadfs/home/ucbt021/Scratch/porpoise_data/destrandedCov/
 out_file <- here("dataOut/figures/cpg_coverage_per_sample.pdf")
 excluded_samples <- c("S5", "S11", "S14")   # low-quality samples, excluded from the "in all samples" stats below
 
