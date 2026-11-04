@@ -2,9 +2,9 @@
 # Plain network I/O - run directly on the login node.
 # For a long batch, run inside tmux so it survives a dropped connection:
 #   tmux new -s dl
-#   ./02_download_batch.sh 1 2 3
+#   ./01_download_batch.sh 1 2 3
 #
-# Usage: ./02_download_batch.sh <sample_number> [<sample_number> ...]
+# Usage: ./01_download_batch.sh <sample_number> [<sample_number> ...]
 
 set -euo pipefail
 
