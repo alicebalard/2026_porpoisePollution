@@ -51,9 +51,9 @@ suppressPackageStartupMessages({
 set.seed(1234)
 
 ## -- Paths ----
-cov_dir    <- here("gitignore/coverageFiles/destrandedCov/")
+cov_dir    <- "/myriadfs/home/ucbt021/Scratch/porpoise_data/destrandedCov/"
 meta_file  <- here("dataIn/Table1_sample_metadataFINAL.xlsx")
-asm_report <- here("dataIn/GCF_963924675.1_mPhoPho1.1_assembly_report.txt")
+asm_report <- "/myriadfs/home/ucbt021/Scratch/porpoise_data/reference/GCF_963924675.1_mPhoPho1.1_assembly_report.txt"
 out_dir    <- here("dataOut/dmrseq")
 cache_dir  <- here("gitignore/cache")          # gitignored: big, regenerable
 dir.create(out_dir,   recursive = TRUE, showWarnings = FALSE)

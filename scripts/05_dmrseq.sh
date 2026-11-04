@@ -21,6 +21,8 @@
 
 PROJ="/myriadfs/home/ucbt021/Scratch/2026_porpoisePollution"
 
+module unload gcc-libs
+module unload mpi
 module load r/recommended
 
 ## NSLOTS is set by SGE from -pe smp above; R02_dmrseq.R reads it to size its
