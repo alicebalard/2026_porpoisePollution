@@ -129,6 +129,25 @@ cached_bsseq <- function(name, expr, refresh = FALSE) {
   HDF5Array::loadHDF5SummarizedExperiment(dir = d)
 }
 
+## Guard against dmrseq's grep-substring covariate matching.
+check_covariate <- function(x, pd) {
+  hits <- grep(x, colnames(pd), value = TRUE)
+  if (length(hits) != 1) {
+    stop("Covariate '", x, "' matches ", length(hits),
+         " pData columns: ", paste(hits, collapse = ", "),
+         ". dmrseq matches by substring, so it must be unique.")
+  }
+  invisible(TRUE)
+}## Guard against dmrseq's grep-substring covariate matching.
+check_covariate <- function(x, pd) {
+  hits <- grep(x, colnames(pd), value = TRUE)
+  if (length(hits) != 1) {
+    stop("Covariate '", x, "' matches ", length(hits),
+         " pData columns: ", paste(hits, collapse = ", "),
+         ". dmrseq matches by substring, so it must be unique.")
+  }
+  invisible(TRUE)
+}
 
 ## -----------------------------------------------------------------------------
 ## 1. METADATA
@@ -206,6 +225,14 @@ coldata <- as.data.frame(metadata[, c("sample", "CSIPRefNumber", "PCB",
                                       "PCBConcentration", "logPCB",
                                       "AgeGroup", "Year", "Latitude",
                                       "Longitude", "CauseOfDeath")])
+
+## dmrseq matches testCovariate against pData() column names with grep(),
+## i.e. by SUBSTRING. "PCB" therefore also matches "PCBConcentration" and
+## "logPCB", and dmrseq aborts with "matches more than one column".
+## Rename the concentration columns so that "PCB" is unique.
+names(coldata)[names(coldata) == "PCBConcentration"] <- "conc"
+names(coldata)[names(coldata) == "logPCB"]           <- "log_conc"
+
 rownames(coldata) <- paste0("S", metadata$sample)
 
 message("\n--- Files ---")
@@ -312,6 +339,18 @@ if (REALIZE_IN_MEMORY) {
   message("Realising assays in memory...")
   assays(bs_filt) <- lapply(assays(bs_filt), as.matrix)
 }
+
+## The cache stores colData as it was when the object was built. Re-attach
+## the freshly built coldata so that metadata edits -- renamed columns,
+## corrected values, new factor levels -- take effect without rebuilding
+## the (expensive) HDF5 cache.
+m <- match(as.character(pData(bs_filt)$sample),
+           as.character(coldata$sample))
+stopifnot(!anyNA(m), length(m) == ncol(bs_filt))
+pData(bs_filt) <- S4Vectors::DataFrame(coldata[m, , drop = FALSE])
+
+check_covariate("PCB", pData(bs_filt))
+check_covariate("AgeGroup", pData(bs_filt))
 
 ## PILOT: cut down to one chromosome for a timing run. Flagged loudly because
 ## the resulting q-values must not be reported.
@@ -483,7 +522,7 @@ if (RUN_SENSITIVITY) {
   regions_cont <- cached_rds("dmrseq_regions_logPCB", {
     dmrseq::dmrseq(
       bs              = bs_filt,
-      testCovariate   = "logPCB",
+      testCovariate   = "log_conc",
       adjustCovariate = "AgeGroup",
       cutoff          = dmr_cutoff,
       minNumRegion    = min_num_region,
