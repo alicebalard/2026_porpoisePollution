@@ -20,7 +20,7 @@
 ## therefore live in shell variables rather than inline.
 ## ===========================================================================
 
-#$ -l h_rt=1:00:00 ##48:00:00
+#$ -l h_rt=24:00:00
 #$ -l mem=8G              # per core => 8G x 12 = 96G total
 #$ -pe smp 12             # dmrseq parallelises over chromosomes
 #$ -l tmpfs=50G
