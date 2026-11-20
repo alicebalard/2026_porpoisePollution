@@ -1,42 +1,49 @@
 #!/bin/bash -l
 ## ===========================================================================
-## 06_downstream.sh -- run R03 (global methylation) and R04 (promoter edgeR)
-##
-## Both scripts reuse the bs_filt cache built by R02_dmrseq.R, so neither
-## re-reads the coverage files. Much lighter than the dmrseq job: no
-## permutations, a handful of sweeps over the count matrices.
+## 05_run_R02_dss.sh -- submit R02_dss.R on Myriad
 ##
 ## Usage:
-##   qsub 06_downstream.sh
+##   qsub 05_run_R02_dss.sh         # primary analysis only
+##   qsub -v DSS_PERM=5 05_run_R02_dss.sh    # plus the permutation FDR
+##
+## Run the primary analysis first. It prints how long the model fit took,
+## and each permutation costs about the same again -- so 5 permutations
+## means roughly 6x the primary runtime. The model fit is cached, so the
+## second submission skips straight to the permutations.
+##
+## Use -v (one variable) and never -V (the whole login environment), which
+## would carry a loaded R into the job and break the module swap below.
 ##
 ## FORMATTING: lines kept under ~75 characters. A long `Rscript -e '...'`
 ## line gets hard-wrapped when pasted, which splits the quoted R code and
 ## breaks the shell parse.
 ## ===========================================================================
 
-## 2 h is generous: expect ~15-40 min in total, most of it summing read
-## counts over promoter windows in R04.
-#$ -l h_rt=2:00:00
-#$ -l mem=16G
-#$ -pe smp 4
-#$ -l tmpfs=20G
-#$ -N methyl_downstream
+#$ -l h_rt=24:00:00
+#$ -l mem=8G
+#$ -pe smp 8
+#$ -l tmpfs=50G
+#$ -N dss
 #$ -wd /home/ucbt021/Scratch/workspace
 
+## Fail loudly. Without this a missing interpreter still lets the script
+## reach its final echo and exit 0 -- the job looks like it succeeded.
 set -euo pipefail
 
 PROJ="/myriadfs/home/ucbt021/Scratch/2026_porpoisePollution"
 
-## Pin the R version: R_LIBS_USER is version-specific, so the personal
-## library holding dmrseq/edgeR is only visible to the R it was built under.
+## Pin the R version. R_LIBS_USER is version-specific, so the personal
+## library holding DSS is only visible to the R it was installed under.
 R_MODULE="r/4.2.0-openblas/gnu-10.2.0"
 
 ## ---------------------------------------------------------------------------
 ## R environment
 ## ---------------------------------------------------------------------------
-## Myriad's default module set is Intel-based and contains no R. Swap the
-## Intel toolchain for the GNU one R is built against. Safe only from a clean
-## default set -- never submit with `qsub -V`.
+## Myriad's default module set is Intel-based and contains no R. Loading R
+## means first swapping the Intel toolchain for the GNU one it is built
+## against. Safe only from a clean default set -- hence never `qsub -V`, and
+## hence the explicit check below, because `module load` returns 0 even when
+## it puts nothing on PATH.
 
 echo "--- Modules at job start ---"
 module list 2>&1 || true
@@ -45,7 +52,7 @@ module -f unload compilers mpi gcc-libs
 module load "$R_MODULE"
 
 ## ---------------------------------------------------------------------------
-## Pre-flight checks
+## Pre-flight checks -- seconds now instead of an hour wasted later
 ## ---------------------------------------------------------------------------
 
 if ! command -v Rscript >/dev/null 2>&1; then
@@ -57,12 +64,9 @@ fi
 echo "--- R ---"
 echo "Using: $(command -v Rscript)"
 
-## edgeR and rtracklayer are new dependencies for R04. Check them here
-## rather than discovering a missing package after R03 has run.
 PKG_CHECK='
-pkgs <- c("dmrseq", "bsseq", "HDF5Array", "DelayedMatrixStats",
-          "readxl", "here", "data.table", "ggplot2",
-          "edgeR", "rtracklayer")
+pkgs <- c("DSS", "bsseq", "HDF5Array", "DelayedMatrixStats",
+          "readxl", "here", "data.table", "ggplot2")
 for (p in pkgs) {
   if (!requireNamespace(p, quietly = TRUE)) stop("missing package: ", p)
   cat(p, as.character(packageVersion(p)), "\n")
@@ -70,13 +74,12 @@ for (p in pkgs) {
 '
 if ! Rscript -e "$PKG_CHECK"; then
     echo "ERROR: required R packages missing." >&2
-    echo 'Install with:' >&2
-    echo '  BiocManager::install(c("edgeR","rtracklayer"))' >&2
+    echo 'Install with: BiocManager::install("DSS")' >&2
     exit 1
 fi
 
-## here() anchor: without it, here() resolves to the working directory and
-## every path in the scripts points somewhere unintended.
+## here() needs an anchor, or it resolves to the working directory and every
+## project path in the script points somewhere unintended.
 if [ ! -f "$PROJ/.here" ]; then
     RPROJ=$(find "$PROJ" -maxdepth 1 -name '*.Rproj' -print -quit)
     if [ -z "$RPROJ" ]; then
@@ -86,27 +89,22 @@ if [ ! -f "$PROJ/.here" ]; then
     fi
 fi
 
-## The bs_filt cache must already exist -- these scripts do not build it.
-if [ ! -d "$PROJ/gitignore/cache/bs_filt" ]; then
-    echo "ERROR: no bs_filt cache in $PROJ/gitignore/cache/" >&2
-    echo "Run R02_dmrseq.R first." >&2
-    exit 1
-fi
-
 ## ---------------------------------------------------------------------------
 ## Run
 ## ---------------------------------------------------------------------------
 
+## HDF5 locking is unreliable on networked filesystems.
 export HDF5_USE_FILE_LOCKING=FALSE
+
+## DSS is single-threaded; stop OpenBLAS spawning threads underneath it,
+## which only adds contention on a shared node.
 export OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 
+echo "--- Permutations: ${DSS_PERM:-0} ---"
+
 cd "$PROJ"
 
-echo "=== R03: global methylation ==="
-Rscript scripts/R03_globalMethylation.R
-
-echo "=== R04: promoter-level edgeR ==="
-Rscript scripts/R04_promoterEdgeR.R
+Rscript scripts/R02_dss.R
 
 echo "Finished at $(date)"

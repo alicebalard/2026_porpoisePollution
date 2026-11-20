@@ -1,0 +1,53 @@
+R version 4.2.0 (2022-04-22)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Red Hat Enterprise Linux
+
+Matrix products: default
+BLAS/LAPACK: /myriadfs/shared/ucl/apps/openblas/0.3.13-serial/gnu-10.2.0/lib/libopenblas-r0.3.13.so
+
+locale:
+ [1] LC_CTYPE=en_GB.UTF-8       LC_NUMERIC=C              
+ [3] LC_TIME=en_GB.UTF-8        LC_COLLATE=en_GB.UTF-8    
+ [5] LC_MONETARY=en_GB.UTF-8    LC_MESSAGES=en_GB.UTF-8   
+ [7] LC_PAPER=en_GB.UTF-8       LC_NAME=C                 
+ [9] LC_ADDRESS=C               LC_TELEPHONE=C            
+[11] LC_MEASUREMENT=en_GB.UTF-8 LC_IDENTIFICATION=C       
+
+attached base packages:
+[1] stats4    stats     graphics  grDevices utils     datasets  methods  
+[8] base     
+
+other attached packages:
+ [1] ggplot2_3.3.6               DelayedMatrixStats_1.18.0  
+ [3] HDF5Array_1.24.0            rhdf5_2.40.0               
+ [5] DelayedArray_0.22.0         Matrix_1.5-3               
+ [7] bsseq_1.32.0                SummarizedExperiment_1.26.1
+ [9] Biobase_2.56.0              MatrixGenerics_1.8.0       
+[11] matrixStats_0.62.0          GenomicRanges_1.48.0       
+[13] GenomeInfoDb_1.32.2         IRanges_2.30.0             
+[15] S4Vectors_0.34.0            BiocGenerics_0.42.0        
+[17] data.table_1.14.2           readxl_1.4.0               
+[19] here_1.0.2                 
+
+loaded via a namespace (and not attached):
+ [1] Rcpp_1.0.9               locfit_1.5-9.5           lattice_0.20-45         
+ [4] Rsamtools_2.12.0         Biostrings_2.64.0        gtools_3.9.2.1          
+ [7] digest_0.6.29            assertthat_0.2.1         rprojroot_2.1.1         
+[10] utf8_1.2.2               R6_2.5.1                 cellranger_1.1.0        
+[13] pillar_1.7.0             sparseMatrixStats_1.8.0  zlibbioc_1.42.0         
+[16] rlang_1.0.2              R.utils_2.11.0           R.oo_1.24.0             
+[19] labeling_0.4.2           BiocParallel_1.30.2      RCurl_1.98-1.6          
+[22] munsell_0.5.0            compiler_4.2.0           rtracklayer_1.56.1      
+[25] pkgconfig_2.0.3          tidyselect_1.1.2         tibble_3.1.7            
+[28] GenomeInfoDbData_1.2.8   XML_3.99-0.9             fansi_1.0.3             
+[31] permute_0.9-7            withr_2.5.0              crayon_1.5.1            
+[34] dplyr_1.0.9              GenomicAlignments_1.32.0 rhdf5filters_1.8.0      
+[37] bitops_1.0-7             R.methodsS3_1.8.1        grid_4.2.0              
+[40] DBI_1.1.2                gtable_0.3.0             lifecycle_1.0.1         
+[43] magrittr_2.0.3           scales_1.2.0             cli_3.6.0               
+[46] farver_2.1.0             XVector_0.36.0           limma_3.52.1            
+[49] generics_0.1.2           ellipsis_0.3.2           vctrs_0.4.1             
+[52] Rhdf5lib_1.18.2          rjson_0.2.21             restfulr_0.0.13         
+[55] tools_4.2.0              BSgenome_1.64.0          glue_1.6.2              
+[58] purrr_0.3.4              parallel_4.2.0           yaml_2.3.5              
+[61] colorspace_2.0-3         BiocIO_1.6.0            
