@@ -1,0 +1,104 @@
+Warning messages:
+1: replacing previous import ‘matrixStats::rowMedians’ by ‘Biobase::rowMedians’ when loading ‘DSS’ 
+2: replacing previous import ‘matrixStats::anyMissing’ by ‘Biobase::anyMissing’ when loading ‘DSS’ 
+
+======================================================================
+PART 1: structure of the cached object
+======================================================================
+dim(bs0): 26333203 x 22
+colnames(bs0): S1, S2, S3, S4, S7, S8, S9, S12, S13, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27
+sampleNames(bs0): S1, S2, S3, S4, S7, S8, S9, S12, S13, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27
+
+colData columns: sample, CSIPRefNumber, PCB, conc, log_conc, AgeGroup, Year, Latitude, Longitude, CauseOfDeath
+nrow(pData): 22
+rownames(pData): S1, S2, S3, S4, S7, S8, S9, S12, S13, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27
+
+Is PCB present and non-NULL in the cache?
+  pData(bs0)$PCB class : factor
+  pData(bs0)$PCB length: 22
+  values: high, low, high, low, high, high, high, low, low, high, high, low, low, low, low, high, high, high, low, low, high, high
+
+Assay structure:
+  assay 'M': class DelayedMatrix, dim 26333203 x 22
+    colnames: S1, S2, S3, S4, S7, S8, S9, S12, S13, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27
+    rownames: NULL
+  assay 'Cov': class DelayedMatrix, dim 26333203 x 22
+    colnames: S1, S2, S3, S4, S7, S8, S9, S12, S13, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27
+    rownames: NULL
+
+granges: length 26333203, names NULL
+
+======================================================================
+PART 2: sample table
+======================================================================
+nrow(pd): 22
+rownames(pd): S1, S2, S3, S4, S7, S8, S9, S12, S13, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27
+pd$PCB: high, low, high, low, high, high, high, low, low, high, high, low, low, low, low, high, high, high, low, low, high, high
+any NA in m? FALSE
+
+======================================================================
+PART 3: in-memory construction -- 50k CpG subset
+======================================================================
+Subset: 50000 x 22
+
+[A] assay(bs, 'M') <- as.matrix(...)  (in place, per assay)
+  -> SUCCESS
+     dim: 50000 x 22
+     assay class: matrix
+     pData columns: sample, CSIPRefNumber, PCB, PCBConcentration, Year, Latitude, Longitude, Sex, Length, AgeGroup, Age, CauseOfDeath
+     pData$PCB length: 22
+     pData usable by DSS: TRUE
+
+[B1] BSseq(gr, M, Cov, pData) with colnames set on M/Cov
+  -> FAILED: invalid rownames length
+
+[B2] BSseq(gr, M, Cov, pData) with dimnames stripped
+  -> FAILED: invalid class “SummarizedExperiment” object: 
+    nb of cols in 'assay' (22) must equal nb of rows in 'colData' (0)
+
+[B3] BSseq(gr, M, Cov, sampleNames) then pData() <- pd
+  -> SUCCESS
+     dim: 50000 x 22
+     assay class: matrix
+     pData columns: sample, CSIPRefNumber, PCB, PCBConcentration, Year, Latitude, Longitude, Sex, Length, AgeGroup, Age, CauseOfDeath
+     pData$PCB length: 22
+     pData usable by DSS: TRUE
+
+[C] leave HDF5-backed, only re-attach pData
+  -> SUCCESS
+     dim: 50000 x 22
+     assay class: DelayedMatrix
+     pData columns: sample, CSIPRefNumber, PCB, PCBConcentration, Year, Latitude, Longitude, Sex, Length, AgeGroup, Age, CauseOfDeath
+     pData$PCB length: 22
+     pData usable by DSS: TRUE
+
+======================================================================
+PART 4: DSS fit on each surviving object
+======================================================================
+design_df: 22 rows, columns PCB, AgeGroup
+
+[A] DMLfit.multiFactor ...
+Fitting DML model for CpG site:   -> SUCCESS in 10.3 secs
+     coefficients: (Intercept), PCBhigh, AgeGroupjuvenile
+     test rows: 50000, non-NA p-values: 50000
+
+[B3] DMLfit.multiFactor ...
+Fitting DML model for CpG site:   -> SUCCESS in 8.2 secs
+     coefficients: (Intercept), PCBhigh, AgeGroupjuvenile
+     test rows: 50000, non-NA p-values: 50000
+
+[C] DMLfit.multiFactor ...
+Fitting DML model for CpG site:   -> SUCCESS in 10.8 secs
+     coefficients: (Intercept), PCBhigh, AgeGroupjuvenile
+     test rows: 50000, non-NA p-values: 50000
+
+======================================================================
+PART 5: smoothing check
+======================================================================
+Testing smoothing on option A
+Fitting DML model for CpG site:   -> SUCCESS in 7.6 secs
+  50k CpGs smoothed in the above; x527 for the genome gives a rough runtime estimate
+
+======================================================================
+DONE -- send diagnose.log
+======================================================================
