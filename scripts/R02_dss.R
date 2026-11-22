@@ -82,6 +82,17 @@ smoothing_span  <- 500
 ## defensible if you measure what it lets through.
 p_threshold <- 1e-3
 
+## NEW -- thresholds to calibrate in section 8. The expensive part of a
+## permutation is the model fit; once fitted, calling callDMR at additional
+## thresholds costs nothing. So one permutation run calibrates all of these,
+## and the operating point can be chosen with a false-discovery estimate in
+## hand instead of guessed beforehand.
+##
+## This is not threshold-shopping PROVIDED the whole table is reported. The
+## list is fixed here, before the permutations run, and every row goes in the
+## paper -- not just the row that looks best.
+p_thresholds <- c(1e-3, 1e-4, 1e-5)
+
 ## A region needs at least this many CpGs and this many base pairs.
 ## 3 CpGs is permissive by design: short regions are noisier but are the ones
 ## a 5-CpG minimum makes permanently invisible.
@@ -201,7 +212,17 @@ if (dir.exists(h5_filt)) {
 ## correction take effect without rebuilding the cache.
 m <- match(as.character(pData(bs)$sample), as.character(metadata$sample))
 stopifnot(!anyNA(m), length(m) == ncol(bs))
-pData(bs) <- S4Vectors::DataFrame(as.data.frame(metadata)[m, , drop = FALSE])
+
+## REMOVE -- pData must be attached AFTER the assays are realised in
+## section 3, not before. See the note there.
+# pData(bs) <- S4Vectors::DataFrame(as.data.frame(metadata)[m, , drop = FALSE])
+
+## NEW -- hold the sample table in `pd`, in BSseq column order. Section 3
+## attaches it to the object, and everything downstream (the design, the group
+## means, the plots) reads it from here, so sample order has one source of
+## truth.
+pd <- as.data.frame(metadata)[m, , drop = FALSE]
+rownames(pd) <- paste0("S", pd$sample)
 
 message("Data: ", format(nrow(bs), big.mark = ","), " CpGs x ",
         ncol(bs), " samples")
@@ -213,8 +234,27 @@ message("Data: ", format(nrow(bs), big.mark = ","), " CpGs x ",
 ## pass re-reads from disk and the fit becomes impractically slow. Two integer
 ## matrices of 26M x 22 are roughly 4.5 GB, which the job requests comfortably.
 
+## REMOVE -- replacing the WHOLE assays list resets colData to zero rows.
+## The object still reports 22 columns, so nothing complains here; the damage
+## only surfaces later, as pData(bs)$PCB returning NULL, a zero-row design,
+## and DSS reporting "Dimension of data and design don't match".
+# message("\nRealising count matrices in memory...")
+# assays(bs) <- lapply(assays(bs), as.matrix)
+
+## NEW -- replace the assays ONE AT A TIME instead. `assay(x, name) <- value`
+## is the single-assay setter and leaves rowRanges and colData untouched.
+## pData is then attached afterwards. This exact order was confirmed to work
+## end to end (construction, DMLfit, DMLtest, smoothing) on a 50k subset.
 message("\nRealising count matrices in memory...")
-assays(bs) <- lapply(assays(bs), as.matrix)
+assay(bs, "M")   <- as.matrix(assay(bs, "M"))
+assay(bs, "Cov") <- as.matrix(assay(bs, "Cov"))
+
+pData(bs) <- S4Vectors::DataFrame(pd)
+
+invisible(gc())
+
+message("In memory: ", format(nrow(bs), big.mark = ","), " CpGs x ",
+        ncol(bs), " samples; assay class ", class(assay(bs, "M"))[1])
 
 ## -----------------------------------------------------------------------------
 ## 4. FIT THE MODEL
@@ -224,10 +264,26 @@ assays(bs) <- lapply(assays(bs), as.matrix)
 ## The design is a plain data.frame whose rows are in the same order as the
 ## samples in `bs`; the formula refers to its columns.
 
+## REMOVE -- read the design out of the object.
+# design_df <- data.frame(
+#   PCB      = pData(bs)$PCB,
+#   AgeGroup = pData(bs)$AgeGroup
+# )
+
+## NEW -- build the design from `pd`, the same table attached to the object,
+## so the two cannot disagree even if the object is restructured again.
 design_df <- data.frame(
-  PCB      = pData(bs)$PCB,
-  AgeGroup = pData(bs)$AgeGroup
+  PCB      = pd$PCB,
+  AgeGroup = pd$AgeGroup
 )
+
+## NEW -- DSS's first action is to compare these two numbers, and its error
+## message says only that they differ. Print them, and the design itself, so
+## that any future mismatch is readable straight from the log.
+message("\n--- Design handed to DSS ---")
+message("design rows: ", nrow(design_df), "   BSseq columns: ", ncol(bs))
+str(design_df)
+stopifnot(nrow(design_df) == ncol(bs))
 
 message("\n--- Fitting DSS model (smoothing = ", use_smoothing, ") ---")
 t0 <- Sys.time()
@@ -267,10 +323,25 @@ if (!coef_name %in% colnames(DMLfit$X)) {
 ## nuisance covariate, not a result (reporting covariate coefficients from an
 ## exposure model is the "Table 2 fallacy", Westreich & Greenland 2013).
 
-dmlTest <- DSS::DMLtest.multiFactor(DMLfit, coef = coef_name)
+## REMOVE -- recomputed on every rerun.
+# dmlTest <- DSS::DMLtest.multiFactor(DMLfit, coef = coef_name)
+#
+# ## Drop the few CpGs where the model failed to converge.
+# dmlTest <- dmlTest[!is.na(dmlTest$pvals), ]
 
-## Drop the few CpGs where the model failed to converge.
-dmlTest <- dmlTest[!is.na(dmlTest$pvals), ]
+## NEW -- cache the CpG-level test as well as the fit. callDMR settings are
+## the part you will want to vary, and with both cached a rerun takes a few
+## minutes instead of the best part of an hour.
+test_file <- file.path(cache_dir, "dss_dmlTest.rds")
+if (file.exists(test_file)) {
+  message("[cache] hit: dss_dmlTest")
+  dmlTest <- readRDS(test_file)
+} else {
+  dmlTest <- DSS::DMLtest.multiFactor(DMLfit, coef = coef_name)
+  ## Drop the few CpGs where the model failed to converge.
+  dmlTest <- dmlTest[!is.na(dmlTest$pvals), ]
+  saveRDS(dmlTest, test_file)
+}
 
 message("\n--- CpG-level results ---")
 message("CpGs tested        : ", format(nrow(dmlTest), big.mark = ","))
@@ -285,8 +356,14 @@ message("Smallest FDR       : ", signif(min(dmlTest$fdrs, na.rm = TRUE), 3))
 ## chance expectation printed beside it, the CpG-level signal is at noise
 ## level and any regions called below are mostly clustering of noise. If it is
 ## several-fold above, there is real enrichment to go after.
+##
+## NOTE: smoothing correlates neighbouring CpGs, so these tests are not
+## independent and the "chance expectation" beside each count is not a strict
+## null. Treat it as a direction check (is there inflation or not?) rather
+## than a calibration. The permutation check in section 8 is the real one.
 
-saveRDS(dmlTest, file.path(cache_dir, "dss_dmlTest.rds"))
+## REMOVE -- dmlTest is now saved inside the cache block above.
+# saveRDS(dmlTest, file.path(cache_dir, "dss_dmlTest.rds"))
 
 
 ## -----------------------------------------------------------------------------
@@ -300,10 +377,21 @@ saveRDS(dmlTest, file.path(cache_dir, "dss_dmlTest.rds"))
 
 message("\n--- Calling DMRs (p < ", p_threshold, ") ---")
 
+## REMOVE -- DSS calls this argument `minCG`, not `minCpG`; the mismatch
+## gave "unused argument (minCpG = min_cpg)". The `nCG` column in the output
+## is the giveaway.
+# dmrs <- DSS::callDMR(dmlTest,
+#                      p.threshold = p_threshold,
+#                      minlen      = min_len,
+#                      minCpG      = min_cpg,
+#                      dis.merge   = dis_merge,
+#                      pct.sig     = pct_sig)
+
+## NEW
 dmrs <- DSS::callDMR(dmlTest,
                      p.threshold = p_threshold,
                      minlen      = min_len,
-                     minCpG      = min_cpg,
+                     minCG       = min_cpg,
                      dis.merge   = dis_merge,
                      pct.sig     = pct_sig)
 
@@ -336,9 +424,17 @@ dmr_gr <- GenomicRanges::GRanges(
 region_meth <- bsseq::getMeth(bs, regions = dmr_gr,
                               type = "raw", what = "perRegion")
 region_meth <- as.matrix(region_meth)
-colnames(region_meth) <- paste0("S", pData(bs)$sample)
 
-is_high <- pData(bs)$PCB == "high"
+## REMOVE -- these two read the sample table back out of the object. They
+## would work now, but going through `pd` keeps one source of truth.
+# colnames(region_meth) <- paste0("S", pData(bs)$sample)
+#
+# is_high <- pData(bs)$PCB == "high"
+
+## NEW
+colnames(region_meth) <- rownames(pd)
+
+is_high <- pd$PCB == "high"
 
 dmrs$meth_low_pct  <- 100 * rowMeans(region_meth[, !is_high, drop = FALSE],
                                      na.rm = TRUE)
@@ -415,14 +511,30 @@ if (n_perm > 0) {
 
   message("\n--- Permutation check: ", n_perm, " permutations ---")
 
-  perm_file <- file.path(cache_dir,
-                         paste0("dss_perm_", n_perm, "_p", p_threshold, ".rds"))
+  ## NEW -- count regions at every threshold in p_thresholds, not just the
+  ## primary one. One helper, used for both the observed data and each
+  ## permutation, so the two can never be counted differently.
+  count_regions <- function(test_tab, p) {
+    d <- DSS::callDMR(test_tab, p.threshold = p, minlen = min_len,
+                      minCG = min_cpg, dis.merge = dis_merge,
+                      pct.sig = pct_sig)
+    if (is.null(d)) 0L else nrow(d)
+  }
 
-  n_null <- if (file.exists(perm_file)) {
+  ## Observed counts: cheap, dmlTest is already in hand.
+  obs_counts <- vapply(p_thresholds, function(p) count_regions(dmlTest, p),
+                       integer(1))
+  message("Observed regions by threshold: ",
+          paste(p_thresholds, obs_counts, sep = " -> ", collapse = ",  "))
+
+  perm_file <- file.path(cache_dir, paste0("dss_perm_", n_perm, ".rds"))
+
+  null_mat <- if (file.exists(perm_file)) {
     message("[cache] hit: permutations")
     readRDS(perm_file)
   } else {
-    counts <- integer(n_perm)
+    mat <- matrix(0L, nrow = n_perm, ncol = length(p_thresholds),
+                  dimnames = list(NULL, format(p_thresholds, scientific = TRUE)))
     for (i in seq_len(n_perm)) {
       message("  permutation ", i, " of ", n_perm)
 
@@ -440,44 +552,57 @@ if (n_perm > 0) {
       test_i <- DSS::DMLtest.multiFactor(fit_i, coef = coef_name)
       test_i <- test_i[!is.na(test_i$pvals), ]
 
-      dmr_i <- DSS::callDMR(test_i, p.threshold = p_threshold,
-                            minlen = min_len, minCpG = min_cpg,
-                            dis.merge = dis_merge, pct.sig = pct_sig)
+      ## minCG, not minCpG (same fix as section 6).
+      mat[i, ] <- vapply(p_thresholds, function(p) count_regions(test_i, p),
+                         integer(1))
+      message("    regions under permutation: ",
+              paste(mat[i, ], collapse = ", "))
 
-      counts[i] <- if (is.null(dmr_i)) 0L else nrow(dmr_i)
-      message("    regions under permutation: ", counts[i])
-      rm(fit_i, test_i, dmr_i); gc()
+      rm(fit_i, test_i); gc()
     }
-    saveRDS(counts, perm_file)
-    counts
+    saveRDS(mat, perm_file)
+    mat
   }
 
-  emp_fdr <- mean(n_null) / nrow(dmrs)
+  ## Empirical FDR at each threshold: expected regions under no effect,
+  ## divided by regions actually found.
+  null_mean <- colMeans(null_mat)
+  emp_fdr   <- ifelse(obs_counts > 0, null_mean / obs_counts, NA_real_)
 
-  message("\n--- Calibration ---")
-  message("Observed regions       : ", nrow(dmrs))
-  message("Permuted regions       : ",
-          paste(n_null, collapse = ", "),
-          "  (mean ", round(mean(n_null), 1), ")")
-  message("Empirical FDR estimate : ", round(emp_fdr, 3))
-  if (emp_fdr > 0.5) {
-    message("  >>> At this threshold most candidates are noise. Tighten ",
-            "p_threshold, or report this as a null result. <<<")
+  calib <- data.frame(p_threshold   = p_thresholds,
+                      observed      = obs_counts,
+                      null_mean     = round(null_mean, 1),
+                      null_min      = apply(null_mat, 2, min),
+                      null_max      = apply(null_mat, 2, max),
+                      empirical_fdr = round(emp_fdr, 3))
+
+  message("\n--- Calibration (", n_perm, " permutations) ---")
+  print(calib, row.names = FALSE)
+  message("\nprimary threshold in use: ", p_threshold,
+          "  -> empirical FDR ",
+          round(emp_fdr[match(p_threshold, p_thresholds)], 3))
+  message("Report the whole table, not only the row you use.")
+
+  if (all(is.na(emp_fdr)) || min(emp_fdr, na.rm = TRUE) > 0.5) {
+    message("\n  >>> Every threshold gives an FDR above 0.5: the candidate ",
+            "lists are\n  >>> largely clustered noise. Report this as a null ",
+            "result rather than\n  >>> picking a shortlist out of it. <<<")
   }
 
-  write.csv(data.frame(permutation = seq_along(n_null),
-                       n_regions   = n_null,
-                       observed    = nrow(dmrs),
-                       empirical_fdr = emp_fdr),
+  write.csv(calib,
             file.path(out_dir, "dss_permutation_calibration.csv"),
+            row.names = FALSE)
+  write.csv(data.frame(permutation = seq_len(nrow(null_mat)), null_mat),
+            file.path(out_dir, "dss_permutation_counts_raw.csv"),
             row.names = FALSE)
 
 } else {
   message("\n*** No permutation check was run (DSS_PERM=0). ***")
   message("*** The ", nrow(dmrs), " regions above have NO false-discovery ",
           "estimate. ***")
+  ## NEW -- point at the renamed submit script.
   message("*** Before reporting a count, rerun with: ",
-          "qsub -v DSS_PERM=5 07_dss.sh ***")
+          "qsub -v DSS_PERM=5 05_run_R02_dss.sh ***")
 }
 
 
@@ -532,8 +657,12 @@ top_long <- do.call(rbind, lapply(seq_len(n_show), function(i) {
                            dmrs$start[i], ")")),
     sample = colnames(region_meth),
     meth   = 100 * region_meth[i, ],
-    PCB    = pData(bs)$PCB,
-    Age    = pData(bs)$AgeGroup
+    ## REMOVE -- same reason as section 7: use `pd`, not the object.
+    # PCB    = pData(bs)$PCB,
+    # Age    = pData(bs)$AgeGroup
+    ## NEW
+    PCB    = pd$PCB,
+    Age    = pd$AgeGroup
   )
 }))
 top_long$region <- factor(top_long$region,
