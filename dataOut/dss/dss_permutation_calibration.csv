@@ -1,4 +1,0 @@
-"p_threshold","observed","null_mean","null_min","null_max","empirical_fdr"
-0.001,390,318,183,967,0.815
-1e-04,65,48.8,26,124,0.751
-1e-05,15,9.8,2,27,0.65

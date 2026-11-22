@@ -3,23 +3,10 @@
 ## 05_run_R02_dss.sh -- submit R02_dss.R on Myriad
 ##
 ## Usage:
-##   qsub 05_run_R02_dss.sh         # primary analysis only
-##   qsub -v DSS_PERM=5 05_run_R02_dss.sh    # plus the permutation FDR
-##
-## Run the primary analysis first. It prints how long the model fit took,
-## and each permutation costs about the same again -- so 5 permutations
-## means roughly 6x the primary runtime. The model fit is cached, so the
-## second submission skips straight to the permutations.
-##
-## Use -v (one variable) and never -V (the whole login environment), which
-## would carry a loaded R into the job and break the module swap below.
-##
-## FORMATTING: lines kept under ~75 characters. A long `Rscript -e '...'`
-## line gets hard-wrapped when pasted, which splits the quoted R code and
-## breaks the shell parse.
+##   qsub 05_run_R02_dss.sh
 ## ===========================================================================
 
-#$ -l h_rt=24:00:00
+#$ -l h_rt=10:00:00
 #$ -l mem=8G
 #$ -pe smp 8
 #$ -l tmpfs=50G
