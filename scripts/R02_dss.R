@@ -1,5 +1,5 @@
 ## =============================================================================
-## R02_dss.R -- DMR discovery with DSS
+## R02_dss.R -- DMS & DMR discovery with DSS
 ## Nov 2026
 ##
 ## QUESTION: which genomic regions show methylation differences between
