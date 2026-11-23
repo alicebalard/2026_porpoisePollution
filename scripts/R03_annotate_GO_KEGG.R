@@ -65,6 +65,13 @@ prom_down <- 500
 ##            those 42 are for individual inspection, not enrichment.
 dms_p_threshold <- 1e-3
 
+## The DML set: CpGs passing the FDR threshold, as opposed to the looser
+## discovery threshold above. These 42 sites are the only result in the
+## project that survives a formal multiple-testing correction, so they get
+## annotated individually. They are NOT run through GO/KEGG -- ~30 genes is
+## far too few for enrichment to mean anything.
+dml_fdr_threshold <- 0.05
+
 ## A gene enters the universe only if it has at least this many measured CpGs
 ## in its promoter+body.
 min_cpg_per_gene <- 3
@@ -212,6 +219,19 @@ message("  (of these, FDR < 0.05: ", sum(dms$fdrs < 0.05, na.rm = TRUE), ")")
 ## DMSs at p < 0.001: 10650
 ##  (of these, FDR < 0.05: 42)
 
+## -- DMLs ----
+## Same object, stricter threshold. Kept separate from the DMS set so the
+## two never get conflated in the output.
+dml <- dmlTest[!is.na(dmlTest$fdrs) & dmlTest$fdrs < dml_fdr_threshold, ]
+dml_gr <- GenomicRanges::GRanges(
+  seqnames = dml$chr,
+  ranges   = IRanges::IRanges(dml$pos, dml$pos)
+)
+mcols(dml_gr) <- S4Vectors::DataFrame(stat = dml$stat,
+                                      pval = dml$pvals,
+                                      fdr  = dml$fdrs)
+message("DMLs at FDR < ", dml_fdr_threshold, ": ", length(dml_gr))
+## DMLs at FDR < 0.05: 42
 
 ## -----------------------------------------------------------------------------
 ## 4. ANNOTATE FEATURES TO GENES
@@ -302,6 +322,31 @@ message("Genes with >=1 DMS: ", length(dms_genes))
 ## Genes with >=1 DMR: 153
 ## Genes with >=1 DMS: 1543
 
+## DMS At 0.05 FDR (called DML here)
+dml_ann <- annotate_features(dml_gr, "DML")
+
+## Sorted by FDR so the strongest sites are at the top of the file.
+dml_ann <- dml_ann[order(dml_ann$fdr), ]
+write.csv(dml_ann, file.path(out_dir, "DML_gene_annotation.csv"),
+          row.names = FALSE)
+
+dml_genes <- unique(stats::na.omit(dml_ann$assigned_gene))
+message("Genes with >=1 DML: ", length(dml_genes))
+## Genes with >=1 DML: 13
+
+## Print the lot -- with ~42 sites
+message("\nAll DMLs (FDR < ", dml_fdr_threshold, "):")
+print(dml_ann[, c("chr", "start", "pval", "fdr", "assigned_gene",
+                  "assignment", "dist_to_gene")],
+      row.names = FALSE, digits = 3)
+
+## Does any DML sit inside a called DMR? Overlap means the two analyses agree
+## on that locus, which is the strongest evidence in the dataset.
+dml_in_dmr <- GenomicRanges::countOverlaps(dml_gr, dmr_gr) > 0
+message("\nDMLs falling inside a called DMR: ", sum(dml_in_dmr),
+        " of ", length(dml_gr))
+
+## DMLs falling inside a called DMR: 14 of 42
 
 ## -----------------------------------------------------------------------------
 ## 5. TOP GENES
@@ -330,19 +375,6 @@ print(utils::head(top_genes, 25))
 
 write.csv(top_genes, file.path(out_dir, "top_genes_DMR.csv"), row.names = FALSE)
 
-### TBC
-
-
-
-
-
-
-
-
-
-
-
-
 ## -----------------------------------------------------------------------------
 ## 6. GO ANNOTATION FROM THE NCBI GAF
 ## -----------------------------------------------------------------------------
@@ -362,6 +394,7 @@ gaf <- data.table::fread(
                 "date", "assigned_by", "extension", "product_form")
 )
 message("GAF rows: ", nrow(gaf))
+## GAF rows: 84890
 
 ## Drop NOT annotations -- they assert a gene is NOT in a term, and treating
 ## them as membership silently corrupts the gene sets.
@@ -376,6 +409,7 @@ match_sym <- sum(unique(gaf$symbol)    %in% universe)
 match_eid <- sum(unique(gaf$object_id) %in% genes_univ$entrez)
 message("GAF keys matching universe -- by symbol: ", match_sym,
         ", by GeneID: ", match_eid)
+## GAF keys matching universe -- by symbol: 16525, by GeneID: 16525
 
 if (match_eid > match_sym) {
   message("Using GeneID as the GAF key.")
@@ -388,6 +422,7 @@ if (match_eid > match_sym) {
 
 gaf <- gaf[!is.na(gene) & gene %in% universe]
 message("GAF rows mapped to the universe: ", nrow(gaf))
+## GAF rows mapped to the universe: 84333
 
 if (nrow(gaf) < 1000) {
   stop("Very few GO annotations mapped to the universe (", nrow(gaf), "). ",
@@ -400,6 +435,7 @@ go_map <- unique(as.data.frame(gaf[, .(gene, go_id)]))
 message("Unique gene-GO pairs: ", nrow(go_map),
         " covering ", length(unique(go_map$gene)), " genes and ",
         length(unique(go_map$go_id)), " terms")
+## Unique gene-GO pairs: 74521 covering 16525 genes and 8020 terms
 
 ## Aspect lookup, for labelling results later.
 go_aspect <- unique(as.data.frame(gaf[, .(go_id, aspect)]))
@@ -465,9 +501,44 @@ run_goseq <- function(hit_genes, gene2cat, label, method = "Wallenius") {
 go_dmr <- run_goseq(dmr_genes, go_map, "GO_DMR")
 go_dmr$aspect <- go_aspect$aspect[match(go_dmr$category, go_aspect$go_id)]
 
+##--- goseq: GO_DMR ---
+##hits in universe: 153 / 18102
+##
+##Using manually entered categories.
+##For 1577 genes, we could not find any categories. These genes will be excluded.
+##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+##This was the default behavior for version 1.15.1 and earlier.
+##Calculating the p-values...
+##'select()' returned 1:1 mapping between keys and columns
+##Using manually entered categories.
+##For 1577 genes, we could not find any categories. These genes will be excluded.
+##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+##This was the default behavior for version 1.15.1 and earlier.
+##Calculating the p-values...
+##'select()' returned 1:1 mapping between keys and columns
+##Warning message:
+##In pcls(G) : initial point very close to some inequality constraints
+
 ## -- 7b. GO, DMS genes ----
 go_dms <- run_goseq(dms_genes, go_map, "GO_DMS")
 go_dms$aspect <- go_aspect$aspect[match(go_dms$category, go_aspect$go_id)]
+
+##--- goseq: GO_DMS ---
+##hits in universe: 1543 / 18102
+##Using manually entered categories.
+##For 1577 genes, we could not find any categories. These genes will be excluded.
+##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+##This was the default behavior for version 1.15.1 and earlier.
+##Calculating the p-values...
+##'select()' returned 1:1 mapping between keys and columns
+##Using manually entered categories.
+##For 1577 genes, we could not find any categories. These genes will be excluded.
+##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+##This was the default behavior for version 1.15.1 and earlier.
+##Calculating the p-values...
+##'select()' returned 1:1 mapping between keys and columns
+##Warning message:
+##In pcls(G) : initial point very close to some inequality constraints
 
 write.csv(go_dmr, file.path(out_dir, "GO_enrichment_DMR.csv"), row.names = FALSE)
 write.csv(go_dms, file.path(out_dir, "GO_enrichment_DMS.csv"), row.names = FALSE)
@@ -482,6 +553,94 @@ report_top <- function(res, label, n = 20) {
 report_top(go_dmr, "GO / DMR")
 report_top(go_dms, "GO / DMS")
 
+##GO / DMR: terms at FDR < 0.05 = 0
+##   category aspect                                                                    term numDEInCat numInCat
+## GO:0035197      F                                                           siRNA binding          2        4
+## GO:0005129      F       granulocyte macrophage colony-stimulating factor receptor binding          1        1
+## GO:0004784      F                                           superoxide dismutase activity          1        1
+## GO:0097177      F                                          mitochondrial ribosome binding          1        1
+## GO:0070920      P regulation of production of small RNA involved in gene silencing by RNA          1        1
+## GO:0030250      F                                    guanylate cyclase activator activity          1        2
+## GO:0034199      P                                 activation of protein kinase A activity          1        1
+## GO:0019200      F                                            carbohydrate kinase activity          1        1
+## GO:0070578      C                                                    RISC-loading complex          1        2
+## GO:0043418      P                                          homocysteine catabolic process          1        1
+## GO:0070005      F                                   cysteine-type aminopeptidase activity          1        1
+## GO:0070175      P                            positive regulation of enamel mineralization          1        3
+## GO:0099518      P                                        vesicle cytoskeletal trafficking          1        3
+## GO:0045945      P              positive regulation of transcription by RNA polymerase III          1        1
+## GO:0070032      C                 synaptobrevin 2-SNAP-25-syntaxin-1a-complexin I complex          1        1
+## GO:0006289      P                                              nucleotide-excision repair          2       23
+## GO:0043489      P                                                       RNA stabilization          1        1
+## GO:0019781      F                                        NEDD8 activating enzyme activity          1        2
+## GO:1990023      C                                                 mitotic spindle midzone          1        3
+## GO:0042284      F                                sphingolipid delta-4 desaturase activity          1        2
+## over_represented_pvalue FDR_over pvalue_uncorrected
+##            0.0004611703        1        0.000393243
+##            0.0012924570        1        0.008169440
+##            0.0029102870        1        0.008169440
+##            0.0030156401        1        0.008169440
+##            0.0034238039        1        0.008169440
+##            0.0035186668        1        0.016272631
+##            0.0041741588        1        0.008169440
+##            0.0051923586        1        0.008169440
+##            0.0056678574        1        0.016272631
+##            0.0060828378        1        0.008169440
+##            0.0060828378        1        0.008169440
+##            0.0072077268        1        0.024310106
+##            0.0076814843        1        0.024310106
+##            0.0077593106        1        0.008169440
+##            0.0081252589        1        0.008169440
+##            0.0081909806        1        0.014981028
+##            0.0084368464        1        0.008169440
+##            0.0085057247        1        0.016272631
+##            0.0089407972        1        0.024310106
+##            0.0089646827        1        0.016272631
+##> 
+##GO / DMS: terms at FDR < 0.05 = 0
+##   category aspect                                                                             term numDEInCat
+## GO:0016407      F                                                       acetyltransferase activity          2
+## GO:0016342      C                                                                  catenin complex         15
+## GO:0072559      C                                                       NLRP3 inflammasome complex          2
+## GO:0016339      P calcium-dependent cell-cell adhesion via plasma membrane cell adhesion molecules         11
+## GO:0031145      P                           anaphase-promoting complex-dependent catabolic process          4
+## GO:0034332      P                                                   adherens junction organization         11
+## GO:0034056      F                                                estrogen response element binding          6
+## GO:0000049      F                                                                     tRNA binding          7
+## GO:0042719      C                    mitochondrial intermembrane space protein transporter complex          1
+## GO:0031870      F                                                  thromboxane A2 receptor binding          2
+## GO:0007129      P                                         homologous chromosome pairing at meiosis          4
+## GO:0044331      P                                          cell-cell adhesion mediated by cadherin         11
+## GO:0005129      F                granulocyte macrophage colony-stimulating factor receptor binding          1
+## GO:0097060      C                                                                synaptic membrane          3
+## GO:0001655      P                                                    urogenital system development          2
+## GO:0005680      C                                                       anaphase-promoting complex          4
+## GO:0046548      P                                                     retinal rod cell development          2
+## GO:0009790      P                                                               embryo development          6
+## GO:0042438      P                                                     melanin biosynthetic process          2
+## GO:0033162      C                                                              melanosome membrane          2
+## numInCat over_represented_pvalue FDR_over pvalue_uncorrected
+##        2             0.002704393        1       7.483618e-03
+##       40             0.004864308        1       5.337152e-07
+##        4             0.006093927        1       3.989512e-02
+##       28             0.007469328        1       1.054292e-05
+##       14             0.008205256        1       2.763108e-02
+##       29             0.008389507        1       1.566157e-05
+##       10             0.009610092        1       6.429985e-05
+##       37             0.011154565        1       3.698587e-02
+##        1             0.011453653        1       8.653555e-02
+##        2             0.011543902        1       7.483618e-03
+##       13             0.011728164        1       2.115467e-02
+##       29             0.012239109        1       1.566157e-05
+##        1             0.012616868        1       8.653555e-02
+##        6             0.013186252        1       1.059109e-02
+##        6             0.015598628        1       8.878353e-02
+##       19             0.015649065        1       7.592429e-02
+##        3             0.016885177        1       2.115731e-02
+##       24             0.020069744        1       1.436238e-02
+##        2             0.021218796        1       7.483618e-03
+##        2             0.021667796        1       7.483618e-03
+##
 
 ## -----------------------------------------------------------------------------
 ## 8. KEGG
@@ -567,7 +726,12 @@ if (kegg_ok && !is.null(kegg_links)) {
   message("Skipping KEGG -- could not retrieve gene sets.")
 }
 
-
+##KEGG fetch failed: cannot open the connection to 'http://rest.kegg.jp/link/pathway/pphc'
+##Warning message:
+##In file(file, "rt") :
+##  URL 'https://rest.kegg.jp/link/pathway/pphc': status was 'SSL connect error'
+##Skipping KEGG -- could not retrieve gene sets.
+ 
 ## -----------------------------------------------------------------------------
 ## 9. PLOTS
 ## -----------------------------------------------------------------------------
@@ -641,3 +805,4 @@ writeLines(capture.output(sessionInfo()),
            file.path(out_dir, "sessionInfo.txt"))
 
 message("\nDone. Results in: ", out_dir)
+## Done. Results in: /myriadfs/home/ucbt021/Scratch/2026_porpoisePollution/dataOut/annotation
