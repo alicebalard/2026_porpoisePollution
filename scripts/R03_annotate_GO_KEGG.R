@@ -657,11 +657,26 @@ report_top(go_dms, "GO / DMS")
 
 message("\n=== 8. KEGG ===")
 
-kegg_ok <- TRUE
-kegg_links <- tryCatch(
-  limma::getGeneKEGGLinks(species.KEGG = kegg_species),
-  error = function(e) { message("KEGG fetch failed: ", conditionMessage(e));
-                        kegg_ok <<- FALSE; NULL })
+## ON THE LOGIN NODE, interactively, once:
+##kegg_links <- limma::getGeneKEGGLinks(species.KEGG = "pphc")
+##path_names <- limma::getKEGGPathwayNames(species.KEGG = "pphc",
+##                                         remove.qualifier = TRUE)
+##saveRDS(list(links = kegg_links, names = path_names),
+##        file.path(ref_dir, "kegg_pphc.rds"))
+
+## read the cached KEGG download instead of hitting the API from a
+## compute node, which has no outbound HTTPS.
+kegg_cache <- file.path(ref_dir, "kegg_pphc.rds")
+kegg_ok <- file.exists(kegg_cache)
+if (kegg_ok) {
+  .kg        <- readRDS(kegg_cache)
+  kegg_links <- .kg$links
+  path_names <- .kg$names
+} else {
+  message("KEGG cache not found at ", kegg_cache,
+          " -- run the login-node fetch first. Skipping KEGG.")
+  kegg_links <- NULL
+}
 
 if (kegg_ok && !is.null(kegg_links)) {
 
@@ -726,12 +741,80 @@ if (kegg_ok && !is.null(kegg_links)) {
   message("Skipping KEGG -- could not retrieve gene sets.")
 }
 
-##KEGG fetch failed: cannot open the connection to 'http://rest.kegg.jp/link/pathway/pphc'
-##Warning message:
-##In file(file, "rt") :
-##  URL 'https://rest.kegg.jp/link/pathway/pphc': status was 'SSL connect error'
-##Skipping KEGG -- could not retrieve gene sets.
- 
+## + Gene-pathway pairs in the universe: 36986 covering 8055 genes and 369 pathways
+## 
+## --- goseq: KEGG_DMR ---
+## hits in universe: 153 / 18102
+## Using manually entered categories.
+## For 10047 genes, we could not find any categories. These genes will be excluded.
+## To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+## This was the default behavior for version 1.15.1 and earlier.
+## Calculating the p-values...
+## Using manually entered categories.
+## For 10047 genes, we could not find any categories. These genes will be excluded.
+## To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+## This was the default behavior for version 1.15.1 and earlier.
+## Calculating the p-values...
+## 
+## --- goseq: KEGG_DMS ---
+## hits in universe: 1543 / 18102
+## Using manually entered categories.
+## For 10047 genes, we could not find any categories. These genes will be excluded.
+## To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+## This was the default behavior for version 1.15.1 and earlier.
+## Calculating the p-values...
+## Using manually entered categories.
+## For 10047 genes, we could not find any categories. These genes will be excluded.
+## To force their use, please run with use_genes_without_cat=TRUE (see documentation).
+## This was the default behavior for version 1.15.1 and earlier.
+## Calculating the p-values...
+## 
+## KEGG / DMR: terms at FDR < 0.05 = 0
+##   category numDEInCat numInCat over_represented_pvalue FDR_over pvalue_uncorrected
+##  pphc03265          2       14             0.005196341        1        0.004841744
+##  pphc04657          2       86             0.041368153        1        0.137946338
+##  pphc04740          3      141             0.043092324        1        0.090851168
+##  pphc05226          4      147             0.045410932        1        0.024895008
+##  pphc05222          3       96             0.068178417        1        0.035918458
+##  pphc05100          3       78             0.069026004        1        0.021033869
+##  pphc04080          5      348             0.070499262        1        0.122460304
+##  pphc05223          3       71             0.072884038        1        0.016400637
+##  pphc05208          3      210             0.077741359        1        0.212286372
+##  pphc04917          2       69             0.086279482        1        0.095896110
+##  pphc04151          6      355             0.087549108        1        0.050987203
+##  pphc04518          4      153             0.090251444        1        0.028305362
+##  pphc05230          2       68             0.098129748        1        0.093556951
+##  pphc01521          3       85             0.099129720        1        0.026314624
+##  pphc05218          2       71             0.101067199        1        0.100624640
+##  pphc05211          2       70             0.102034405        1        0.098252133
+##  pphc05221          2       66             0.103254844        1        0.088930765
+##  pphc00900          1       23             0.106646931        1        0.160610568
+##  pphc04012          3       84             0.119406193        1        0.025520537
+##  pphc04340          2       53             0.120494644        1        0.060765613
+## 
+## KEGG / DMS: terms at FDR < 0.05 = 0
+##   category numDEInCat numInCat over_represented_pvalue FDR_over pvalue_uncorrected
+##  pphc00120          4       17              0.02907586        1       5.168868e-02
+##  pphc00280          9       51              0.03420659        1       2.750624e-02
+##  pphc04517         55      300              0.04176816        1       3.435850e-08
+##  pphc00400          2        7              0.05090425        1       1.153050e-01
+##  pphc00440          2        6              0.06562384        1       8.717514e-02
+##  pphc00600          8       55              0.07656058        1       9.477187e-02
+##  pphc04146          9       87              0.08542711        1       3.275016e-01
+##  pphc00512          9       34              0.08850347        1       1.747548e-03
+##  pphc00982          4       41              0.08991448        1       4.711382e-01
+##  pphc04071         19      122              0.09588217        1       7.493123e-03
+##  pphc00515          5       23              0.09684377        1       4.184310e-02
+##  pphc03015         11       97              0.10192424        1       2.064890e-01
+##  pphc04136          6       32              0.10382666        1       5.135230e-02
+##  pphc03010         10      290              0.11390103        1       9.998763e-01
+##  pphc05222         15       96              0.11703510        1       1.595168e-02
+##  pphc00650          4       24              0.12874402        1       1.446668e-01
+##  pphc04215          4       35              0.15630442        1       3.521370e-01
+##  pphc04911         17       85              0.15847516        1       7.373874e-04
+##  pphc00900          3       23              0.16499483        1       3.146597e-01
+##  pphc04614          3       24              0.16970726        1       3.389444e-01
+
 ## -----------------------------------------------------------------------------
 ## 9. PLOTS
 ## -----------------------------------------------------------------------------
