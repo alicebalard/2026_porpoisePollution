@@ -815,6 +815,56 @@ if (kegg_ok && !is.null(kegg_links)) {
 ##  pphc00900          3       23              0.16499483        1       3.146597e-01
 ##  pphc04614          3       24              0.16970726        1       3.389444e-01
 
+## Which genes put each pathway on the list? These are the actual
+## biomarker candidates; the pathway name is just the label.
+hits_per_path <- function(hit_genes, res, n = 15) {
+  top <- utils::head(res[order(res$over_represented_pvalue), ], n)
+  for (i in seq_len(nrow(top))) {
+    g <- kegg_map$gene[kegg_map$pathway == top$category[i]]
+    g <- intersect(g, hit_genes)
+    message(sprintf("%-50s  %s", substr(top$pathway_name[i], 1, 50),
+                    paste(sort(g), collapse = ", ")))
+  }
+}
+hits_per_path(dms_genes, kegg_dms)
+hits_per_path(dmr_genes, kegg_dmr)
+
+##Primary bile acid biosynthesis                      AMACR, CYP39A1, CYP7B1, HSD17B4
+##Valine, leucine and isoleucine degradation          ACADM, ACADSB, AOX1, BCKDHB, DBT, HIBADH, HMGCLL1, HMGCS2, OXCT1
+##IgSF CAM signaling                                  AKT3, ANK2, APP, CABLES1, CADM1, CADM2, CDH1, CDH2, CNTN1, CNTNAP2, DCC, EPB41L2, EPB41L3, ERC1, GRIP1, IGSF5, IL1RAPL1, IL1RAPL2, ITGA4, JAM3, LRFN5, LRRTM4, MAGI1, MAGI2, MAP2, MAPK9, MPP3, MYH14, NCAM1, NECTIN3, NLGN1, NLGN4X, NRP1, NRP2, NTRK3, PAK3, PARD3, PLXNA2, PPFIA2, PRKCA, PTK2, PTPRD, PTPRZ1, RDX, ROBO1, ROBO2, SLIT2, SRGAP1, TJP1, TRPC6, TUBB6, UNC5C, UNC5D, VAV3, WASL
+##Phenylalanine, tyrosine and tryptophan biosynthesi  PAH, TAT
+##Phosphonate and phosphinate metabolism              CHPT1, PCYT1B
+##Sphingolipid metabolism                             ASAH2, CERK, CERS6, DEGS1, GBA1, PSAP, SPTLC3, UGT8
+##Peroxisome                                          ABCD2, AMACR, HMGCLL1, HSD17B4, NUDT7, PEX13, PIPOX, SOD1, SOD2
+##Mucin type O-glycan biosynthesis                    C1GALT1C1L, GALNT12, GALNT13, GALNT14, GALNT17, GALNT18, GALNT2, GALNTL6, ST6GALNAC3
+##Drug metabolism - cytochrome P450                   AOX1, LOC136129775, LOC136134908, MGST1
+##Sphingolipid signaling pathway                      AKT3, ASAH2, BCL2, CERS6, DEGS1, GAB2, GNA13, MAPK9, NFKB1, ORMDL3, PLCB1, PPP2CB, PPP2R2C, PPP2R5A, PPP2R5C, PRKCA, PRKCE, ROCK2, SPTLC3
+##Mannose type O-glycan biosynthesis                  B3GALNT2, CRPPA, FUT9, LARGE1, POMK
+##mRNA surveillance pathway                           GSPT1, HBS1L, LOC136123183, MSI2, PAPOLA, PAPOLG, PPP2CB, PPP2R2C, PPP2R5A, PPP2R5C, RNGTT
+##Autophagy - other                                   ATG2B, ATG4C, ATG5, ATG7, PIK3R4, PPP2CB
+##Ribosome                                            LOC136120104, LOC136121705, LOC136128137, LOC136132228, MRPL1, MRPL21, MRPL39, MRPS27, PTCD3, RPS7
+##Small cell lung cancer                              AKT3, BCL2, COL4A1, COL4A5, CYCS, FHIT, FN1, LAMA2, LAMA3, LAMA4, LAMB4, LAMC1, NFKB1, PTK2, RARB
+##> Virion - Ebolavirus, Lyssavirus and Morbillivirus   CHRNA1, NCAM1
+##IL-17 signaling pathway                             CSF2, ELAVL1
+##Olfactory transduction                              CNGA4, GRK3, SLC8A1
+##Gastric cancer                                      AKT3, CDH17, MET, SHC4
+##Small cell lung cancer                              AKT3, FHIT, LAMA4
+##Bacterial invasion of epithelial cells              ARHGAP10, MET, SHC4
+##Neuroactive ligand-receptor interaction             CHRNA1, GABRA2, GRID2, GRM7, PATE1
+##Non-small cell lung cancer                          AKT3, FHIT, MET
+##Chemical carcinogenesis - reactive oxygen species   AKT3, MET, SOD2
+##Prolactin signaling pathway                         AKT3, SHC4
+##PI3K-Akt signaling pathway                          AKT3, LAMA4, MAGI2, MET, PHLPP2, THEM4
+##Integrin signaling                                  AKT3, FRAS1, LAMA4, MET
+##Central carbon metabolism in cancer                 AKT3, MET
+##EGFR tyrosine kinase inhibitor resistance           AKT3, MET, SHC4
+##Melanoma                                            AKT3, MET
+
+
+
+
+
+
 ## -----------------------------------------------------------------------------
 ## 9. PLOTS
 ## -----------------------------------------------------------------------------

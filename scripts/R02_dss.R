@@ -47,9 +47,7 @@ set.seed(1234)
 
 cov_dir    <- "/myriadfs/home/ucbt021/Scratch/porpoise_data/destrandedCov/"
 ref_dir    <- "/myriadfs/home/ucbt021/Scratch/porpoise_data/reference"
-asm_report <- file.path(ref_dir,
-                        "GCF_963924675.1_mPhoPho1.1_assembly_report.txt")
-
+asm_report <- file.path(ref_dir, "GCF_963924675.1_mPhoPho1.1_assembly_report.txt")
 meta_file  <- here("dataIn/Table1_sample_metadataFINAL.xlsx")
 out_dir    <- here("dataOut/dss")
 cache_dir  <- here("gitignore/cache")
@@ -122,6 +120,10 @@ metadata$AgeGroup <- factor(metadata$AgeGroup, levels = c("adult", "juvenile"))
 message("\n--- Design ---")
 message("n = ", nrow(metadata), " males")
 print(table(PCB = metadata$PCB, AgeGroup = metadata$AgeGroup))
+##       AgeGroup
+## PCB    adult juvenile
+## low      6        4
+## high    10        2
 
 ## Stop on a design that cannot be fitted: an empty cell means age class is
 ## collinear with PCB and the two effects cannot be separated.
@@ -285,9 +287,7 @@ if (!coef_name %in% colnames(DMLfit$X)) {
 ## 5. TEST THE PCB COEFFICIENT AT EVERY CpG (DML)
 ## -----------------------------------------------------------------------------
 ## Returns one row per CpG: chr, pos, stat, pvals, fdrs.
-## The age-class coefficient is adjusted for but not reported -- it is a
-## nuisance covariate, not a result (reporting covariate coefficients from an
-## exposure model is the "Table 2 fallacy", Westreich & Greenland 2013).
+## The age-class coefficient is adjusted for but not reported
 
 ## Cache the CpG-level test as well as the fit. callDMR settings are
 ## the part you will want to vary, and with both cached a rerun takes a few
@@ -312,15 +312,12 @@ message("p < 0.05           : ", sum(dmlTest$pvals < 0.05),
 message("CpG-level FDR < 0.05: ", sum(dmlTest$fdrs < 0.05, na.rm = TRUE))
 message("Smallest FDR       : ", signif(min(dmlTest$fdrs, na.rm = TRUE), 3))
 
-## READ THESE TWO NUMBERS TOGETHER. If the count at p < 0.001 is close to the
-## chance expectation printed beside it, the CpG-level signal is at noise
-## level and any regions called below are mostly clustering of noise. If it is
-## several-fold above, there is real enrichment to go after.
-##
-## NOTE: smoothing correlates neighbouring CpGs, so these tests are not
-## independent and the "chance expectation" beside each count is not a strict
-## null. We treat it as a direction check (is there inflation or not?) rather
-## than a calibration. 
+## --- CpG-level results ---
+## CpGs tested        : 26,333,203
+## p < 0.001          : 10650  (chance expectation: 26333)
+## p < 0.05           : 465765  (chance expectation: 1316660)
+## CpG-level FDR < 0.05: 42
+## Smallest FDR       : 1.77e-06
 
 ## -----------------------------------------------------------------------------
 ## 6. CALL CANDIDATE REGIONS
@@ -332,6 +329,7 @@ message("Smallest FDR       : ", signif(min(dmlTest$fdrs, na.rm = TRUE), 3))
 ## `areaStat` (the summed test statistic) is the ranking score.
 
 message("\n--- Calling DMRs (p < ", p_threshold, ") ---")
+## --- Calling DMRs (p < 0.001) ---
 
 dmrs <- DSS::callDMR(dmlTest,
                      p.threshold = p_threshold,
@@ -348,7 +346,7 @@ if (is.null(dmrs) || nrow(dmrs) == 0) {
 }
 
 message("Candidate regions: ", nrow(dmrs))
-
+## Candidate regions: 390                                                                                                                                                               
 ## -----------------------------------------------------------------------------
 ## 7. ADD AN INTERPRETABLE EFFECT SIZE
 ## -----------------------------------------------------------------------------
@@ -403,6 +401,14 @@ message("CpGs per region  : median ", stats::median(dmrs$nCG))
 message("|difference|     : median ", round(stats::median(abs(dmrs$diff_pct)), 2),
         " pp, max ", round(max(abs(dmrs$diff_pct)), 2), " pp")
 
+## --- Candidate summary ---
+## Regions          : 390
+##   hypermethylated in high-PCB: 88
+##   hypomethylated  in high-PCB: 302
+## Region width (bp): median 196.5
+## CpGs per region  : median 4
+## |difference|     : median 11.84 pp, max 33.7 pp
+
 message("\nTop 20 candidates by |areaStat|:")
 print(utils::head(dmrs[, c("rank", "chr", "start", "end", "nCG",
                            "meth_low_pct", "meth_high_pct", "diff_pct",
@@ -429,7 +435,7 @@ write.table(
   sep = "\t", quote = FALSE, row.names = FALSE, col.names = FALSE)
 
 ## -----------------------------------------------------------------------------
-## 8. DIAGNOSTIC PLOTS
+## 8. PLOTS
 ## -----------------------------------------------------------------------------
 
 ## -- Effect size against evidence ----
