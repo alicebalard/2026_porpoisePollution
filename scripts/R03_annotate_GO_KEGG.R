@@ -895,27 +895,21 @@ p_dist <- ggplot(feat_dist, aes(x = assignment, fill = set)) +
 ggsave(file.path(out_dir, "feature_distribution.pdf"), p_dist,
        width = 7, height = 4.5)
 
-## -----------------------------------------------------------------------------
-## 9b. MAIN FIGURE: effect-vs-evidence and genomic distribution
-## -----------------------------------------------------------------------------
-##   A  the 42 FDR-passing CpGs: effect size vs evidence
-##   B  the 390 candidate regions: the same view (= candidate_DMRs.pdf)
-##   C  Manhattan of the 42 CpGs, genic sites labelled
-##   D  Manhattan of the 390 regions, strongest genic regions labelled
-##
-## A and B share an x-axis meaning (percentage points, high minus low) so the
-## two levels of the analysis can be compared by eye. C and D share a genomic
-## x-axis for the same reason.
-
 message("\n=== 9b. Main figure ===")
 
-## ggrepel keeps gene labels off the points. Without it the fallback is a
-## plain offset label, which collides badly in dense regions.
+## ggrepel is used for the two scatter panels (A, B) where labels attach to
+## single points. Panels C and D place labels deterministically instead, so
+## that one gene name can fan out to several sites.
 ##   install.packages("ggrepel")
 has_repel <- requireNamespace("ggrepel", quietly = TRUE)
 if (!has_repel)
-  message("ggrepel not installed -- labels will be plain and may overlap. ",
-          'install.packages("ggrepel")')
+  message("ggrepel not installed -- A and B labels will be plain and may ",
+          'overlap. install.packages("ggrepel")')
+
+## -- alternating chromosome colours -----------------------------------------
+## Soft blue / soft amber. Blue-vs-orange is the safest axis for colour-vision
+## deficiency, and both are light enough to print without a solid black band.
+chr_fill <- c("0" = "#8DB3D9", "1" = "#E0B583")
 
 ## -- effect sizes for the DMLs, from R02 Section 5b -------------------------
 if (!file.exists(dml_ps_file))
@@ -925,51 +919,108 @@ dml_ann$diff_pct <- dml_ps$diff_pct[
   match(paste(dml_ann$chr, dml_ann$start), paste(dml_ps$chr, dml_ps$pos))]
 stopifnot(!anyNA(dml_ann$diff_pct))
 
-## -- cumulative genomic coordinate ------------------------------------------
+## -- cumulative genomic coordinate and chromosome junctions -----------------
 chr_tab[, offset := cumsum(c(0, utils::head(len, -1)))]
-chr_off <- setNames(chr_tab$offset, chr_tab$refseq)
-chr_mid <- chr_tab$offset + chr_tab$len / 2
+chr_off    <- setNames(chr_tab$offset, chr_tab$refseq)
+chr_mid    <- chr_tab$offset + chr_tab$len / 2
+chr_bounds <- chr_tab$offset[-1]          # left edge of chr 2 .. X
 
-## -- one label per gene, at its strongest site ------------------------------
-## Several DMLs sit in the same gene (GRK3, WIZ, SGCZ and others appear twice),
+## -- one label per gene, at its strongest feature (scatter panels) ----------
+## Several features share a gene -- GRK3, WIZ and SGCZ each carry two DMLs --
 ## and repeating a label implies more independent evidence than exists.
 pick_labels <- function(ann, score, genic_only = TRUE, n_max = Inf) {
-  ok <- !is.na(ann$assigned_gene)
+  ok  <- !is.na(ann$assigned_gene)
   if (genic_only) ok <- ok & ann$assignment %in% c("promoter", "gene_body")
-  if (!any(ok)) return(rep(NA_character_, nrow(ann)))
-  i <- which(ok)
-  best <- i[!duplicated(ann$assigned_gene[i][order(-score[i])])][
-            order(-score[i][!duplicated(ann$assigned_gene[i][order(-score[i])])])]
+  lab <- rep(NA_character_, nrow(ann))
+  if (!any(ok)) return(lab)
+  i    <- which(ok)
   best <- vapply(split(i, ann$assigned_gene[i]),
                  function(j) j[which.max(score[j])], integer(1))
   if (length(best) > n_max) best <- best[order(-score[best])][seq_len(n_max)]
-  lab <- rep(NA_character_, nrow(ann))
   lab[best] <- ann$assigned_gene[best]
   lab
 }
 
-add_labels <- function(p, d) {
+add_repel <- function(p, d) {
   if (!any(!is.na(d$lab))) return(p)
+  dl <- d[!is.na(d$lab), ]
   if (has_repel) {
     p + ggrepel::geom_text_repel(
-      data = d[!is.na(d$lab), ], aes(label = lab),
-      size = 2.6, fontface = "italic", min.segment.length = 0,
-      segment.size = 0.25, segment.colour = "grey50",
+      data = dl, aes(label = lab), size = 2.5, fontface = "italic",
+      min.segment.length = 0, segment.size = 0.25, segment.colour = "grey55",
       max.overlaps = Inf, box.padding = 0.4, seed = 1234)
   } else {
-    p + geom_text(data = d[!is.na(d$lab), ], aes(label = lab),
-                  size = 2.6, fontface = "italic", vjust = -0.8)
+    p + geom_text(data = dl, aes(label = lab), size = 2.5,
+                  fontface = "italic", vjust = -0.8)
   }
+}
+
+## -- fanned labels for the Manhattan panels ---------------------------------
+## One label per gene, parked at a fixed height in a band above the data, with
+## a segment running down to EVERY feature belonging to that gene. Labels are
+## staggered over `tiers` heights in left-to-right order so neighbours do not
+## collide. Deterministic, unlike repel, which is what makes the segments land
+## exactly on the label.
+fan_labels <- function(d, n_max = Inf, tiers = 3, band = c(1.06, 1.30)) {
+  ok <- !is.na(d$gene) & d$genic
+  out <- list(lab = NULL, seg = NULL)
+  if (!any(ok)) return(out)
+
+  dd   <- d[ok, , drop = FALSE]
+  ymax <- max(d$yval)
+
+  ## rank genes by their strongest feature, keep the top n_max
+  best <- sort(tapply(dd$yval, dd$gene, max), decreasing = TRUE)
+  keep <- names(best)[seq_len(min(n_max, length(best)))]
+  dd   <- dd[dd$gene %in% keep, , drop = FALSE]
+
+  lab <- data.frame(gene = keep,
+                    x    = as.numeric(tapply(dd$cum, dd$gene, mean)[keep]),
+                    stringsAsFactors = FALSE)
+  lab <- lab[order(lab$x), ]
+  lab$tier <- (seq_len(nrow(lab)) - 1L) %% tiers
+  lab$y    <- ymax * (band[1] +
+                      (band[2] - band[1]) * lab$tier / max(1, tiers - 1))
+
+  out$lab <- lab
+  out$seg <- merge(dd[, c("gene", "cum", "yval")], lab, by = "gene")
+  out
+}
+
+manhattan <- function(d, fl, ylab, ttl, sub, top_expand = 0.45) {
+  p <- ggplot(d, aes(x = cum, y = yval)) +
+    geom_vline(xintercept = chr_bounds, colour = "grey85", size = 0.15) +
+    geom_point(aes(colour = shade), size = 1.9, alpha = 0.95,
+               show.legend = FALSE) +
+    scale_colour_manual(values = chr_fill) +
+    scale_x_continuous(breaks = chr_mid, labels = chr_tab$chrom,
+                       expand = expansion(mult = 0.01)) +
+    scale_y_continuous(expand = expansion(mult = c(0.04, top_expand))) +
+    labs(x = "Chromosome", y = ylab, title = ttl, subtitle = sub) +
+    theme_minimal(base_size = 10) +
+    theme(panel.grid.major.x = element_blank(),
+          panel.grid.minor   = element_blank(),
+          axis.text.x        = element_text(size = 7))
+  if (!is.null(fl$lab)) {
+    p <- p +
+      geom_segment(data = fl$seg,
+                   aes(x = cum, y = yval, xend = x, yend = y),
+                   inherit.aes = FALSE, colour = "grey55", size = 0.22) +
+      geom_text(data = fl$lab, aes(x = x, y = y, label = gene),
+                inherit.aes = FALSE, size = 2.5, fontface = "italic",
+                vjust = -0.3)
+  }
+  p
 }
 
 ## -- Panel A: DMLs, effect vs evidence --------------------------------------
 dA <- data.frame(
-  diff_pct = dml_ann$diff_pct,
-  stat     = abs(dml_ann$stat),
+  diff_pct   = dml_ann$diff_pct,
+  stat       = abs(dml_ann$stat),
   assignment = factor(dml_ann$assignment,
                       levels = c("promoter", "gene_body", "nearby",
                                  "distal_intergenic")),
-  lab = pick_labels(dml_ann, abs(dml_ann$stat)))
+  lab        = pick_labels(dml_ann, abs(dml_ann$stat)))
 
 pA <- ggplot(dA, aes(x = diff_pct, y = stat)) +
   geom_vline(xintercept = 0, colour = "grey50", size = 0.3) +
@@ -985,56 +1036,51 @@ pA <- ggplot(dA, aes(x = diff_pct, y = stat)) +
   theme_minimal(base_size = 10) +
   theme(panel.grid.minor = element_blank(),
         legend.position = "bottom", legend.key.size = unit(0.4, "cm"))
-pA <- add_labels(pA, dA)
+pA <- add_repel(pA, dA)
 
-## -- Panel B: DMRs, effect vs evidence (rebuilds candidate_DMRs.pdf) --------
-pB <- ggplot(dmrs, aes(x = diff_pct, y = abs(areaStat))) +
+## -- Panel B: DMRs, effect vs evidence --------------------------------------
+## Built from dmr_ann, not dmrs, because it now needs the gene assignment.
+dB <- data.frame(
+  diff_pct = dmr_ann$diff_pct,
+  areaStat = abs(dmr_ann$areaStat),
+  nCG      = dmr_ann$nCG,
+  lab      = pick_labels(dmr_ann, abs(dmr_ann$areaStat), n_max = 20))
+
+pB <- ggplot(dB, aes(x = diff_pct, y = areaStat)) +
   geom_vline(xintercept = 0, colour = "grey50", size = 0.3) +
   geom_point(aes(size = nCG), alpha = 0.5, colour = "grey25") +
   scale_size_continuous(range = c(0.8, 3.5)) +
   labs(x = "Methylation difference, high - low PCB (pp)",
        y = "|areaStat|", size = "CpGs",
        title = "B   Candidate regions",
-       subtitle = paste0(nrow(dmrs), " regions at CpG p < ", dms_p_threshold)) +
+       subtitle = paste0(nrow(dB), " regions at CpG p < ", dms_p_threshold,
+                         "; 20 strongest genic regions labelled")) +
   theme_minimal(base_size = 10) +
   theme(panel.grid.minor = element_blank(),
         legend.position = "bottom", legend.key.size = unit(0.4, "cm"))
+pB <- add_repel(pB, dB)
 
-## -- Panels C and D: Manhattan ----------------------------------------------
-manhattan <- function(d, ylab, ttl, sub) {
-  ggplot(d, aes(x = cum, y = yval)) +
-    geom_point(aes(colour = shade), size = 1.9, alpha = 0.9,
-               show.legend = FALSE) +
-    scale_colour_manual(values = c("0" = "grey25", "1" = "grey62")) +
-    scale_x_continuous(breaks = chr_mid, labels = chr_tab$chrom,
-                       expand = expansion(mult = 0.01)) +
-    scale_y_continuous(expand = expansion(mult = c(0.04, 0.16))) +
-    labs(x = "Chromosome", y = ylab, title = ttl, subtitle = sub) +
-    theme_minimal(base_size = 10) +
-    theme(panel.grid.major.x = element_blank(),
-          panel.grid.minor = element_blank(),
-          axis.text.x = element_text(size = 7))
-}
-
+## -- Panel C: Manhattan, CpG level ------------------------------------------
 dC <- data.frame(
   cum   = unname(chr_off[dml_ann$chr]) + dml_ann$start,
   yval  = -log10(dml_ann$pval),
   shade = factor(chr_tab$idx[match(dml_ann$chr, chr_tab$refseq)] %% 2),
-  lab   = pick_labels(dml_ann, -log10(dml_ann$pval)))
-pC <- add_labels(
-  manhattan(dC, expression(-log[10](p)), "C   CpG-level",
-            "Genic sites labelled; one label per gene, at its strongest site"),
-  dC)
+  gene  = dml_ann$assigned_gene,
+  genic = dml_ann$assignment %in% c("promoter", "gene_body"))
+pC <- manhattan(dC, fan_labels(dC),
+                expression(-log[10](p)), "C   CpG-level",
+                "One label per gene, segments to every site in that gene")
 
+## -- Panel D: Manhattan, region level ---------------------------------------
 dD <- data.frame(
   cum   = unname(chr_off[dmr_ann$chr]) + dmr_ann$start,
   yval  = abs(dmr_ann$areaStat),
   shade = factor(chr_tab$idx[match(dmr_ann$chr, chr_tab$refseq)] %% 2),
-  lab   = pick_labels(dmr_ann, abs(dmr_ann$areaStat), n_max = 15))
-pD <- add_labels(
-  manhattan(dD, "|areaStat|", "D   Region-level",
-            "15 strongest genic regions labelled"),
-  dD)
+  gene  = dmr_ann$assigned_gene,
+  genic = dmr_ann$assignment %in% c("promoter", "gene_body"))
+pD <- manhattan(dD, fan_labels(dD, n_max = 20),
+                "|areaStat|", "D   Region-level",
+                "20 strongest genic genes labelled")
 
 ## -- Assemble ---------------------------------------------------------------
 fig_file <- file.path(out_dir, "Figure_candidates.pdf")
@@ -1048,10 +1094,9 @@ if (requireNamespace("patchwork", quietly = TRUE)) {
 } else {
   message('Neither patchwork nor gridExtra installed -- writing panels ',
           'separately. install.packages("patchwork")')
-  ggsave(sub("\\.pdf$", "_A.pdf", fig_file), pA, width = 5.5, height = 4.5)
-  ggsave(sub("\\.pdf$", "_B.pdf", fig_file), pB, width = 5.5, height = 4.5)
-  ggsave(sub("\\.pdf$", "_C.pdf", fig_file), pC, width = 5.5, height = 4.5)
-  ggsave(sub("\\.pdf$", "_D.pdf", fig_file), pD, width = 5.5, height = 4.5)
+  for (nm in c("A", "B", "C", "D"))
+    ggsave(sub("\\.pdf$", paste0("_", nm, ".pdf"), fig_file),
+           get(paste0("p", nm)), width = 5.5, height = 4.5)
 }
 message("Figure written: ", fig_file)
 
