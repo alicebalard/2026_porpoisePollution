@@ -222,6 +222,7 @@ if (dir.exists(h5_filt)) {
 
   HDF5Array::saveHDF5SummarizedExperiment(bs, dir = h5_filt, replace = TRUE)
 }
+## Using existing filtered cache: /myriadfs/home/ucbt021/Scratch/2026_porpoisePollution/gitignore/cache/bs_filt
 
 ## Re-attach the sample table, matched by sample number. The cache stores
 ## colData as it was when it was written, so this is what makes a metadata
@@ -236,8 +237,12 @@ stopifnot(!anyNA(m), length(m) == ncol(bs))
 pd <- as.data.frame(metadata)[m, , drop = FALSE]
 rownames(pd) <- paste0("S", pd$sample)
 
+## One definition, used by Section 5b and Section 7 alike.
+is_high <- pd$PCB == "high"
+
 message("Data: ", format(nrow(bs), big.mark = ","), " CpGs x ",
         ncol(bs), " samples")
+## Data: 26,333,203 CpGs x 22 samples
 
 ## -----------------------------------------------------------------------------
 ## 3. MOVE THE COUNTS INTO MEMORY
@@ -260,6 +265,7 @@ invisible(gc())
 
 message("In memory: ", format(nrow(bs), big.mark = ","), " CpGs x ",
         ncol(bs), " samples; assay class ", class(assay(bs, "M"))[1])
+## In memory: 26,333,203 CpGs x 22 samples; assay class matrix
 
 ## -----------------------------------------------------------------------------
 ## 4. FIT THE MODEL
@@ -313,6 +319,7 @@ if (!coef_name %in% colnames(DMLfit$X)) {
   stop("Coefficient '", coef_name, "' not found. Available: ",
        paste(colnames(DMLfit$X), collapse = ", "))
 }
+## Model coefficients: (Intercept), PCBhigh, AgeGroupjuvenile
 
 ## -----------------------------------------------------------------------------
 ## 5. TEST THE PCB COEFFICIENT AT EVERY CpG (DML)
@@ -366,23 +373,30 @@ if (nrow(dml) > 0) {
 
   ## type = "equal" rather than match(): exact, and it fails loudly rather
   ## than returning NA if the coordinate conventions ever drift apart.
+  ## Check the hits are one-to-one AND in query order -- equal lengths alone
+  ## would not catch one CpG matching twice while another matched not at all.
   ov <- GenomicRanges::findOverlaps(dml_gr, bsseq::granges(bs), type = "equal")
-  stopifnot(length(ov) == nrow(dml))
+  stopifnot(length(ov) == nrow(dml),
+            identical(S4Vectors::queryHits(ov), seq_len(nrow(dml))))
   idx <- S4Vectors::subjectHits(ov)
 
   dml_meth <- assay(bs, "M")[idx, , drop = FALSE] /
               assay(bs, "Cov")[idx, , drop = FALSE]
   colnames(dml_meth) <- rownames(pd)
 
-  dml$meth_low_pct  <- 100 * rowMeans(dml_meth[, !is_high_dml <- (pd$PCB != "high"),
-                                               drop = FALSE])
-  dml$meth_high_pct <- 100 * rowMeans(dml_meth[, pd$PCB == "high", drop = FALSE])
+  dml$meth_low_pct  <- 100 * rowMeans(dml_meth[, !is_high, drop = FALSE])
+  dml$meth_high_pct <- 100 * rowMeans(dml_meth[,  is_high, drop = FALSE])
   dml$diff_pct      <- dml$meth_high_pct - dml$meth_low_pct
   dml$direction     <- ifelse(dml$diff_pct > 0, "hyper", "hypo")
-  dml$chrom         <- chr_map[dml$chr]
+  dml$chrom         <- unname(chr_map[dml$chr])
   dml$mean_cov      <- rowMeans(assay(bs, "Cov")[idx, , drop = FALSE])
 
-  dml <- dml[order(dml$fdrs), ]
+  ## Reorder BOTH together. Sorting dml alone would leave the per-sample
+  ## columns appended below belonging to different CpGs than their rows.
+  o        <- order(dml$fdrs)
+  dml      <- dml[o, , drop = FALSE]
+  dml_meth <- dml_meth[o, , drop = FALSE]
+  rownames(dml) <- NULL
 
   write.csv(data.frame(dml, round(100 * dml_meth, 2)),
             file.path(out_dir, "dss_DML_per_sample.csv"), row.names = FALSE)
@@ -392,6 +406,9 @@ if (nrow(dml) > 0) {
   message("  |difference|: median ", round(median(abs(dml$diff_pct)), 2),
           " pp, max ", round(max(abs(dml$diff_pct)), 2), " pp")
 }
+## --- Calling DMRs (p < 0.001) ---
+##  hyper in high-PCB: 13 / hypo: 29
+##  |difference|: median 32.01 pp, max 60.38 pp
 
 ## -----------------------------------------------------------------------------
 ## 6. CALL CANDIDATE REGIONS
@@ -442,8 +459,6 @@ region_meth <- as.matrix(region_meth)
 
 colnames(region_meth) <- rownames(pd)
 
-is_high <- pd$PCB == "high"
-
 dmrs$meth_low_pct  <- 100 * rowMeans(region_meth[, !is_high, drop = FALSE],
                                      na.rm = TRUE)
 dmrs$meth_high_pct <- 100 * rowMeans(region_meth[,  is_high, drop = FALSE],
@@ -453,7 +468,7 @@ dmrs$direction     <- ifelse(dmrs$diff_pct > 0, "hyper", "hypo")
 
 ## human-readable chromosome, for the CSV and the figures. dmrs$chr
 ## keeps the accession so the GRanges and BED below stay valid.
-dmrs$chrom <- chr_map[dmrs$chr]
+dmrs$chrom <- unname(chr_map[dmrs$chr])
 stopifnot(!anyNA(dmrs$chrom))
 
 ## A noisy-data guard: how many animals in each group actually have
@@ -474,7 +489,7 @@ dmrs$rank <- seq_len(nrow(dmrs))
 message("\n--- Candidate summary ---")
 message("Regions          : ", nrow(dmrs))
 message("  hypermethylated in high-PCB: ", sum(dmrs$diff_pct > 0))
-message("  hypomethylated  in high-PCB: ", sum(dmrs$diff_pct < 0))
+message("  hypomethylated  in high-PCB: ", sum(dmrs$diff_pcgt < 0))
 message("Region width (bp): median ", stats::median(dmrs$length))
 message("CpGs per region  : median ", stats::median(dmrs$nCG))
 message("|difference|     : median ", round(stats::median(abs(dmrs$diff_pct)), 2),

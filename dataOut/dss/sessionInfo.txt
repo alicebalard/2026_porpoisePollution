@@ -6,29 +6,23 @@ Matrix products: default
 BLAS/LAPACK: /myriadfs/shared/ucl/apps/openblas/0.3.13-serial/gnu-10.2.0/lib/libopenblas-r0.3.13.so
 
 locale:
- [1] LC_CTYPE=en_GB.UTF-8       LC_NUMERIC=C              
- [3] LC_TIME=en_GB.UTF-8        LC_COLLATE=en_GB.UTF-8    
- [5] LC_MONETARY=en_GB.UTF-8    LC_MESSAGES=en_GB.UTF-8   
- [7] LC_PAPER=en_GB.UTF-8       LC_NAME=C                 
- [9] LC_ADDRESS=C               LC_TELEPHONE=C            
-[11] LC_MEASUREMENT=en_GB.UTF-8 LC_IDENTIFICATION=C       
+ [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8       
+ [4] LC_COLLATE=en_US.UTF-8     LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8   
+ [7] LC_PAPER=en_US.UTF-8       LC_NAME=C                  LC_ADDRESS=C              
+[10] LC_TELEPHONE=C             LC_MEASUREMENT=en_US.UTF-8 LC_IDENTIFICATION=C       
 
 attached base packages:
-[1] parallel  stats4    stats     graphics  grDevices utils     datasets 
-[8] methods   base     
+[1] parallel  stats4    stats     graphics  grDevices utils     datasets  methods  
+[9] base     
 
 other attached packages:
- [1] ggplot2_3.3.6               DelayedMatrixStats_1.18.0  
- [3] HDF5Array_1.24.0            rhdf5_2.40.0               
- [5] DelayedArray_0.22.0         Matrix_1.5-3               
- [7] DSS_2.44.0                  BiocParallel_1.30.2        
- [9] bsseq_1.32.0                SummarizedExperiment_1.26.1
-[11] Biobase_2.56.0              MatrixGenerics_1.8.0       
-[13] matrixStats_0.62.0          GenomicRanges_1.48.0       
-[15] GenomeInfoDb_1.32.2         IRanges_2.30.0             
-[17] S4Vectors_0.34.0            BiocGenerics_0.42.0        
-[19] data.table_1.14.2           readxl_1.4.0               
-[21] here_1.0.2                 
+ [1] ggplot2_3.3.6               DelayedMatrixStats_1.18.0   HDF5Array_1.24.0           
+ [4] rhdf5_2.40.0                DelayedArray_0.22.0         Matrix_1.5-3               
+ [7] DSS_2.44.0                  BiocParallel_1.30.2         bsseq_1.32.0               
+[10] SummarizedExperiment_1.26.1 Biobase_2.56.0              MatrixGenerics_1.8.0       
+[13] matrixStats_0.62.0          GenomicRanges_1.48.0        GenomeInfoDb_1.32.2        
+[16] IRanges_2.30.0              S4Vectors_0.34.0            BiocGenerics_0.42.0        
+[19] data.table_1.14.2           readxl_1.4.0                here_1.0.2                 
 
 loaded via a namespace (and not attached):
  [1] Rcpp_1.0.9               locfit_1.5-9.5           lattice_0.20-45         
