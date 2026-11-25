@@ -47,7 +47,6 @@ set.seed(1234)
 
 cov_dir    <- "/myriadfs/home/ucbt021/Scratch/porpoise_data/destrandedCov/"
 ref_dir    <- "/myriadfs/home/ucbt021/Scratch/porpoise_data/reference"
-asm_report <- file.path(ref_dir, "GCF_963924675.1_mPhoPho1.1_assembly_report.txt")
 meta_file  <- here("dataIn/Table1_sample_metadataFINAL.xlsx")
 out_dir    <- here("dataOut/dss")
 cache_dir  <- here("gitignore/cache")
@@ -90,6 +89,45 @@ dis_merge <- 100
 
 ## At least this fraction of the CpGs in a region must be significant.
 pct_sig   <- 0.5
+
+## -----------------------------------------------------------------------------
+## CHROMOSOME TABLE
+## -----------------------------------------------------------------------------
+## One source of truth for (a) which sequences are assembled chromosomes,
+## (b) their human-readable names, (c) their lengths for Manhattan plots.
+##
+## Accessions are kept everywhere a genomic operation happens; the simplified
+## name is ONLY added as an extra column for tables and figures. Renaming
+## seqlevels would break every findOverlaps against the GFF and every BED file
+## IGV tries to match to the reference FASTA.
+
+## NCBI sequence report: maps RefSeq accessions to chromosome names and
+## carries sequence lengths. Replaces assembly_report.txt, which has the roles
+## but not a usable chromosome-name column.
+seqrep_file <- here("dataIn/sequence_report.tsv")
+
+seqrep <- data.table::fread(seqrep_file, sep = "\t", header = TRUE)
+data.table::setnames(seqrep, make.names(names(seqrep)))
+
+chr_tab <- seqrep[seqrep$Role == "assembled-molecule",
+                  .(refseq = RefSeq.seq.accession,
+                    chrom  = as.character(Chromosome.name),
+                    len    = as.numeric(Seq.length))]
+
+## The report already lists 1..21 then X; keep that order for plotting.
+chr_tab[, idx := seq_len(.N)]
+
+main_chroms <- chr_tab$refseq
+chr_map     <- setNames(chr_tab$chrom, chr_tab$refseq)
+
+message("Assembled chromosomes: ", nrow(chr_tab),
+        " (", paste(utils::head(chr_tab$chrom, 3), collapse = ", "),
+        " ... ", utils::tail(chr_tab$chrom, 1), ")")
+## Assembled chromosomes: 22 (1, 2, 3 ... X)
+
+## NOTE: X is included and the design is males only, so X CpGs are hemizygous --
+## half the effective coverage and no X-inactivation. None of the 42 FDR-passing
+## sites is on X
 
 ## -----------------------------------------------------------------------------
 ## 1. SAMPLE TABLE
@@ -172,13 +210,6 @@ if (dir.exists(h5_filt)) {
     dir            = file.path(cache_dir, "bs_raw_dss"),
     replace        = TRUE
   )
-
-  ## Assembled chromosomes only: the assembly's unplaced scaffolds are short
-  ## and repeat-rich, and contribute little usable signal.
-  asm <- data.table::fread(asm_report, skip = "# Sequence-Name",
-                           sep = "\t", header = TRUE)
-  data.table::setnames(asm, make.names(names(asm)))
-  main_chroms <- asm[asm$Sequence.Role == "assembled-molecule", ]$RefSeq.Accn
 
   bs <- bs_raw[as.character(seqnames(bs_raw)) %in% main_chroms, ]
   message("After chromosome filter: ", format(nrow(bs), big.mark = ","))
@@ -320,6 +351,49 @@ message("Smallest FDR       : ", signif(min(dmlTest$fdrs, na.rm = TRUE), 3))
 ## Smallest FDR       : 1.77e-06
 
 ## -----------------------------------------------------------------------------
+## 5b. PER-SAMPLE METHYLATION AT THE FDR-PASSING CpGs
+## -----------------------------------------------------------------------------
+## DMLtest returns a statistic but no methylation difference, so these sites
+## have no interpretable effect size until we compute one. Same logic as
+## Section 7 does for regions, one CpG at a time.
+
+dml <- dmlTest[!is.na(dmlTest$fdrs) & dmlTest$fdrs < 0.05, ]
+message("\nFDR-passing CpGs (DMLs): ", nrow(dml))
+
+if (nrow(dml) > 0) {
+
+  dml_gr <- GenomicRanges::GRanges(dml$chr, IRanges::IRanges(dml$pos, dml$pos))
+
+  ## type = "equal" rather than match(): exact, and it fails loudly rather
+  ## than returning NA if the coordinate conventions ever drift apart.
+  ov <- GenomicRanges::findOverlaps(dml_gr, bsseq::granges(bs), type = "equal")
+  stopifnot(length(ov) == nrow(dml))
+  idx <- S4Vectors::subjectHits(ov)
+
+  dml_meth <- assay(bs, "M")[idx, , drop = FALSE] /
+              assay(bs, "Cov")[idx, , drop = FALSE]
+  colnames(dml_meth) <- rownames(pd)
+
+  dml$meth_low_pct  <- 100 * rowMeans(dml_meth[, !is_high_dml <- (pd$PCB != "high"),
+                                               drop = FALSE])
+  dml$meth_high_pct <- 100 * rowMeans(dml_meth[, pd$PCB == "high", drop = FALSE])
+  dml$diff_pct      <- dml$meth_high_pct - dml$meth_low_pct
+  dml$direction     <- ifelse(dml$diff_pct > 0, "hyper", "hypo")
+  dml$chrom         <- chr_map[dml$chr]
+  dml$mean_cov      <- rowMeans(assay(bs, "Cov")[idx, , drop = FALSE])
+
+  dml <- dml[order(dml$fdrs), ]
+
+  write.csv(data.frame(dml, round(100 * dml_meth, 2)),
+            file.path(out_dir, "dss_DML_per_sample.csv"), row.names = FALSE)
+
+  message("  hyper in high-PCB: ", sum(dml$diff_pct > 0),
+          " / hypo: ", sum(dml$diff_pct < 0))
+  message("  |difference|: median ", round(median(abs(dml$diff_pct)), 2),
+          " pp, max ", round(max(abs(dml$diff_pct)), 2), " pp")
+}
+
+## -----------------------------------------------------------------------------
 ## 6. CALL CANDIDATE REGIONS
 ## -----------------------------------------------------------------------------
 ## callDMR takes the CpGs below p_threshold, merges neighbours within
@@ -377,6 +451,11 @@ dmrs$meth_high_pct <- 100 * rowMeans(region_meth[,  is_high, drop = FALSE],
 dmrs$diff_pct      <- dmrs$meth_high_pct - dmrs$meth_low_pct
 dmrs$direction     <- ifelse(dmrs$diff_pct > 0, "hyper", "hypo")
 
+## human-readable chromosome, for the CSV and the figures. dmrs$chr
+## keeps the accession so the GRanges and BED below stay valid.
+dmrs$chrom <- chr_map[dmrs$chr]
+stopifnot(!anyNA(dmrs$chrom))
+
 ## A noisy-data guard: how many animals in each group actually have
 ## methylation on the same side of the overall mean? A region driven by one
 ## or two individuals will show a lopsided count here even with a large
@@ -410,7 +489,7 @@ message("|difference|     : median ", round(stats::median(abs(dmrs$diff_pct)), 2
 ## |difference|     : median 11.84 pp, max 33.7 pp
 
 message("\nTop 20 candidates by |areaStat|:")
-print(utils::head(dmrs[, c("rank", "chr", "start", "end", "nCG",
+print(utils::head(dmrs[, c("rank", "chrom", "start", "end", "nCG",
                            "meth_low_pct", "meth_high_pct", "diff_pct",
                            "areaStat", "n_low_above", "n_high_above")], 20),
       digits = 3, row.names = FALSE)
@@ -443,7 +522,7 @@ write.table(
 ## difference worth measuring -- are the ones to follow up.
 p_vol <- ggplot(dmrs, aes(x = diff_pct, y = abs(areaStat))) +
   geom_point(aes(size = nCG), alpha = 0.55, colour = "grey25") +
-  geom_vline(xintercept = 0, colour = "grey50", linewidth = 0.3) +
+  geom_vline(xintercept = 0, colour = "grey50", size = 0.3) +
   scale_size_continuous(range = c(0.8, 3.5)) +
   labs(x = "Methylation difference, high - low PCB (percentage points)",
        y = "|areaStat|", size = "CpGs",
