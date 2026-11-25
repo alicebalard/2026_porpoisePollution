@@ -955,39 +955,43 @@ add_repel <- function(p, d) {
   }
 }
 
-## -- fanned labels for the Manhattan panels ---------------------------------
-## One label per gene, parked at a fixed height in a band above the data, with
-## a segment running down to EVERY feature belonging to that gene. Labels are
-## staggered over `tiers` heights in left-to-right order so neighbours do not
-## collide. Deterministic, unlike repel, which is what makes the segments land
-## exactly on the label.
-fan_labels <- function(d, n_max = Inf, tiers = 3, band = c(1.06, 1.30)) {
-  ok <- !is.na(d$gene) & d$genic
+## -- gene anchors for the Manhattan panels ----------------------------------
+## One label per gene, anchored at that gene's strongest feature so ggrepel can
+## place it close to the data. Where a gene carries several features, faint
+## segments link the anchor to the others, so the label still clearly belongs
+## to the whole cluster and not just to one point.
+gene_anchors <- function(d, n_max = Inf) {
   out <- list(lab = NULL, seg = NULL)
+  ok  <- !is.na(d$gene) & d$genic
   if (!any(ok)) return(out)
 
-  dd   <- d[ok, , drop = FALSE]
-  ymax <- max(d$yval)
+  dd <- d[ok, , drop = FALSE]
 
   ## rank genes by their strongest feature, keep the top n_max
   best <- sort(tapply(dd$yval, dd$gene, max), decreasing = TRUE)
   keep <- names(best)[seq_len(min(n_max, length(best)))]
   dd   <- dd[dd$gene %in% keep, , drop = FALSE]
 
-  lab <- data.frame(gene = keep,
-                    x    = as.numeric(tapply(dd$cum, dd$gene, mean)[keep]),
-                    stringsAsFactors = FALSE)
-  lab <- lab[order(lab$x), ]
-  lab$tier <- (seq_len(nrow(lab)) - 1L) %% tiers
-  lab$y    <- ymax * (band[1] +
-                      (band[2] - band[1]) * lab$tier / max(1, tiers - 1))
+  rows     <- split(seq_len(nrow(dd)), dd$gene)
+  anchor_i <- vapply(rows, function(j) j[which.max(dd$yval[j])], integer(1))
 
-  out$lab <- lab
-  out$seg <- merge(dd[, c("gene", "cum", "yval")], lab, by = "gene")
+  out$lab <- data.frame(cum  = dd$cum[anchor_i],
+                        yval = dd$yval[anchor_i],
+                        lab  = names(rows),
+                        stringsAsFactors = FALSE)
+
+  seg <- do.call(rbind, lapply(names(rows), function(g) {
+    j <- setdiff(rows[[g]], anchor_i[[g]])
+    if (!length(j)) return(NULL)
+    data.frame(cum  = dd$cum[j],  yval = dd$yval[j],
+               ax   = dd$cum[anchor_i[[g]]],
+               ay   = dd$yval[anchor_i[[g]]])
+  }))
+  out$seg <- seg
   out
 }
 
-manhattan <- function(d, fl, ylab, ttl, sub, top_expand = 0.45) {
+manhattan <- function(d, ga, ylab, ttl, sub, top_expand = 0.20) {
   p <- ggplot(d, aes(x = cum, y = yval)) +
     geom_vline(xintercept = chr_bounds, colour = "grey85", size = 0.15) +
     geom_point(aes(colour = shade), size = 1.9, alpha = 0.95,
@@ -1001,14 +1005,27 @@ manhattan <- function(d, fl, ylab, ttl, sub, top_expand = 0.45) {
     theme(panel.grid.major.x = element_blank(),
           panel.grid.minor   = element_blank(),
           axis.text.x        = element_text(size = 7))
-  if (!is.null(fl$lab)) {
-    p <- p +
-      geom_segment(data = fl$seg,
-                   aes(x = cum, y = yval, xend = x, yend = y),
-                   inherit.aes = FALSE, colour = "grey55", size = 0.22) +
-      geom_text(data = fl$lab, aes(x = x, y = y, label = gene),
-                inherit.aes = FALSE, size = 2.5, fontface = "italic",
-                vjust = -0.3)
+
+  ## links from each gene's anchor to its other features, drawn under the label
+  if (!is.null(ga$seg))
+    p <- p + geom_segment(data = ga$seg,
+                          aes(x = cum, y = yval, xend = ax, yend = ay),
+                          inherit.aes = FALSE, colour = "grey60", size = 0.22)
+
+  if (!is.null(ga$lab)) {
+    p <- if (has_repel) {
+      p + ggrepel::geom_text_repel(
+        data = ga$lab, aes(x = cum, y = yval, label = lab),
+        inherit.aes = FALSE, size = 2.5, fontface = "italic",
+        min.segment.length = 0, segment.size = 0.25,
+        segment.colour = "grey55", max.overlaps = Inf,
+        box.padding = 0.35, point.padding = 0.25,
+        direction = "both", seed = 1234)
+    } else {
+      p + geom_text(data = ga$lab, aes(x = cum, y = yval, label = lab),
+                    inherit.aes = FALSE, size = 2.5, fontface = "italic",
+                    vjust = -0.8)
+    }
   }
   p
 }
@@ -1067,9 +1084,8 @@ dC <- data.frame(
   shade = factor(chr_tab$idx[match(dml_ann$chr, chr_tab$refseq)] %% 2),
   gene  = dml_ann$assigned_gene,
   genic = dml_ann$assignment %in% c("promoter", "gene_body"))
-pC <- manhattan(dC, fan_labels(dC),
-                expression(-log[10](p)), "C   CpG-level",
-                "One label per gene, segments to every site in that gene")
+pC <- manhattan(dC, gene_anchors(dC),
+                expression(-log[10](p)), "C   CpG-level")
 
 ## -- Panel D: Manhattan, region level ---------------------------------------
 dD <- data.frame(
@@ -1078,7 +1094,8 @@ dD <- data.frame(
   shade = factor(chr_tab$idx[match(dmr_ann$chr, chr_tab$refseq)] %% 2),
   gene  = dmr_ann$assigned_gene,
   genic = dmr_ann$assignment %in% c("promoter", "gene_body"))
-pD <- manhattan(dD, fan_labels(dD, n_max = 20),
+
+pD <- manhattan(dD, gene_anchors(dD, n_max = 20),
                 "|areaStat|", "D   Region-level",
                 "20 strongest genic genes labelled")
 
