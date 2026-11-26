@@ -1,391 +1,391 @@
-"chr","chrom","start","end","rank","nCG","areaStat","diff_pct","direction","promoter_gene","body_gene","nearest_gene","dist_to_gene","assigned_gene","assignment","geneDescription"
-"NC_089236.1","18",79278916,79279435,1,27,101.387148194363,18.131828204753,"hyper",NA,NA,"SOX1",32845,NA,"distal_intergenic","SRY-box transcription factor 1"
-"NC_089224.1","6",9893747,9894024,2,19,-65.3547316179904,-19.1312070844929,"hypo",NA,"KIF13B","KIF13B",0,"KIF13B","gene_body","kinesin family member 13B"
-"NC_089219.1","1",34334224,34334511,3,16,57.6291257032597,22.2537402733329,"hyper",NA,"GUCA2A","GUCA2A",0,"GUCA2A","gene_body","guanylate cyclase activator 2A"
-"NC_089227.1","9",105035329,105035788,4,15,53.1119679458807,14.3423732212748,"hyper",NA,NA,"PTPRN2",873,"PTPRN2","nearby","protein tyrosine phosphatase receptor type N2"
-"NC_089223.1","5",69628203,69629145,5,13,-52.2800608755712,-21.8195611456863,"hypo","GABRA2",NA,"GABRA2",1200,"GABRA2","promoter","gamma-aminobutyric acid type A receptor subunit alpha2"
-"NC_089231.1","13",71754328,71754640,6,14,-51.2699146423178,-14.0312053819244,"hypo",NA,NA,"LOC136133119",14341,NA,"distal_intergenic","piwi-like protein 3"
-"NC_089220.1","2",111818836,111819079,7,14,-50.5487885975214,-2.93619923112284,"hypo",NA,NA,"PAQR5",23327,NA,"distal_intergenic","progestin and adipoQ receptor family member 5"
-"NC_089231.1","13",31228509,31228779,8,13,-48.0433262780567,-10.1903776455283,"hypo",NA,NA,"SYT4",410680,NA,"distal_intergenic","synaptotagmin 4"
-"NC_089225.1","7",60449855,60450128,9,12,-46.2416882978474,-22.2534454117886,"hypo",NA,NA,"PRKRA",9640,"PRKRA","nearby","protein activator of interferon induced protein kinase EIF2AK2"
-"NC_089231.1","13",71244875,71245796,10,10,-45.8234476293495,-21.5175516721951,"hypo",NA,"GRK3","GRK3",0,"GRK3","gene_body","G protein-coupled receptor kinase 3"
-"NC_089228.1","10",20375649,20376106,11,12,-45.615028426673,-15.1600561232101,"hypo",NA,NA,"MITF",87880,NA,"distal_intergenic","melanocyte inducing transcription factor"
-"NC_089226.1","8",9080202,9080411,12,11,-43.223384953402,-17.774847416455,"hypo",NA,NA,"PKNOX2",74713,NA,"distal_intergenic","PBX/knotted 1 homeobox 2"
-"NC_089227.1","9",58203758,58203999,13,12,43.1617826014169,4.80277188693418,"hyper",NA,NA,"JAZF1",81590,NA,"distal_intergenic","JAZF zinc finger 1"
-"NC_089236.1","18",79278509,79278606,14,12,43.0246520813554,16.0226732279452,"hyper",NA,NA,"SOX1",32438,NA,"distal_intergenic","SRY-box transcription factor 1"
-"NC_089219.1","1",42857380,42857612,15,11,42.9393499315633,7.07843325735696,"hyper",NA,NA,"EPS15",70215,NA,"distal_intergenic","epidermal growth factor receptor pathway substrate 15"
-"NC_089228.1","10",9774791,9774989,16,12,-42.4545570972197,-3.91723089200762,"hypo",NA,NA,"GRM7",54988,NA,"distal_intergenic","glutamate metabotropic receptor 7"
-"NC_089222.1","4",2720467,2720564,17,11,-42.040238768236,-12.4313127297707,"hypo",NA,NA,"OXSM",50375,NA,"distal_intergenic","3-oxoacyl-ACP synthase, mitochondrial"
-"NC_089223.1","5",36624096,36624248,18,11,40.6327016660721,6.73720662546717,"hyper",NA,"PTPN13","PTPN13",0,"PTPN13","gene_body","protein tyrosine phosphatase non-receptor type 13"
-"NC_089230.1","12",3242706,3242828,19,11,-39.5477959226493,-6.02480805964314,"hypo",NA,NA,"PDE10A",141779,NA,"distal_intergenic","phosphodiesterase 10A"
-"NC_089226.1","8",10125014,10125536,20,11,-39.1980148052094,-13.844526028954,"hypo",NA,"GRAMD1B","GRAMD1B",0,"GRAMD1B","gene_body","GRAM domain containing 1B"
-"NC_089221.1","3",84707620,84707724,21,11,38.1080711646686,9.5654436585147,"hyper",NA,NA,"NUDT12",202321,NA,"distal_intergenic","nudix hydrolase 12"
-"NC_089225.1","7",60450323,60450811,22,10,-37.5373720224484,-14.0156344813579,"hypo",NA,NA,"PRKRA",8957,"PRKRA","nearby","protein activator of interferon induced protein kinase EIF2AK2"
-"NC_089220.1","2",159096680,159096848,23,10,37.1307265036661,10.6000774752558,"hyper",NA,"PDSS1","PDSS1",0,"PDSS1","gene_body","decaprenyl diphosphate synthase subunit 1"
-"NC_089237.1","19",25210500,25210850,24,8,36.9326040351574,9.46840679655831,"hyper",NA,"LOC136139078","LOC136139078",0,"LOC136139078","gene_body","leucine-rich repeat-containing protein 37A2-like"
-"NC_089228.1","10",8675833,8676102,25,10,-36.7502984898941,-14.7766124036507,"hypo",NA,NA,"GRM7",200550,NA,"distal_intergenic","glutamate metabotropic receptor 7"
-"NC_089225.1","7",88427179,88427484,26,8,-36.6435293270572,-11.8831687039992,"hypo",NA,"UNC80","UNC80",0,"UNC80","gene_body","unc-80 homolog, NALCN channel complex subunit"
-"NC_089240.1","X",7004223,7004331,27,11,36.6297272387969,24.7979021284906,"hyper",NA,NA,"GPR143",5389,"GPR143","nearby","G protein-coupled receptor 143"
-"NC_089231.1","13",31240660,31240932,28,10,-35.6317872106842,-18.0746974069192,"hypo",NA,NA,"SYT4",398527,NA,"distal_intergenic","synaptotagmin 4"
-"NC_089234.1","16",6070555,6071091,29,9,-34.877703956214,-15.2553980014706,"hypo",NA,"ADAM12","ADAM12",0,"ADAM12","gene_body","ADAM metallopeptidase domain 12"
-"NC_089224.1","6",31196097,31196249,30,10,34.6052759778779,8.78786987741216,"hyper",NA,NA,"TUT7",119878,NA,"distal_intergenic","terminal uridylyl transferase 7"
-"NC_089220.1","2",14397772,14397939,31,10,-34.4138350352453,-3.65774580205486,"hypo",NA,NA,"FOXN3",56709,NA,"distal_intergenic","forkhead box N3"
-"NC_089227.1","9",75049701,75049812,32,10,-33.8992432556832,-6.31876417295733,"hypo",NA,NA,"ANKRD7",401595,NA,"distal_intergenic","ankyrin repeat domain 7"
-"NC_089224.1","6",108697400,108697696,33,9,33.1248825882994,17.0484782507189,"hyper",NA,NA,"IER5L",6041,"IER5L","nearby","immediate early response 5 like"
-"NC_089230.1","12",6999719,7000126,34,8,32.4609192736587,13.1561362136845,"hyper",NA,"PRKN","PRKN",0,"PRKN","gene_body","parkin RBR E3 ubiquitin protein ligase"
-"NC_089219.1","1",96088978,96089278,35,9,31.6517620426955,18.7480291226152,"hyper",NA,"AKNAD1","AKNAD1",0,"AKNAD1","gene_body","AKNA domain containing 1"
-"NC_089221.1","3",45962494,45962992,36,7,-31.1136039511907,-10.9143926823947,"hypo",NA,"RAB3C","RAB3C",0,"RAB3C","gene_body","RAB3C, member RAS oncogene family"
-"NC_089229.1","11",42867976,42868044,37,9,31.0110621512534,22.1886726670864,"hyper","CAPS2","CAPS2","CAPS2",0,"CAPS2","promoter","calcyphosine 2"
-"NC_089236.1","18",80459482,80459691,38,7,-30.9227507233512,-9.6873200074438,"hypo",NA,"CDC16","CDC16",0,"CDC16","gene_body","cell division cycle 16"
-"NC_089230.1","12",39291194,39291270,39,8,-30.2308217776825,-4.32163250096795,"hypo",NA,NA,"GJA1",404045,NA,"distal_intergenic","gap junction protein alpha 1"
-"NC_089232.1","14",57809358,57809695,40,8,30.1514181290174,15.1118626385182,"hyper",NA,NA,"SLC8A1",7717,"SLC8A1","nearby","solute carrier family 8 member A1"
-"NC_089225.1","7",65316282,65316366,41,8,-29.1842598843895,-4.61705800952346,"hypo",NA,NA,"NUP35",336797,NA,"distal_intergenic","nucleoporin 35"
-"NC_089225.1","7",74248695,74248895,42,8,-29.0388542135394,-8.139200422218,"hypo",NA,NA,"TMEFF2",1176198,NA,"distal_intergenic","transmembrane protein with EGF like and two follistatin like domains 2"
-"NC_089224.1","6",49359014,49359228,43,8,28.9848147973044,6.91455456981357,"hyper",NA,"CNTLN","CNTLN",0,"CNTLN","gene_body","centlein"
-"NC_089226.1","8",10180744,10181101,44,8,-28.7055686121528,-25.2339642051458,"hypo",NA,NA,"GRAMD1B",8348,"GRAMD1B","nearby","GRAM domain containing 1B"
-"NC_089235.1","17",74191316,74191437,45,8,-28.3305016563226,-3.27304654659245,"hypo",NA,NA,"KHDRBS3",282924,NA,"distal_intergenic","KH RNA binding domain containing, signal transduction associated 3"
-"NC_089238.1","20",49943443,49943694,46,8,-28.2555206367474,-7.69487331817975,"hypo",NA,"WWOX","WWOX",0,"WWOX","gene_body","WW domain containing oxidoreductase"
-"NC_089231.1","13",62268327,62268422,47,8,28.2091190788083,0.341171823535049,"hyper",NA,"SPIRE1","SPIRE1",0,"SPIRE1","gene_body","spire type actin nucleation factor 1"
-"NC_089235.1","17",13459787,13460137,48,7,-28.1864859414921,-8.90757655757839,"hypo",NA,"CPA6","CPA6",0,"CPA6","gene_body","carboxypeptidase A6"
-"NC_089227.1","9",20975546,20975881,49,8,-28.1182980428477,-16.8547233828043,"hypo",NA,NA,"MAGI2",7306,"MAGI2","nearby","membrane associated guanylate kinase, WW and PDZ domain containing 2"
-"NC_089231.1","13",71233288,71233715,50,7,-27.9515685362097,-20.9937577997014,"hypo",NA,"GRK3","GRK3",0,"GRK3","gene_body","G protein-coupled receptor kinase 3"
-"NC_089239.1","21",4886989,4887280,51,8,27.7021195740494,10.991081789609,"hyper",NA,"ZMAT4","ZMAT4",0,"ZMAT4","gene_body","zinc finger matrin-type 4"
-"NC_089231.1","13",21721964,21722237,52,7,-27.6458097418659,-8.39030705590291,"hypo",NA,NA,"DCC",103477,NA,"distal_intergenic","DCC netrin 1 receptor"
-"NC_089236.1","18",74235765,74236015,53,7,-27.595082003274,-6.54440540372214,"hypo",NA,NA,"EFNB2",995409,NA,"distal_intergenic","ephrin B2"
-"NC_089236.1","18",73360412,73360628,54,8,-27.3251653949999,-5.49229295530118,"hypo",NA,NA,"SLC10A2",941690,NA,"distal_intergenic","solute carrier family 10 member 2"
-"NC_089222.1","4",12342428,12342555,55,8,-26.9890153494166,-17.7725944462878,"hypo",NA,NA,"COLQ",5897,"COLQ","nearby","collagen like tail subunit of asymmetric acetylcholinesterase"
-"NC_089225.1","7",50386626,50386941,56,7,-26.8292333902689,-9.67709175650378,"hypo",NA,NA,"XIRP2",14209,NA,"distal_intergenic","xin actin binding repeat containing 2"
-"NC_089229.1","11",24050217,24051290,57,7,-26.7625787582325,-20.3458630873497,"hypo",NA,NA,"NEDD1",281593,NA,"distal_intergenic","NEDD1 gamma-tubulin ring complex targeting factor"
-"NC_089226.1","8",8523482,8523798,58,6,-26.7310188103682,-15.4311621643142,"hypo",NA,"PATE1","PATE1",0,"PATE1","gene_body","prostate and testis expressed 1"
-"NC_089226.1","8",79948221,79948406,59,7,-26.2648680351598,-10.7636470607548,"hypo",NA,NA,"BDNF",38699,NA,"distal_intergenic","brain derived neurotrophic factor"
-"NC_089221.1","3",147569274,147569588,60,7,-25.9420193248042,-4.79528992041652,"hypo",NA,"RANBP17","RANBP17",0,"RANBP17","gene_body","RAN binding protein 17"
-"NC_089234.1","16",80017350,80017449,61,5,25.9277251399869,14.0419999581258,"hyper",NA,NA,"MAP10",138450,NA,"distal_intergenic","microtubule associated protein 10"
-"NC_089234.1","16",50920678,50920949,62,6,-25.8668892153467,-14.7949137938747,"hypo",NA,NA,"LOC136136576",214241,NA,"distal_intergenic","60S ribosomal export protein NMD3-like"
-"NC_089223.1","5",111917827,111918100,63,6,-25.5653127908846,-9.66323308488694,"hypo",NA,NA,"LARP7",67165,NA,"distal_intergenic","La ribonucleoprotein 7, transcriptional regulator"
-"NC_089220.1","2",17920802,17921043,64,7,-25.0255745154609,-14.9522176415421,"hypo",NA,NA,"FLRT2",454206,NA,"distal_intergenic","fibronectin leucine rich transmembrane protein 2"
-"NC_089223.1","5",69632413,69633503,65,7,-24.918160424805,-12.9730867751012,"hypo",NA,"GABRA2","GABRA2",0,"GABRA2","gene_body","gamma-aminobutyric acid type A receptor subunit alpha2"
-"NC_089236.1","18",49967740,49967871,66,6,-24.4358288383325,-13.548344015007,"hypo",NA,NA,"TBC1D4",480882,NA,"distal_intergenic","TBC1 domain family member 4"
-"NC_089219.1","1",110041293,110041367,67,7,24.3897932192022,9.6915891258402,"hyper",NA,NA,"THEM4",4307,"THEM4","nearby","thioesterase superfamily member 4"
-"NC_089239.1","21",16656403,16656780,68,6,-24.3643400010122,-9.52156494745229,"hypo",NA,"SGCZ","SGCZ",0,"SGCZ","gene_body","sarcoglycan zeta"
-"NC_089232.1","14",48806837,48807136,69,6,-24.3468620946799,-6.91826551294461,"hypo",NA,"NRXN1","NRXN1",0,"NRXN1","gene_body","neurexin 1"
-"NC_089239.1","21",14940333,14940456,70,6,-24.3383752061846,-9.93167025614301,"hypo",NA,NA,"PRAG1",63509,NA,"distal_intergenic","PEAK1 related, kinase-activating pseudokinase 1"
-"NC_089236.1","18",22166466,22166716,71,6,24.2201092637183,9.88980229286378,"hyper",NA,"TSC22D1","TSC22D1",0,"TSC22D1","gene_body","TSC22 domain family member 1"
-"NC_089234.1","16",1658562,1658638,72,7,-24.2099119360161,-5.73854948630634,"hypo",NA,"TCERG1L","TCERG1L",0,"TCERG1L","gene_body","transcription elongation regulator 1 like"
-"NC_089222.1","4",7119841,7120992,73,7,-24.1772785128542,-16.2148080921606,"hypo",NA,NA,"ZNF385D",133737,NA,"distal_intergenic","zinc finger protein 385D"
-"NC_089223.1","5",101139702,101140035,74,6,-24.1714035323186,-15.055335664459,"hypo",NA,"CLNK","CLNK",0,"CLNK","gene_body","cytokine dependent hematopoietic cell linker"
-"NC_089232.1","14",22444548,22444775,75,5,-24.0073751897124,-13.2761347150575,"hypo",NA,NA,"LRRTM4",80488,NA,"distal_intergenic","leucine rich repeat transmembrane neuronal 4"
-"NC_089220.1","2",156659939,156660275,76,6,-23.9890493545116,-7.23429842741093,"hypo",NA,"CELF2","CELF2",0,"CELF2","gene_body","CUGBP Elav-like family member 2"
-"NC_089220.1","2",60473258,60473462,77,6,-23.7288137322961,-11.0316385022211,"hypo",NA,NA,"SSTR1",87712,NA,"distal_intergenic","somatostatin receptor 1"
-"NC_089233.1","15",30442318,30442467,78,7,-23.7133161232376,-11.9643549629363,"hypo",NA,NA,"GRIN2A",211020,NA,"distal_intergenic","glutamate ionotropic receptor NMDA type subunit 2A"
-"NC_089230.1","12",74857245,74857398,79,6,-23.600648357188,-9.8620622293703,"hypo",NA,NA,"TENT5A",249460,NA,"distal_intergenic","terminal nucleotidyltransferase 5A"
-"NC_089221.1","3",159804309,159804524,80,5,-23.4674169669527,-8.49217532594859,"hypo",NA,"WIZ","WIZ",0,"WIZ","gene_body","WIZ zinc finger"
-"NC_089226.1","8",39167690,39167946,81,5,23.3201912663245,16.4345733627232,"hyper",NA,NA,"SESN3",96677,NA,"distal_intergenic","sestrin 3"
-"NC_089230.1","12",13147169,13147245,82,7,23.3128126082811,4.61754718407072,"hyper",NA,"RGS17","RGS17",0,"RGS17","gene_body","regulator of G protein signaling 17"
-"NC_089222.1","4",49298985,49299165,83,6,22.9214102154517,15.6344630354112,"hyper",NA,NA,"ACTRT3",151658,NA,"distal_intergenic","actin related protein T3"
-"NC_089230.1","12",58181043,58181271,84,5,-22.861553400291,-16.2824468136925,"hypo",NA,"FAXC","FAXC",0,"FAXC","gene_body","failed axon connections homolog, metaxin like GST domain containing"
-"NC_089221.1","3",122930597,122930957,85,4,22.8314238838403,18.387182091948,"hyper",NA,NA,"PRELID2",28041,NA,"distal_intergenic","PRELI domain containing 2"
-"NC_089222.1","4",37505606,37505957,86,6,-22.5813921271822,-14.6464680491352,"hypo",NA,"LOC136121954","LOC136121954",0,"LOC136121954","gene_body","vomeronasal type-2 receptor 1-like"
-"NC_089227.1","9",80227455,80227660,87,6,-22.4805110406519,-10.4232938206175,"hypo",NA,NA,"POT1",478898,NA,"distal_intergenic","protection of telomeres 1"
-"NC_089239.1","21",27938327,27938569,88,6,-22.4327458247686,-14.5450927545932,"hypo",NA,"CSMD1","CSMD1",0,"CSMD1","gene_body","CUB and Sushi multiple domains 1"
-"NC_089234.1","16",57224995,57225198,89,6,-22.3180370502954,-20.4782833045164,"hypo",NA,"LRMDA","LRMDA",0,"LRMDA","gene_body","leucine rich melanocyte differentiation associated"
-"NC_089224.1","6",29408209,29408455,90,6,-22.1965609033653,-3.9371538561021,"hypo",NA,"FANCC","FANCC",0,"FANCC","gene_body","FA complementation group C"
-"NC_089237.1","19",3838798,3838947,91,6,-21.992631952695,-18.8402971060319,"hypo",NA,NA,"SOX9",777485,NA,"distal_intergenic","SRY-box transcription factor 9"
-"NC_089219.1","1",24799772,24799867,92,6,21.9360791468649,5.35849568374867,"hyper",NA,"ZCCHC17","ZCCHC17",0,"ZCCHC17","gene_body","zinc finger CCHC-type containing 17"
-"NC_089220.1","2",139653541,139653665,93,6,-21.8977857666722,-21.4085938568639,"hypo",NA,NA,"PRC1",507,"PRC1","nearby","protein regulator of cytokinesis 1"
-"NC_089221.1","3",75857454,75857662,94,5,-21.8964042548484,-12.6731833016964,"hypo",NA,"ARB2A","ARB2A",0,"ARB2A","gene_body","ARB2 cotranscriptional regulator A"
-"NC_089224.1","6",43813739,43814372,95,6,-21.7457834238927,-15.7557507054689,"hypo",NA,NA,"LOC136125038",415717,NA,"distal_intergenic","tigger transposable element-derived protein 1-like"
-"NC_089222.1","4",6657347,6657533,96,6,21.7436131693388,15.7105484176794,"hyper",NA,"ZNF385D","ZNF385D",0,"ZNF385D","gene_body","zinc finger protein 385D"
-"NC_089229.1","11",25185446,25185509,97,6,21.6818852865641,2.68947425193744,"hyper",NA,"CCDC38","CCDC38",0,"CCDC38","gene_body","coiled-coil domain containing 38"
-"NC_089220.1","2",48597696,48597944,98,5,-21.4911864384455,-7.28849983473522,"hypo",NA,NA,"FRMD6",160177,NA,"distal_intergenic","FERM domain containing 6"
-"NC_089222.1","4",105899660,105900155,99,5,-21.3062324333245,-8.92797442528042,"hypo",NA,NA,"HTR1F",65155,NA,"distal_intergenic","5-hydroxytryptamine receptor 1F"
-"NC_089228.1","10",55497798,55498079,100,5,-21.2780534257129,-7.16575698693471,"hypo",NA,NA,"RBMS3",259290,NA,"distal_intergenic","RNA binding motif single stranded interacting protein 3"
-"NC_089233.1","15",2827068,2827317,101,4,-21.2608285183449,-12.4611691335916,"hypo",NA,"SDK1","SDK1",0,"SDK1","gene_body","sidekick cell adhesion molecule 1"
-"NC_089222.1","4",136097644,136097862,102,6,-21.1499645725814,-19.8691482693592,"hypo",NA,"RCAN1","RCAN1",0,"RCAN1","gene_body","regulator of calcineurin 1"
-"NC_089231.1","13",43158215,43158515,103,6,-21.0886378577466,-7.71625281195628,"hypo",NA,"GAREM1","GAREM1",0,"GAREM1","gene_body","GRB2 associated regulator of MAPK1 subtype 1"
-"NC_089220.1","2",147204723,147204955,104,6,-21.066329101203,-10.2863350420188,"hypo",NA,NA,"DIP2C",8867,"DIP2C","nearby","disco interacting protein 2 homolog C"
-"NC_089236.1","18",49966936,49967438,105,6,-20.9324818876609,-15.2132835381735,"hypo",NA,NA,"TBC1D4",481315,NA,"distal_intergenic","TBC1 domain family member 4"
-"NC_089223.1","5",118600391,118600555,106,6,-20.8454414082968,-12.6816597760002,"hypo",NA,NA,"PRDM5",264311,NA,"distal_intergenic","PR/SET domain 5"
-"NC_089226.1","8",5606582,5606731,107,6,-20.8433173308865,-25.3160172789646,"hypo",NA,"ARHGAP32","ARHGAP32",0,"ARHGAP32","gene_body","Rho GTPase activating protein 32"
-"NC_089235.1","17",50374697,50374901,108,5,-20.8039959189836,-9.06251047488021,"hypo",NA,NA,"OXR1",197733,NA,"distal_intergenic","oxidation resistance 1"
-"NC_089223.1","5",6154841,6155177,109,5,-20.696764956303,-10.7534147001537,"hypo",NA,NA,"MARCHF1",70538,NA,"distal_intergenic","membrane associated ring-CH-type finger 1"
-"NC_089233.1","15",23017515,23017571,110,6,-20.6586786963647,-9.11087989749316,"hypo",NA,"VPS35L","VPS35L",0,"VPS35L","gene_body","VPS35 endosomal protein sorting factor like"
-"NC_089237.1","19",30556534,30556615,111,5,-20.5366216432991,-24.916000945904,"hypo",NA,NA,"DYNLL2",15096,NA,"distal_intergenic","dynein light chain LC8-type 2"
-"NC_089223.1","5",4598740,4599051,112,5,-20.5359144353574,-16.2534700455982,"hypo",NA,"FSTL5","FSTL5",0,"FSTL5","gene_body","follistatin like 5"
-"NC_089240.1","X",57544229,57544315,113,6,-20.4663964435119,-2.96581660036252,"hypo",NA,"OPHN1","OPHN1",0,"OPHN1","gene_body","oligophrenin 1"
-"NC_089222.1","4",41602807,41603110,114,6,-20.4537172488968,-23.9936969326779,"hypo",NA,"IFT80","IFT80",0,"IFT80","gene_body","intraflagellar transport 80"
-"NC_089233.1","15",43299540,43299670,115,6,-20.4535244066456,-12.3286482842212,"hypo",NA,NA,"CD93",42030,NA,"distal_intergenic","CD93 molecule"
-"NC_089238.1","20",37776601,37777094,116,5,-20.3785398712251,-18.8967242847545,"hypo",NA,NA,"CDH11",613440,NA,"distal_intergenic","cadherin 11"
-"NC_089240.1","X",9651237,9651671,117,5,-20.2979633803804,-20.8741235594238,"hypo",NA,"FRMPD4","FRMPD4",0,"FRMPD4","gene_body","FERM and PDZ domain containing 4"
-"NC_089224.1","6",86576368,86576551,118,5,20.1481479431059,5.85757347239402,"hyper",NA,NA,"LOC136125103",84909,NA,"distal_intergenic","probable ATP-dependent RNA helicase DDX27"
-"NC_089240.1","X",81732379,81732526,119,5,-20.1179175743208,-13.1625276562701,"hypo",NA,NA,"LOC136142184",369035,NA,"distal_intergenic","igE-binding protein-like"
-"NC_089219.1","1",179406482,179406548,120,6,-20.0541413012583,-10.6942290135193,"hypo",NA,NA,"CDC73",1050280,NA,"distal_intergenic","cell division cycle 73"
-"NC_089227.1","9",16665885,16666110,121,5,-20.0061249089512,-11.514509692955,"hypo",NA,NA,"PIK3CG",23027,NA,"distal_intergenic","phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit gamma"
-"NC_089223.1","5",6201661,6201874,122,5,-19.9980139333369,-10.0758614737955,"hypo",NA,NA,"MARCHF1",117358,NA,"distal_intergenic","membrane associated ring-CH-type finger 1"
-"NC_089221.1","3",78061744,78061911,123,4,19.9900271865122,14.199708091967,"hyper",NA,NA,"ELL2",185664,NA,"distal_intergenic","elongation factor for RNA polymerase II 2"
-"NC_089226.1","8",55172238,55172291,124,5,19.9659798527535,6.3110361100062,"hyper",NA,NA,"AQP11",54278,NA,"distal_intergenic","aquaporin 11"
-"NC_089222.1","4",81518477,81518747,125,5,-19.8912458711852,-18.8432414782058,"hypo",NA,NA,"IGSF11",316543,NA,"distal_intergenic","immunoglobulin superfamily member 11"
-"NC_089226.1","8",61535616,61535764,126,5,19.8092724241345,17.266592165912,"hyper",NA,NA,"CNGA4",165,"CNGA4","nearby","cyclic nucleotide gated channel subunit alpha 4"
-"NC_089229.1","11",24049109,24049402,127,5,-19.7213788162484,-11.8152827806042,"hypo",NA,NA,"NEDD1",283481,NA,"distal_intergenic","NEDD1 gamma-tubulin ring complex targeting factor"
-"NC_089240.1","X",9675183,9675254,128,4,-19.5856307327563,-13.3713294570472,"hypo",NA,"FRMPD4","FRMPD4",0,"FRMPD4","gene_body","FERM and PDZ domain containing 4"
-"NC_089223.1","5",26996653,26997209,129,5,-19.4513428431959,-8.62051413838806,"hypo",NA,"ARHGAP10","ARHGAP10",0,"ARHGAP10","gene_body","Rho GTPase activating protein 10"
-"NC_089221.1","3",25311015,25311157,130,5,-19.3710435670917,-6.80232190423941,"hypo",NA,NA,"LOC136120556",569690,NA,"distal_intergenic","cadherin-6"
-"NC_089221.1","3",8212529,8213229,131,5,-19.3630690228587,-10.944875891469,"hypo",NA,NA,"TAS2R1",59972,NA,"distal_intergenic","taste 2 receptor member 1"
-"NC_089221.1","3",12867539,12867751,132,5,-19.3596559347882,-15.2795734004333,"hypo",NA,NA,"ANKH",171416,NA,"distal_intergenic","ANKH inorganic pyrophosphate transport regulator"
-"NC_089221.1","3",151032861,151033137,133,5,-19.3085018176744,-23.6067206334162,"hypo",NA,NA,"DRD1",264759,NA,"distal_intergenic","dopamine receptor D1"
-"NC_089220.1","2",169116667,169116988,134,5,-19.2462936415958,-6.96053767896828,"hypo",NA,NA,"MCM10",2936,"MCM10","nearby","minichromosome maintenance 10 replication initiation factor"
-"NC_089223.1","5",47004526,47004759,135,5,19.1436597245804,10.9835686692398,"hyper",NA,NA,"ODAPH",2370,"ODAPH","nearby","odontogenesis associated phosphoprotein"
-"NC_089236.1","18",20855852,20856073,136,5,-19.1236837243398,-4.76804604967867,"hypo",NA,"ZC3H13","ZC3H13",0,"ZC3H13","gene_body","zinc finger CCCH-type containing 13"
-"NC_089223.1","5",58838914,58839131,137,5,-19.1234819684463,-12.642173282763,"hypo",NA,NA,"ADGRL3",266664,NA,"distal_intergenic","adhesion G protein-coupled receptor L3"
-"NC_089221.1","3",167468584,167468744,138,4,-19.0198232789577,-18.7204668800006,"hypo","ELAVL1",NA,"ELAVL1",650,"ELAVL1","promoter","ELAV like RNA binding protein 1"
-"NC_089222.1","4",30170830,30171074,139,5,-19.0102981876343,-12.8169127598788,"hypo",NA,NA,"AGTR1",173752,NA,"distal_intergenic","angiotensin II receptor type 1"
-"NC_089226.1","8",8395949,8396186,140,5,-18.9909823600421,-11.0511547177835,"hypo",NA,"CDON","CDON",0,"CDON","gene_body","cell adhesion associated, oncogene regulated"
-"NC_089225.1","7",85150242,85150617,141,5,-18.7931856484503,-11.1925830510273,"hypo",NA,NA,"NRP2",37051,NA,"distal_intergenic","neuropilin 2"
-"NC_089222.1","4",54587895,54588039,142,5,-18.7721564986031,-5.78327857905873,"hypo",NA,"NAALADL2","NAALADL2",0,"NAALADL2","gene_body","N-acetylated alpha-linked acidic dipeptidase like 2"
-"NC_089239.1","21",2879085,2879149,143,5,18.7338467883028,6.98420974906422,"hyper","POMK",NA,"POMK",1243,"POMK","promoter","protein O-mannose kinase"
-"NC_089238.1","20",5426376,5427044,144,5,18.6550687372452,12.5164762798407,"hyper",NA,NA,"LOC136140808",5506,"LOC136140808","nearby","zinc finger protein 350-like"
-"NC_089225.1","7",85222657,85222844,145,5,-18.5113913300539,-17.2287384713797,"hypo",NA,NA,"INO80D",96887,NA,"distal_intergenic","INO80 complex subunit D"
-"NC_089239.1","21",35140158,35140317,146,4,-18.4550433722315,-9.80958311264884,"hypo",NA,NA,"TENM3",688225,NA,"distal_intergenic","teneurin transmembrane protein 3"
-"NC_089232.1","14",7599067,7599576,147,4,18.4147025938879,23.6793646498433,"hyper",NA,"TSGA10","TSGA10",0,"TSGA10","gene_body","testis specific 10"
-"NC_089222.1","4",32505478,32505571,148,5,-18.3226004647587,-9.64008708809506,"hypo",NA,NA,"MED12L",29880,NA,"distal_intergenic","mediator complex subunit 12L"
-"NC_089239.1","21",16414382,16414786,149,4,-18.242452373564,-12.2123417795631,"hypo",NA,"SGCZ","SGCZ",0,"SGCZ","gene_body","sarcoglycan zeta"
-"NC_089227.1","9",97446313,97446487,150,5,-18.2038010422049,-18.4129079916135,"hypo",NA,"CNTNAP2","CNTNAP2",0,"CNTNAP2","gene_body","contactin associated protein 2"
-"NC_089225.1","7",97907803,97908030,151,5,-18.1446577054772,-10.8097582565796,"hypo",NA,NA,"SLC4A3",810164,NA,"distal_intergenic","solute carrier family 4 member 3"
-"NC_089234.1","16",49642201,49642383,152,5,-18.1253520001751,-18.6395411347679,"hypo",NA,NA,"GRID1",150125,NA,"distal_intergenic","glutamate ionotropic receptor delta type subunit 1"
-"NC_089223.1","5",84246391,84246618,153,4,-18.0924394603955,-10.9880357780491,"hypo",NA,NA,"PCDH7",1409070,NA,"distal_intergenic","protocadherin 7"
-"NC_089226.1","8",45772212,45772537,154,5,-18.0788242506324,-14.1582702141723,"hypo",NA,NA,"RAB38",292837,NA,"distal_intergenic","RAB38, member RAS oncogene family"
-"NC_089236.1","18",63052170,63052591,155,5,-18.0448092944971,-14.4261500503352,"hypo",NA,"GPC5","GPC5",0,"GPC5","gene_body","glypican 5"
-"NC_089229.1","11",1515206,1515331,156,5,-17.9471225838845,-15.7397275965892,"hypo",NA,NA,"TAFA5",148795,NA,"distal_intergenic","TAFA chemokine like family member 5"
-"NC_089220.1","2",57124323,57124416,157,5,-17.9197593176763,-8.19913700051343,"hypo",NA,NA,"LRFN5",128992,NA,"distal_intergenic","leucine rich repeat and fibronectin type III domain containing 5"
-"NC_089230.1","12",14967979,14968156,158,5,-17.9047956362105,-7.35994963988819,"hypo",NA,"MTHFD1L","MTHFD1L",0,"MTHFD1L","gene_body","methylenetetrahydrofolate dehydrogenase (NADP+ dependent) 1 like"
-"NC_089229.1","11",45909731,45910135,159,5,-17.8186023969315,-9.9679629439327,"hypo",NA,"TSPAN8","TSPAN8",0,"TSPAN8","gene_body","tetraspanin 8"
-"NC_089231.1","13",11676141,11676365,160,4,-17.8099784358952,-18.2752752938902,"hypo",NA,NA,"CDH7",449120,NA,"distal_intergenic","cadherin 7"
-"NC_089230.1","12",7940101,7940175,161,5,-17.8017163721579,-10.2053420693239,"hypo",NA,NA,"SOD2",5036,"SOD2","nearby","superoxide dismutase 2"
-"NC_089240.1","X",26375658,26375883,162,4,-17.7983783780611,-23.4750008036252,"hypo",NA,NA,"TASL",15715,NA,"distal_intergenic","TLR adaptor interacting with endolysosomal SLC15A4"
-"NC_089222.1","4",6224302,6224628,163,5,-17.798269947835,-12.0418474550481,"hypo",NA,NA,"ZNF385D",427045,NA,"distal_intergenic","zinc finger protein 385D"
-"NC_089224.1","6",49272395,49272651,164,5,17.7650287071538,8.78986569090712,"hyper",NA,"CNTLN","CNTLN",0,"CNTLN","gene_body","centlein"
-"NC_089220.1","2",91568268,91568391,165,5,-17.7595589709206,-15.9730756966959,"hypo",NA,"SHC4","SHC4",0,"SHC4","gene_body","SHC adaptor protein 4"
-"NC_089223.1","5",29238977,29239202,166,5,-17.7378711030663,-9.77635438270561,"hypo",NA,NA,"DCLK2",33601,NA,"distal_intergenic","doublecortin like kinase 2"
-"NC_089224.1","6",24773058,24773118,167,5,-17.724105644073,-7.09107713987464,"hypo","MFSD14B",NA,"MFSD14B",612,"MFSD14B","promoter","major facilitator superfamily domain containing 14B"
-"NC_089232.1","14",76406667,76406859,168,5,17.7035148582448,6.8109955953926,"hyper",NA,NA,"NT5C1B",30677,NA,"distal_intergenic","5'-nucleotidase, cytosolic IB"
-"NC_089225.1","7",104488356,104488426,169,4,-17.6990698687174,-13.2650662447996,"hypo",NA,"SPHKAP","SPHKAP",0,"SPHKAP","gene_body","SPHK1 interactor, AKAP domain containing"
-"NC_089240.1","X",4481354,4481600,170,5,-17.6639364240381,-8.43773409818415,"hypo",NA,NA,"PUDP",138135,NA,"distal_intergenic","pseudouridine 5'-phosphatase"
-"NC_089223.1","5",9936630,9936856,171,5,-17.6180058154037,-5.81324780671598,"hypo",NA,"CCSER1","CCSER1",0,"CCSER1","gene_body","coiled-coil serine rich protein 1"
-"NC_089223.1","5",44483057,44483251,172,4,17.6171250100501,12.1501760350147,"hyper",NA,"FRAS1","FRAS1",0,"FRAS1","gene_body","Fraser extracellular matrix complex subunit 1"
-"NC_089236.1","18",79278693,79278748,173,5,17.5494654849751,8.19645652566108,"hyper",NA,NA,"SOX1",32622,NA,"distal_intergenic","SRY-box transcription factor 1"
-"NC_089219.1","1",34207049,34207212,174,5,17.4812433589176,29.607094697489,"hyper",NA,NA,"GUCA2B",121207,NA,"distal_intergenic","guanylate cyclase activator 2B"
-"NC_089224.1","6",96002140,96002246,175,5,-17.4358975359498,-9.23881154589634,"hypo",NA,"AKNA","AKNA",0,"AKNA","gene_body","AT-hook transcription factor"
-"NC_089234.1","16",6073057,6073879,176,4,-17.4303973141195,-33.7008673009943,"hypo",NA,"ADAM12","ADAM12",0,"ADAM12","gene_body","ADAM metallopeptidase domain 12"
-"NC_089219.1","1",24799962,24800035,177,5,17.4291981795391,5.32667048595937,"hyper",NA,"ZCCHC17","ZCCHC17",0,"ZCCHC17","gene_body","zinc finger CCHC-type containing 17"
-"NC_089224.1","6",11489054,11489119,178,5,-17.4261942924282,-20.9110594278397,"hypo",NA,NA,"SCARA3",16565,NA,"distal_intergenic","scavenger receptor class A member 3"
-"NC_089230.1","12",20986903,20986986,179,5,-17.3794990229717,-7.8343535380601,"hypo",NA,NA,"PHACTR2",80115,NA,"distal_intergenic","phosphatase and actin regulator 2"
-"NC_089222.1","4",140876847,140876900,180,5,-17.3705773218646,-16.6464120672288,"hypo",NA,NA,"B3GALT5",24294,NA,"distal_intergenic","beta-1,3-galactosyltransferase 5"
-"NC_089219.1","1",70574353,70574641,181,5,-17.3684507921517,-8.98896520270434,"hypo",NA,NA,"ADGRL2",1239553,NA,"distal_intergenic","adhesion G protein-coupled receptor L2"
-"NC_089226.1","8",52627018,52627228,182,4,-17.3472711639246,-18.2519663300399,"hypo",NA,NA,"TENM4",1133599,NA,"distal_intergenic","teneurin transmembrane protein 4"
-"NC_089226.1","8",10151863,10151994,183,4,-17.3199482014765,-13.5511675499748,"hypo",NA,"GRAMD1B","GRAMD1B",0,"GRAMD1B","gene_body","GRAM domain containing 1B"
-"NC_089238.1","20",41509120,41509334,184,4,-17.2735671332429,-15.007662752709,"hypo",NA,NA,"LOC136140315",6209,"LOC136140315","nearby","zinc finger protein 90-like"
-"NC_089222.1","4",101012618,101012993,185,5,-17.263954564423,-14.7163279612035,"hypo",NA,"EPHA6","EPHA6",0,"EPHA6","gene_body","EPH receptor A6"
-"NC_089231.1","13",61042767,61042923,186,5,17.2522529258336,18.5325634490495,"hyper",NA,NA,"APCDD1",125333,NA,"distal_intergenic","APC down-regulated 1"
-"NC_089219.1","1",46950370,46950486,187,4,-17.2439930640145,-12.4791471092855,"hypo",NA,NA,"USP24",638748,NA,"distal_intergenic","ubiquitin specific peptidase 24"
-"NC_089236.1","18",14086881,14087053,188,5,-17.1771860057772,-3.56392208195896,"hypo",NA,NA,"NHLRC3",43655,NA,"distal_intergenic","NHL repeat containing 3"
-"NC_089219.1","1",160517852,160518077,189,5,-17.1754633896328,-9.31552020061305,"hypo",NA,"CATSPERE","CATSPERE",0,"CATSPERE","gene_body","catsper channel auxiliary subunit epsilon"
-"NC_089236.1","18",45318150,45318229,190,5,-17.1384846001811,-8.62893774854605,"hypo",NA,NA,"LOC136137546",1187201,NA,"distal_intergenic","transcription factor TFIIIB component B'' homolog"
-"NC_089229.1","11",39211944,39212119,191,5,17.1363190773334,8.08490271751242,"hyper",NA,"SYT1","SYT1",0,"SYT1","gene_body","synaptotagmin 1"
-"NC_089226.1","8",34335561,34336144,192,4,-17.1332248563397,-17.2615874805205,"hypo",NA,"CNTN5","CNTN5",0,"CNTN5","gene_body","contactin 5"
-"NC_089230.1","12",35356568,35356714,193,4,-17.0575951808516,-6.48893073514537,"hypo",NA,NA,"CENPW",127126,NA,"distal_intergenic","centromere protein W"
-"NC_089237.1","19",48376138,48376278,194,5,17.0215535674995,-0.742830279430834,"hypo",NA,NA,"ZZEF1",7084,"ZZEF1","nearby","zinc finger ZZ-type and EF-hand domain containing 1"
-"NC_089232.1","14",85760179,85760615,195,4,-16.9710763518205,-13.3485646889621,"hypo",NA,NA,"CMPK2",224200,NA,"distal_intergenic","cytidine/uridine monophosphate kinase 2"
-"NC_089223.1","5",10656690,10656791,196,4,-16.9287956749087,-14.8984597787155,"hypo",NA,"CCSER1","CCSER1",0,"CCSER1","gene_body","coiled-coil serine rich protein 1"
-"NC_089238.1","20",40120870,40121185,197,4,-16.90927254635,-11.2386989906943,"hypo",NA,"NAE1","NAE1",0,"NAE1","gene_body","NEDD8 activating enzyme E1 subunit 1"
-"NC_089234.1","16",16004419,16004708,198,4,16.8922444188432,24.3840419247462,"hyper",NA,NA,"CCDC186",3853,"CCDC186","nearby","coiled-coil domain containing 186"
-"NC_089231.1","13",81442751,81443007,199,4,-16.866470973404,-9.67025106823428,"hypo",NA,"CUX2","CUX2",0,"CUX2","gene_body","cut like homeobox 2"
-"NC_089235.1","17",3512515,3512578,200,5,-16.8592390792354,-14.2377563388043,"hypo",NA,NA,"ATP6V1H",52781,NA,"distal_intergenic","ATPase H+ transporting V1 subunit H"
-"NC_089240.1","X",50215575,50215648,201,5,16.8190452238042,21.1317094051217,"hyper",NA,NA,"LOC136142849",144166,NA,"distal_intergenic","zinc finger X-linked protein ZXDB-like"
-"NC_089232.1","14",88579327,88579430,202,4,-16.8017919461619,-18.3260060206867,"hypo",NA,NA,"MYT1L",361868,NA,"distal_intergenic","myelin transcription factor 1 like"
-"NC_089223.1","5",5226341,5226577,203,4,-16.6912383696608,-18.7654087561875,"hypo",NA,NA,"NAF1",190751,NA,"distal_intergenic","nuclear assembly factor 1 ribonucleoprotein"
-"NC_089230.1","12",31915295,31915398,204,4,-16.6526903774659,-13.0580903798172,"hypo",NA,NA,"TMEM200A",15159,NA,"distal_intergenic","transmembrane protein 200A"
-"NC_089220.1","2",40117591,40117698,205,5,-16.6221939897451,-1.29747123120593,"hypo",NA,"MNAT1","MNAT1",0,"MNAT1","gene_body","MNAT1 component of CDK activating kinase"
-"NC_089234.1","16",22011668,22011824,206,4,-16.5784463837295,-1.80216387672182,"hypo",NA,"SORCS1","SORCS1",0,"SORCS1","gene_body","sortilin related VPS10 domain containing receptor 1"
-"NC_089222.1","4",136097228,136097291,207,5,-16.5579090153545,-9.89188250554866,"hypo",NA,"RCAN1","RCAN1",0,"RCAN1","gene_body","regulator of calcineurin 1"
-"NC_089240.1","X",100755187,100755268,208,4,-16.515374749986,-11.0757341858348,"hypo",NA,NA,"SEPTIN6",13555,NA,"distal_intergenic","septin 6"
-"NC_089224.1","6",92709124,92709313,209,4,-16.4801738851481,-10.2972754046669,"hypo",NA,"SVEP1","SVEP1",0,"SVEP1","gene_body","sushi, von Willebrand factor type A, EGF and pentraxin domain containing 1"
-"NC_089224.1","6",30590077,30590166,210,4,-16.4517592579344,-4.87102405492698,"hypo",NA,NA,"GAS1",199928,NA,"distal_intergenic","growth arrest specific 1"
-"NC_089220.1","2",96093416,96093677,211,4,-16.4510567175096,-13.8194642329112,"hypo",NA,NA,"MYO5A",12481,NA,"distal_intergenic","myosin VA"
-"NC_089234.1","16",33530960,33531024,212,4,16.2941003595122,4.91351850134106,"hyper",NA,NA,"MYOF",90722,NA,"distal_intergenic","myoferlin"
-"NC_089235.1","17",69637232,69637500,213,4,-16.2857534133317,-20.4537247730247,"hypo",NA,NA,"GSDMC",601814,NA,"distal_intergenic","gasdermin C"
-"NC_089237.1","19",26129314,26129542,214,4,-16.131567832703,-11.7095019730677,"hypo",NA,"SYNRG","SYNRG",0,"SYNRG","gene_body","synergin gamma"
-"NC_089234.1","16",23306255,23306749,215,4,-16.1214969149447,-13.6043851414973,"hypo",NA,NA,"SORCS3",307874,NA,"distal_intergenic","sortilin related VPS10 domain containing receptor 3"
-"NC_089233.1","15",67759202,67759390,216,4,-16.1179590783825,-9.50979982444575,"hypo",NA,NA,"DHX35",518978,NA,"distal_intergenic","DEAH-box helicase 35"
-"NC_089231.1","13",44760528,44760728,217,4,-16.1158191065814,-12.732026566851,"hypo",NA,NA,"DSC3",373135,NA,"distal_intergenic","desmocollin 3"
-"NC_089222.1","4",136159153,136159398,218,4,-16.0910917088969,-14.7980793370488,"hypo",NA,"RCAN1","RCAN1",0,"RCAN1","gene_body","regulator of calcineurin 1"
-"NC_089240.1","X",121727246,121727327,219,4,-16.0430298183996,-15.1508008622247,"hypo",NA,NA,"SLITRK2",485225,NA,"distal_intergenic","SLIT and NTRK like family member 2"
-"NC_089226.1","8",19548437,19548635,220,4,-15.9980602062191,-11.9577425606048,"hypo",NA,"NCAM1","NCAM1",0,"NCAM1","gene_body","neural cell adhesion molecule 1"
-"NC_089228.1","10",84827712,84827991,221,4,-15.9812466992705,-27.1381507638931,"hypo",NA,NA,"LOC136129688",6455,"LOC136129688","nearby","histone H2B type 1-A"
-"NC_089221.1","3",134325397,134325751,222,4,-15.9481806586441,-13.6611617800358,"hypo",NA,NA,"CLINT1",213338,NA,"distal_intergenic","clathrin interactor 1"
-"NC_089222.1","4",127931169,127931382,223,4,15.8777631622316,9.09416082021302,"hyper",NA,"APP","APP",0,"APP","gene_body","amyloid beta precursor protein"
-"NC_089223.1","5",133205811,133205891,224,4,-15.8363885456056,-4.0489462441933,"hypo",NA,NA,"PCDH18",67457,NA,"distal_intergenic","protocadherin 18"
-"NC_089223.1","5",55144426,55144608,225,4,15.802233094836,22.2477688303776,"hyper",NA,NA,"EPHA5",52388,NA,"distal_intergenic","EPH receptor A5"
-"NC_089225.1","7",57030542,57030667,226,4,15.8000596897101,13.1372192588719,"hyper",NA,NA,"CHRNA1",546,"CHRNA1","nearby","cholinergic receptor nicotinic alpha 1 subunit"
-"NC_089222.1","4",114767449,114767566,227,4,-15.7388688604568,-7.71245698466539,"hypo",NA,NA,"ROBO1",250293,NA,"distal_intergenic","roundabout guidance receptor 1"
-"NC_089222.1","4",124539735,124539840,228,4,15.7135918370697,12.0063843833026,"hyper",NA,NA,"NCAM2",787410,NA,"distal_intergenic","neural cell adhesion molecule 2"
-"NC_089224.1","6",76519733,76519828,229,4,15.6994088638014,15.7352417111982,"hyper",NA,NA,"LOC136124322",23410,NA,"distal_intergenic","transducin-like enhancer protein 1"
-"NC_089225.1","7",104503528,104503779,230,4,-15.6891614774397,-9.24515470285846,"hypo",NA,"SPHKAP","SPHKAP",0,"SPHKAP","gene_body","SPHK1 interactor, AKAP domain containing"
-"NC_089233.1","15",50708193,50708315,231,4,15.6883635213495,13.1010732697422,"hyper",NA,"SNAP25","SNAP25",0,"SNAP25","gene_body","synaptosome associated protein 25"
-"NC_089224.1","6",90324028,90324187,232,4,15.6831037868448,16.6257942045895,"hyper",NA,NA,"LOC136124761",29047,NA,"distal_intergenic","signal peptidase complex catalytic subunit SEC11A-like"
-"NC_089221.1","3",62743618,62743828,233,4,-15.681563874663,-11.8846992570462,"hypo",NA,NA,"ARSB",78617,NA,"distal_intergenic","arylsulfatase B"
-"NC_089232.1","14",12098107,12098247,234,4,15.6156170694823,6.93680957668674,"hyper",NA,NA,"IL37",18825,NA,"distal_intergenic","interleukin 37"
-"NC_089227.1","9",60402556,60402655,235,4,-15.5562737176815,-4.77958333472139,"hypo",NA,"MINDY4","MINDY4",0,"MINDY4","gene_body","MINDY lysine 48 deubiquitinase 4"
-"NC_089223.1","5",63958002,63958166,236,4,15.536644439306,13.1721540527518,"hyper",NA,NA,"EXOC1L",18702,NA,"distal_intergenic","exocyst complex component 1 like"
-"NC_089221.1","3",22390978,22391231,237,4,-15.4788282516537,-13.4886454923987,"hypo",NA,NA,"CDH9",33984,NA,"distal_intergenic","cadherin 9"
-"NC_089220.1","2",119910974,119911278,238,4,-15.4133134595638,-12.2098215986129,"hypo",NA,"TBC1D2B","TBC1D2B",0,"TBC1D2B","gene_body","TBC1 domain family member 2B"
-"NC_089228.1","10",100786086,100786352,239,4,15.4098959603344,9.56064065932433,"hyper",NA,NA,"LY86",83956,NA,"distal_intergenic","lymphocyte antigen 86"
-"NC_089234.1","16",6068579,6068995,240,4,-15.4015474787418,-10.3139395476299,"hypo",NA,"ADAM12","ADAM12",0,"ADAM12","gene_body","ADAM metallopeptidase domain 12"
-"NC_089232.1","14",17860782,17860895,241,4,-15.3922098782929,-15.1527811290086,"hypo",NA,NA,"CTNNA2",1260838,NA,"distal_intergenic","catenin alpha 2"
-"NC_089222.1","4",116009201,116009494,242,4,-15.386611612297,-13.3885501790827,"hypo",NA,NA,"ROBO2",83857,NA,"distal_intergenic","roundabout guidance receptor 2"
-"NC_089220.1","2",10162572,10162726,243,4,15.3833461328729,9.94558411431687,"hyper",NA,"DDX24","DDX24",0,"DDX24","gene_body","DEAD-box helicase 24"
-"NC_089229.1","11",89351057,89351134,244,4,-15.3641303704619,-12.6072414581343,"hypo",NA,NA,"LMO3",44152,NA,"distal_intergenic","LIM domain only 3"
-"NC_089227.1","9",58170863,58171426,245,4,15.2854365011767,13.9221849937163,"hyper",NA,NA,"JAZF1",48695,NA,"distal_intergenic","JAZF zinc finger 1"
-"NC_089224.1","6",68517972,68518159,246,4,-15.2630610583051,-9.02519048024416,"hypo",NA,NA,"ZFAND5",27480,NA,"distal_intergenic","zinc finger AN1-type containing 5"
-"NC_089220.1","2",92051567,92051807,247,4,-15.2622677408353,-11.0382195203052,"hypo",NA,"FAM227B","FAM227B",0,"FAM227B","gene_body","family with sequence similarity 227 member B"
-"NC_089223.1","5",8401215,8401438,248,4,15.2523794027574,14.3263912978302,"hyper",NA,NA,"TIGD2",23560,NA,"distal_intergenic","tigger transposable element derived 2"
-"NC_089230.1","12",86129348,86129639,249,4,-15.2432602133654,-10.7413575746912,"hypo",NA,NA,"LOC136131925",429120,NA,"distal_intergenic","large ribosomal subunit protein eL42-like"
-"NC_089227.1","9",10679987,10680070,250,4,-15.2346372606882,-25.1178734844463,"hypo",NA,NA,"C9H7orf25",15440,NA,"distal_intergenic","chromosome 9 C7orf25 homolog"
-"NC_089222.1","4",68420981,68421098,251,4,15.2137692347472,7.4693296771907,"hyper",NA,NA,"CLDN1",7528,"CLDN1","nearby","claudin 1"
-"NC_089239.1","21",16821396,16821603,252,4,-15.2085608648845,-13.116756016013,"hypo",NA,"SGCZ","SGCZ",0,"SGCZ","gene_body","sarcoglycan zeta"
-"NC_089219.1","1",184018923,184019117,253,4,-15.190557172408,-15.5187833776309,"hypo",NA,NA,"NR5A2",514099,NA,"distal_intergenic","nuclear receptor subfamily 5 group A member 2"
-"NC_089231.1","13",80409382,80409675,254,4,15.1885582734763,17.6476755002945,"hyper",NA,"CCDC60","CCDC60",0,"CCDC60","gene_body","coiled-coil domain containing 60"
-"NC_089235.1","17",9455255,9455680,255,4,-15.1698047689145,-12.5966883622014,"hypo",NA,"NKAIN3","NKAIN3",0,"NKAIN3","gene_body","sodium/potassium transporting ATPase interacting 3"
-"NC_089220.1","2",141872492,141872610,256,4,15.1684132048872,8.51023214318118,"hyper",NA,"ADAMTSL3","ADAMTSL3",0,"ADAMTSL3","gene_body","ADAMTS like 3"
-"NC_089237.1","19",45437460,45437893,257,4,-15.1435832961563,-15.1429242909525,"hypo",NA,"BLMH","BLMH",0,"BLMH","gene_body","bleomycin hydrolase"
-"NC_089221.1","3",28840211,28840562,258,4,-15.1393641767169,-10.2051325816214,"hypo",NA,"TTC23L","TTC23L",0,"TTC23L","gene_body","tetratricopeptide repeat domain 23 like"
-"NC_089220.1","2",103548495,103549131,259,4,-15.132693648832,-22.5734874263153,"hypo",NA,"ICE2","ICE2",0,"ICE2","gene_body","interactor of little elongation complex ELL subunit 2"
-"NC_089223.1","5",6149424,6149592,260,4,-15.1317622888028,-14.7323091233943,"hypo",NA,NA,"MARCHF1",65121,NA,"distal_intergenic","membrane associated ring-CH-type finger 1"
-"NC_089223.1","5",22476697,22476751,261,4,15.1007417864568,9.32099350358,"hyper",NA,"INPP4B","INPP4B",0,"INPP4B","gene_body","inositol polyphosphate-4-phosphatase type II B"
-"NC_089236.1","18",3994442,3994526,262,4,-15.0940265218462,-15.0369572322602,"hypo",NA,"ATP8A2","ATP8A2",0,"ATP8A2","gene_body","ATPase phospholipid transporting 8A2"
-"NC_089225.1","7",60449683,60449740,263,4,-15.0696012380778,-20.1071910597734,"hypo",NA,NA,"PRKRA",10028,NA,"distal_intergenic","protein activator of interferon induced protein kinase EIF2AK2"
-"NC_089234.1","16",22197063,22197419,264,4,-15.0564481187674,-11.2373006454428,"hypo",NA,"SORCS1","SORCS1",0,"SORCS1","gene_body","sortilin related VPS10 domain containing receptor 1"
-"NC_089224.1","6",14453933,14454074,265,4,-15.0557440829543,-5.31417141780329,"hypo",NA,NA,"ADAM28",84183,NA,"distal_intergenic","ADAM metallopeptidase domain 28"
-"NC_089222.1","4",30179828,30180171,266,4,-15.0441617622108,-18.2574545782009,"hypo",NA,NA,"AGTR1",164655,NA,"distal_intergenic","angiotensin II receptor type 1"
-"NC_089230.1","12",47174766,47174941,267,4,-15.0275753590791,-10.9041715291972,"hypo",NA,"LAMA4","LAMA4",0,"LAMA4","gene_body","laminin subunit alpha 4"
-"NC_089233.1","15",2912456,2912585,268,4,-15.014460748152,-6.76981836089074,"hypo",NA,"SDK1","SDK1",0,"SDK1","gene_body","sidekick cell adhesion molecule 1"
-"NC_089226.1","8",25944627,25944680,269,4,-14.9697508890333,-5.76126166964565,"hypo",NA,NA,"GUCY1A2",268445,NA,"distal_intergenic","guanylate cyclase 1 soluble subunit alpha 2"
-"NC_089222.1","4",7277508,7277662,270,4,-14.9616333798303,-10.8950643756492,"hypo",NA,NA,"ZNF385D",291404,NA,"distal_intergenic","zinc finger protein 385D"
-"NC_089222.1","4",43661446,43662057,271,4,-14.9545346822381,-20.7397211574795,"hypo",NA,NA,"OTOL1",879805,NA,"distal_intergenic","otolin 1"
-"NC_089239.1","21",8261819,8262065,272,4,-14.9498780441689,-11.5432408105673,"hypo",NA,NA,"KCNU1",287874,NA,"distal_intergenic","potassium calcium-activated channel subfamily U member 1"
-"NC_089231.1","13",42766595,42766685,273,4,-14.9410441395887,-18.8959199635955,"hypo",NA,NA,"LOC136133180",38591,NA,"distal_intergenic","large ribosomal subunit protein P1-like"
-"NC_089233.1","15",25606554,25606682,274,4,14.9196942311261,9.12683924577878,"hyper",NA,"MARF1","MARF1",0,"MARF1","gene_body","meiosis regulator and mRNA stability factor 1"
-"NC_089236.1","18",49962502,49962617,275,4,-14.9127915299274,-13.3382788645584,"hypo",NA,NA,"TBC1D4",486136,NA,"distal_intergenic","TBC1 domain family member 4"
-"NC_089222.1","4",117596858,117597086,276,4,-14.8782221491881,-16.4268564595541,"hypo",NA,NA,"SAMSN1",18396,NA,"distal_intergenic","SAM domain, SH3 domain and nuclear localization signals 1"
-"NC_089236.1","18",38983673,38983921,277,4,-14.8708377928977,-16.3787322154407,"hypo",NA,"PCDH9","PCDH9",0,"PCDH9","gene_body","protocadherin 9"
-"NC_089238.1","20",45047141,45047367,278,4,-14.8685362393014,-11.8120212091307,"hypo",NA,"PHLPP2","PHLPP2",0,"PHLPP2","gene_body","PH domain and leucine rich repeat protein phosphatase 2"
-"NC_089239.1","21",27936550,27936776,279,4,-14.766708764774,-9.90728592749707,"hypo",NA,"CSMD1","CSMD1",0,"CSMD1","gene_body","CUB and Sushi multiple domains 1"
-"NC_089220.1","2",85100655,85100841,280,4,14.7622844465478,14.9151942865914,"hyper",NA,"EHD4","EHD4",0,"EHD4","gene_body","EH domain containing 4"
-"NC_089226.1","8",91286357,91286443,281,4,-14.7506858531643,-7.71322140288183,"hypo",NA,NA,"LRRC4C",434698,NA,"distal_intergenic","leucine rich repeat containing 4C"
-"NC_089222.1","4",31941593,31941719,282,4,14.7505327626629,5.68195323643916,"hyper",NA,"TSC22D2","TSC22D2",0,"TSC22D2","gene_body","TSC22 domain family member 2"
-"NC_089223.1","5",11848114,11848332,283,4,-14.7093796696051,-11.5612648904974,"hypo",NA,"GRID2","GRID2",0,"GRID2","gene_body","glutamate ionotropic receptor delta type subunit 2"
-"NC_089226.1","8",83766605,83766787,284,4,-14.7066265184934,-11.0458275811329,"hypo",NA,NA,"PAX6",87249,NA,"distal_intergenic","paired box 6"
-"NC_089224.1","6",7226965,7227054,285,4,-14.689862606378,-5.17753054773796,"hypo",NA,"FBXO8","FBXO8",0,"FBXO8","gene_body","F-box protein 8"
-"NC_089219.1","1",165356535,165356780,286,4,14.6815220050633,16.3348050368906,"hyper",NA,NA,"DEGS1",15,"DEGS1","nearby","delta 4-desaturase, sphingolipid 1"
-"NC_089222.1","4",36662247,36662439,287,4,-14.6799376079257,-14.0708693017473,"hypo",NA,NA,"LOC136122656",329019,NA,"distal_intergenic","tropomyosin alpha-3 chain-like"
-"NC_089239.1","21",13738220,13738481,288,4,-14.6738353884914,-14.3317295447615,"hypo",NA,NA,"DUSP4",102872,NA,"distal_intergenic","dual specificity phosphatase 4"
-"NC_089226.1","8",89733533,89733743,289,4,-14.6541545806082,-6.60543410458584,"hypo",NA,NA,"LRRC4C",1115969,NA,"distal_intergenic","leucine rich repeat containing 4C"
-"NC_089227.1","9",101956223,101956352,290,4,-14.647165180835,-12.3537797351354,"hypo",NA,NA,"LOC136128001",369809,NA,"distal_intergenic","dentin sialophosphoprotein-like"
-"NC_089235.1","17",11261003,11261181,291,4,-14.6389964030828,-5.80906667765008,"hypo",NA,NA,"CYP7B1",161255,NA,"distal_intergenic","cytochrome P450 family 7 subfamily B member 1"
-"NC_089225.1","7",74552845,74553046,292,4,-14.6351997710351,-8.71473414782686,"hypo",NA,NA,"SLC39A10",1334335,NA,"distal_intergenic","solute carrier family 39 member 10"
-"NC_089238.1","20",227827,227963,293,4,-14.6348688580719,-8.51110601225118,"hypo",NA,NA,"LOC136140833",78789,NA,"distal_intergenic","tigger transposable element-derived protein 1-like"
-"NC_089234.1","16",80997635,80998004,294,4,14.6252344124296,9.35291158495737,"hyper",NA,NA,"TSNAX",11090,NA,"distal_intergenic","translin associated factor X"
-"NC_089231.1","13",48595917,48596165,295,4,-14.6244017627066,-16.9285045865236,"hypo",NA,NA,"SS18",262532,NA,"distal_intergenic","SS18 subunit of BAF chromatin remodeling complex"
-"NC_089228.1","10",9226383,9226467,296,4,-14.5840174110947,-12.3016449025554,"hypo",NA,"GRM7","GRM7",0,"GRM7","gene_body","glutamate metabotropic receptor 7"
-"NC_089235.1","17",29158290,29158446,297,4,-14.5823485278149,-15.19602124176,"hypo",NA,NA,"CA2",104165,NA,"distal_intergenic","carbonic anhydrase 2"
-"NC_089220.1","2",103539148,103539218,298,4,-14.572555518812,-7.44745394951039,"hypo",NA,"ICE2","ICE2",0,"ICE2","gene_body","interactor of little elongation complex ELL subunit 2"
-"NC_089219.1","1",66431056,66431243,299,4,-14.5410706535684,-23.2675770110821,"hypo",NA,NA,"LOC136131103",74502,NA,"distal_intergenic","protein arginine N-methyltransferase 5-like"
-"NC_089232.1","14",7909680,7910118,300,4,-14.5302594128073,-9.44280523303875,"hypo",NA,"MGAT4A","MGAT4A",0,"MGAT4A","gene_body","alpha-1,3-mannosyl-glycoprotein 4-beta-N-acetylglucosaminyltransferase A"
-"NC_089235.1","17",65001659,65001766,301,4,-14.5297266838244,-4.58407598006454,"hypo",NA,NA,"C17H8orf76",2715,"C17H8orf76","nearby","chromosome 17 C8orf76 homolog"
-"NC_089227.1","9",73237255,73237311,302,4,-14.5202287624588,-15.2457391208219,"hypo",NA,NA,"MET",3917,"MET","nearby","MET proto-oncogene, receptor tyrosine kinase"
-"NC_089222.1","4",123417107,123417188,303,4,-14.5183228838156,-7.52618641420921,"hypo",NA,NA,"NCAM2",123606,NA,"distal_intergenic","neural cell adhesion molecule 2"
-"NC_089222.1","4",128032038,128032176,304,4,14.5178879930266,13.853724677928,"hyper",NA,"APP","APP",0,"APP","gene_body","amyloid beta precursor protein"
-"NC_089222.1","4",126685489,126685692,305,4,-14.5168389249343,-20.2857071644234,"hypo",NA,NA,"MRPL39",810758,NA,"distal_intergenic","mitochondrial ribosomal protein L39"
-"NC_089219.1","1",51839155,51839318,306,4,-14.5061312890459,-12.243218865034,"hypo",NA,NA,"NFIA",311158,NA,"distal_intergenic","nuclear factor I A"
-"NC_089240.1","X",19872343,19872436,307,4,14.5054518550195,12.5796758613968,"hyper",NA,NA,"PRDX4",73417,NA,"distal_intergenic","peroxiredoxin 4"
-"NC_089219.1","1",57371887,57372228,308,4,14.4632274968895,6.02348650975587,"hyper",NA,NA,"SGIP1",64852,NA,"distal_intergenic","SH3GL interacting endocytic adaptor 1"
-"NC_089232.1","14",63955030,63955411,309,4,14.4454286089246,10.7085424717134,"hyper",NA,NA,"TTC27",48349,NA,"distal_intergenic","tetratricopeptide repeat domain 27"
-"NC_089222.1","4",35850194,35850311,310,4,-14.4260793988298,-7.23020989361525,"hypo",NA,NA,"MME",272441,NA,"distal_intergenic","membrane metalloendopeptidase"
-"NC_089235.1","17",2061416,2061491,311,4,-14.4130087651973,-2.04020554978746,"hypo",NA,"SNTG1","SNTG1",0,"SNTG1","gene_body","syntrophin gamma 1"
-"NC_089222.1","4",48133809,48133953,312,4,-14.4063765765139,-10.2040514091577,"hypo",NA,NA,"GOLIM4",198744,NA,"distal_intergenic","golgi integral membrane protein 4"
-"NC_089222.1","4",142031475,142031550,313,4,14.3873977651819,14.4922276220791,"hyper",NA,NA,"DSCAM",40792,NA,"distal_intergenic","DS cell adhesion molecule"
-"NC_089222.1","4",60614718,60614884,314,4,-14.3849481361693,-11.100259321649,"hypo",NA,NA,"SOX2",58762,NA,"distal_intergenic","SRY-box transcription factor 2"
-"NC_089235.1","17",31535228,31535324,315,4,-14.3743715871444,-14.3760049745383,"hypo",NA,"MMP16","MMP16",0,"MMP16","gene_body","matrix metallopeptidase 16"
-"NC_089226.1","8",29966550,29966688,316,4,14.3697340671864,9.85480696384688,"hyper",NA,NA,"PDGFD",18402,NA,"distal_intergenic","platelet derived growth factor D"
-"NC_089222.1","4",120126132,120126252,317,4,-14.3599113960126,-10.0428748564999,"hypo",NA,NA,"LOC136122851",3903,"LOC136122851","nearby","short transmembrane mitochondrial protein 1-like"
-"NC_089232.1","14",22010715,22010868,318,4,14.3518445558449,18.7931118258716,"hyper",NA,NA,"LRRTM4",514395,NA,"distal_intergenic","leucine rich repeat transmembrane neuronal 4"
-"NC_089230.1","12",76263548,76263624,319,4,-14.3468812751467,-16.0005827046311,"hypo",NA,NA,"SH3BGRL2",397,"SH3BGRL2","nearby","SH3 domain binding glutamate rich protein like 2"
-"NC_089223.1","5",12225042,12225114,320,4,-14.3411344963295,-13.483451399393,"hypo",NA,"GRID2","GRID2",0,"GRID2","gene_body","glutamate ionotropic receptor delta type subunit 2"
-"NC_089219.1","1",145045783,145046280,321,4,-14.3362571884023,-11.7980901834429,"hypo",NA,"RPS6KC1","RPS6KC1",0,"RPS6KC1","gene_body","ribosomal protein S6 kinase C1"
-"NC_089226.1","8",89827575,89827718,322,4,-14.3257555815652,-21.0757007852871,"hypo",NA,NA,"LRRC4C",1021994,NA,"distal_intergenic","leucine rich repeat containing 4C"
-"NC_089228.1","10",29637910,29638006,323,4,-14.3237732678849,-8.47468873280158,"hypo",NA,"FHIT","FHIT",0,"FHIT","gene_body","fragile histidine triad diadenosine triphosphatase"
-"NC_089220.1","2",91672144,91672223,324,4,14.3219358406233,14.8408870677092,"hyper",NA,NA,"SHC4",4268,"SHC4","nearby","SHC adaptor protein 4"
-"NC_089225.1","7",102589783,102589965,325,4,-14.30709143106,-12.2890168019798,"hypo",NA,NA,"NYAP2",49970,NA,"distal_intergenic","neuronal tyrosine-phosphorylated phosphoinositide-3-kinase adaptor 2"
-"NC_089223.1","5",111016587,111016804,326,4,-14.3059403383745,-13.224100746288,"hypo",NA,NA,"FAM241A",421293,NA,"distal_intergenic","family with sequence similarity 241 member A"
-"NC_089226.1","8",45770055,45770259,327,4,-14.3056793214302,-10.9543414085517,"hypo",NA,NA,"RAB38",290680,NA,"distal_intergenic","RAB38, member RAS oncogene family"
-"NC_089234.1","16",82240664,82240908,328,4,-14.2973107564591,-16.2305759012748,"hypo",NA,NA,"GALNT2",149492,NA,"distal_intergenic","polypeptide N-acetylgalactosaminyltransferase 2"
-"NC_089239.1","21",12661872,12661956,329,4,-14.2883811632689,-14.2642785449483,"hypo",NA,NA,"TEX15",7087,"TEX15","nearby","testis expressed 15, meiosis and synapsis associated"
-"NC_089221.1","3",110187127,110187341,330,4,-14.2766416437848,-5.62018772226388,"hypo",NA,NA,"CSF2",1635,"CSF2","nearby","colony stimulating factor 2"
-"NC_089229.1","11",86649542,86649658,331,4,-14.2727361642263,-8.71535209587999,"hypo",NA,NA,"AEBP2",382856,NA,"distal_intergenic","AE binding protein 2"
-"NC_089231.1","13",69817346,69817493,332,4,14.2632820311384,5.26553601627961,"hyper",NA,NA,"MN1",282059,NA,"distal_intergenic","MN1 proto-oncogene, transcriptional regulator"
-"NC_089222.1","4",7594971,7595402,333,4,-14.2423953870792,-11.8632475940964,"hypo",NA,NA,"SGO1",498501,NA,"distal_intergenic","shugoshin 1"
-"NC_089234.1","16",43044890,43044998,334,4,-14.2325708033477,-2.00205843446527,"hypo",NA,NA,"ZWINT",311579,NA,"distal_intergenic","ZW10 interacting kinetochore protein"
-"NC_089227.1","9",33970708,33970818,335,4,-14.2304423818632,-9.09299998335612,"hypo",NA,NA,"POLR1F",65519,NA,"distal_intergenic","RNA polymerase I subunit F"
-"NC_089232.1","14",38607415,38607545,336,4,-14.2234750734132,-6.44671627068919,"hypo",NA,NA,"XPO1",107070,NA,"distal_intergenic","exportin 1"
-"NC_089234.1","16",22350484,22350657,337,4,-14.2172922381033,-16.3912824898443,"hypo",NA,"SORCS1","SORCS1",0,"SORCS1","gene_body","sortilin related VPS10 domain containing receptor 1"
-"NC_089221.1","3",106182763,106182832,338,4,-14.2029063651209,-2.90184993280944,"hypo",NA,NA,"PRRC1",1619,"PRRC1","nearby","proline rich coiled-coil 1"
-"NC_089233.1","15",33877703,33877812,339,4,-14.1958855306289,-10.9632880309316,"hypo",NA,NA,"EEF2KMT",283163,NA,"distal_intergenic","eukaryotic elongation factor 2 lysine methyltransferase"
-"NC_089220.1","2",142870268,142870553,340,4,-14.195267479016,-8.91152789629989,"hypo",NA,"TMC3","TMC3",0,"TMC3","gene_body","transmembrane channel like 3"
-"NC_089231.1","13",6881975,6882056,341,4,-14.188003892664,-20.1777169412794,"hypo",NA,NA,"SOCS6",682984,NA,"distal_intergenic","suppressor of cytokine signaling 6"
-"NC_089220.1","2",136493961,136494232,342,4,-14.1804279632692,-11.5452729673441,"hypo",NA,NA,"AGBL1",114256,NA,"distal_intergenic","AGBL carboxypeptidase 1"
-"NC_089232.1","14",17873754,17874029,343,4,-14.1673778492186,-17.4265836001581,"hypo",NA,NA,"CTNNA2",1247704,NA,"distal_intergenic","catenin alpha 2"
-"NC_089224.1","6",67170484,67170710,344,4,-14.163214829207,-14.4117733999978,"hypo",NA,"TRPM3","TRPM3",0,"TRPM3","gene_body","transient receptor potential cation channel subfamily M member 3"
-"NC_089220.1","2",9672812,9672946,345,4,-14.1609361501099,-8.58518745042738,"hypo",NA,NA,"LOC136118060",9841,"LOC136118060","nearby","serpin A3-8-like"
-"NC_089235.1","17",9649868,9650197,346,4,-14.146893385735,-21.5510463601139,"hypo",NA,"NKAIN3","NKAIN3",0,"NKAIN3","gene_body","sodium/potassium transporting ATPase interacting 3"
-"NC_089229.1","11",25062681,25062877,347,4,14.1330521693089,17.1746085814705,"hyper",NA,NA,"LTA4H",18464,NA,"distal_intergenic","leukotriene A4 hydrolase"
-"NC_089220.1","2",128900224,128900315,348,4,-14.1287993445395,-12.2516524670456,"hypo",NA,NA,"NR2F2",787415,NA,"distal_intergenic","nuclear receptor subfamily 2 group F member 2"
-"NC_089219.1","1",159335156,159335273,349,4,14.1188193891705,9.62866176551053,"hyper",NA,"AKT3","AKT3",0,"AKT3","gene_body","AKT serine/threonine kinase 3"
-"NC_089220.1","2",98356639,98356818,350,4,-14.0995943726289,-12.1219745012884,"hypo",NA,NA,"RSL24D1",165343,NA,"distal_intergenic","ribosomal L24 domain containing 1"
-"NC_089229.1","11",36009567,36009625,351,4,-14.0944407953157,-6.96958172378118,"hypo",NA,NA,"LOC136131252",21489,NA,"distal_intergenic","protein FAM50A"
-"NC_089227.1","9",28854246,28854673,352,4,-14.0869700715504,-10.5228201557494,"hypo",NA,NA,"GRM3",352128,NA,"distal_intergenic","glutamate metabotropic receptor 3"
-"NC_089238.1","20",51713958,51714192,353,4,14.0855028223372,8.44776277378818,"hyper",NA,NA,"DYNLRB2",106518,NA,"distal_intergenic","dynein light chain roadblock-type 2"
-"NC_089226.1","8",77081090,77081408,354,4,-14.0768772949726,-12.3560055060584,"hypo",NA,NA,"LUZP2",241577,NA,"distal_intergenic","leucine zipper protein 2"
-"NC_089222.1","4",56099742,56099902,355,4,-14.0585264306039,-15.4068464360581,"hypo",NA,NA,"TBL1XR1",233473,NA,"distal_intergenic","TBL1X/Y related 1"
-"NC_089222.1","4",33346040,33346153,356,4,-14.046979181469,-12.6855146683946,"hypo",NA,NA,"LOC136121952",89943,NA,"distal_intergenic","proline-rich protein 2-like"
-"NC_089219.1","1",72489226,72489354,357,4,-14.0417969505792,-16.0906078505843,"hypo",NA,NA,"ADGRL2",531250,NA,"distal_intergenic","adhesion G protein-coupled receptor L2"
-"NC_089223.1","5",70849903,70850246,358,4,-14.0356976609993,-8.2704892933188,"hypo",NA,NA,"GUF1",3136,"GUF1","nearby","GTP binding elongation factor GUF1"
-"NC_089228.1","10",89267474,89267720,359,4,-14.0179567346097,-5.6732626672692,"hypo",NA,"CDKAL1","CDKAL1",0,"CDKAL1","gene_body","CDK5 regulatory subunit associated protein 1 like 1"
-"NC_089235.1","17",1205128,1205204,360,4,-14.0057882721989,-11.4880197909482,"hypo",NA,NA,"CLXN",143069,NA,"distal_intergenic","calaxin"
-"NC_089223.1","5",89898085,89898269,361,4,-13.9661062609757,-13.3844144299781,"hypo",NA,NA,"ADGRA3",187276,NA,"distal_intergenic","adhesion G protein-coupled receptor A3"
-"NC_089223.1","5",28865622,28865830,362,4,-13.9627191626971,-8.81913314595016,"hypo",NA,"IQCM","IQCM",0,"IQCM","gene_body","IQ motif containing M"
-"NC_089233.1","15",67885520,67885768,363,4,-13.9411659415488,-18.1147692273293,"hypo",NA,NA,"DHX35",645296,NA,"distal_intergenic","DEAH-box helicase 35"
-"NC_089228.1","10",38907938,38908143,364,4,-13.9215145761607,-10.2264991767993,"hypo",NA,"C10H3orf84","C10H3orf84",0,"C10H3orf84","gene_body","chromosome 10 C3orf84 homolog"
-"NC_089236.1","18",55314783,55314979,365,4,-13.8971184239804,-9.85602352280095,"hypo",NA,NA,"SPRY2",371158,NA,"distal_intergenic","sprouty RTK signaling antagonist 2"
-"NC_089226.1","8",74406317,74406487,366,4,-13.8256836484655,-8.15876940929726,"hypo",NA,"NELL1","NELL1",0,"NELL1","gene_body","neural EGFL like 1"
-"NC_089226.1","8",91431071,91431179,367,4,-13.8082382878908,-9.93657234120752,"hypo",NA,NA,"LRRC4C",579412,NA,"distal_intergenic","leucine rich repeat containing 4C"
-"NC_089219.1","1",83336568,83336770,368,4,13.7573872567617,9.01494794233072,"hyper",NA,NA,"LOC136132347",37799,NA,"distal_intergenic","uncharacterized LOC136132347"
-"NC_089235.1","17",39415016,39415173,369,4,-13.7407603238449,-9.2980091078807,"hypo",NA,"CDH17","CDH17",0,"CDH17","gene_body","cadherin 17"
-"NC_089234.1","16",52159465,52159525,370,4,-13.6839986751752,-6.02735451939996,"hypo",NA,"NRG3","NRG3",0,"NRG3","gene_body","neuregulin 3"
-"NC_089230.1","12",74700991,74701565,371,4,-13.6636161725138,-12.1973620746032,"hypo",NA,NA,"TENT5A",93206,NA,"distal_intergenic","terminal nucleotidyltransferase 5A"
-"NC_089235.1","17",69456634,69456852,372,4,-13.6574398442228,-12.3132466645541,"hypo",NA,NA,"GSDMC",782462,NA,"distal_intergenic","gasdermin C"
-"NC_089232.1","14",42675425,42675620,373,4,-13.65077641037,-15.9737042705069,"hypo",NA,NA,"CCDC85A",615306,NA,"distal_intergenic","coiled-coil domain containing 85A"
-"NC_089220.1","2",71791196,71791335,374,4,-13.642057093757,-10.4228540615308,"hypo",NA,NA,"NOVA1",425392,NA,"distal_intergenic","NOVA alternative splicing regulator 1"
-"NC_089227.1","9",89938420,89938472,375,4,-13.6393488188158,-9.77444187421194,"hypo",NA,NA,"PTN",27581,NA,"distal_intergenic","pleiotrophin"
-"NC_089229.1","11",43078901,43078981,376,4,-13.6276051398005,-3.69377246116811,"hypo",NA,"KCNC2","KCNC2",0,"KCNC2","gene_body","potassium voltage-gated channel subfamily C member 2"
-"NC_089220.1","2",66447779,66448010,377,4,-13.6160075363129,-9.62442938855206,"hypo",NA,"NUBPL","NUBPL",0,"NUBPL","gene_body","NUBP iron-sulfur cluster assembly factor, mitochondrial"
-"NC_089235.1","17",36034259,36034448,378,4,-13.6064034919266,-8.69581903447882,"hypo","LRRC69",NA,"LRRC69",143,"LRRC69","promoter","leucine rich repeat containing 69"
-"NC_089223.1","5",95487760,95487816,379,4,-13.5840128756757,-11.2120082890877,"hypo",NA,"LDB2","LDB2",0,"LDB2","gene_body","LIM domain binding 2"
-"NC_089226.1","8",61539319,61539486,380,4,13.5839709945854,12.3710532296888,"hyper",NA,NA,"CNGA4",3868,"CNGA4","nearby","cyclic nucleotide gated channel subunit alpha 4"
-"NC_089219.1","1",168681691,168681756,381,4,13.5545277374261,9.69040723129915,"hyper",NA,"IARS2","IARS2",0,"IARS2","gene_body","isoleucyl-tRNA synthetase 2, mitochondrial"
-"NC_089235.1","17",50572018,50572161,382,4,-13.5178186581767,-9.65400061990204,"hypo","OXR1",NA,"OXR1",473,"OXR1","promoter","oxidation resistance 1"
-"NC_089221.1","3",5377181,5377241,383,4,-13.5166362139752,-16.6132917906516,"hypo",NA,NA,"NSUN2",8828,"NSUN2","nearby","NOP2/Sun RNA methyltransferase 2"
-"NC_089221.1","3",153958869,153958940,384,4,-13.5045607347191,-22.3575226964914,"hypo",NA,"COL23A1","COL23A1",0,"COL23A1","gene_body","collagen type XXIII alpha 1 chain"
-"NC_089232.1","14",63305991,63306055,385,4,-13.446296426334,-6.14486868555828,"hypo",NA,"RASGRP3","RASGRP3",0,"RASGRP3","gene_body","RAS guanyl releasing protein 3"
-"NC_089234.1","16",44430274,44430365,386,4,-13.4398237340215,-7.79237798444122,"hypo",NA,NA,"ZNF32",107962,NA,"distal_intergenic","zinc finger protein 32"
-"NC_089230.1","12",74856192,74856365,387,4,-13.4375237546816,-20.797221450783,"hypo",NA,NA,"TENT5A",248407,NA,"distal_intergenic","terminal nucleotidyltransferase 5A"
-"NC_089231.1","13",3910184,3910413,388,4,-13.4201803025467,-13.3751859253987,"hypo",NA,NA,"TSHZ1",134855,NA,"distal_intergenic","teashirt zinc finger homeobox 1"
-"NC_089222.1","4",6652940,6653013,389,4,13.3956183830526,16.7884590098999,"hyper",NA,"ZNF385D","ZNF385D",0,"ZNF385D","gene_body","zinc finger protein 385D"
-"NC_089225.1","7",109569005,109569832,390,4,7.22623602986965,2.67995556088135,"hyper",NA,NA,"ARL4C",119658,NA,"distal_intergenic","ADP ribosylation factor like GTPase 4C"
+"chr","chrom","start","end","rank","nCG","areaStat","diff_pct","direction","promoter_gene","body_gene","nearest_gene","dist_to_gene","assigned_gene","assignment","geneDescription","length"
+"NC_089236.1","18",79278916,79279435,1,27,101.387148194363,18.131828204753,"hyper",NA,NA,"SOX1",32845,NA,"distal_intergenic","SRY-box transcription factor 1",519
+"NC_089224.1","6",9893747,9894024,2,19,-65.3547316179904,-19.1312070844929,"hypo",NA,"KIF13B","KIF13B",0,"KIF13B","gene_body","kinesin family member 13B",277
+"NC_089219.1","1",34334224,34334511,3,16,57.6291257032597,22.2537402733329,"hyper",NA,"GUCA2A","GUCA2A",0,"GUCA2A","gene_body","guanylate cyclase activator 2A",287
+"NC_089227.1","9",105035329,105035788,4,15,53.1119679458807,14.3423732212748,"hyper",NA,NA,"PTPRN2",873,"PTPRN2","nearby","protein tyrosine phosphatase receptor type N2",459
+"NC_089223.1","5",69628203,69629145,5,13,-52.2800608755712,-21.8195611456863,"hypo","GABRA2",NA,"GABRA2",1200,"GABRA2","promoter","gamma-aminobutyric acid type A receptor subunit alpha2",942
+"NC_089231.1","13",71754328,71754640,6,14,-51.2699146423178,-14.0312053819244,"hypo",NA,NA,"LOC136133119",14341,NA,"distal_intergenic","piwi-like protein 3",312
+"NC_089220.1","2",111818836,111819079,7,14,-50.5487885975214,-2.93619923112284,"hypo",NA,NA,"PAQR5",23327,NA,"distal_intergenic","progestin and adipoQ receptor family member 5",243
+"NC_089231.1","13",31228509,31228779,8,13,-48.0433262780567,-10.1903776455283,"hypo",NA,NA,"SYT4",410680,NA,"distal_intergenic","synaptotagmin 4",270
+"NC_089225.1","7",60449855,60450128,9,12,-46.2416882978474,-22.2534454117886,"hypo",NA,NA,"PRKRA",9640,"PRKRA","nearby","protein activator of interferon induced protein kinase EIF2AK2",273
+"NC_089231.1","13",71244875,71245796,10,10,-45.8234476293495,-21.5175516721951,"hypo",NA,"GRK3","GRK3",0,"GRK3","gene_body","G protein-coupled receptor kinase 3",921
+"NC_089228.1","10",20375649,20376106,11,12,-45.615028426673,-15.1600561232101,"hypo",NA,NA,"MITF",87880,NA,"distal_intergenic","melanocyte inducing transcription factor",457
+"NC_089226.1","8",9080202,9080411,12,11,-43.223384953402,-17.774847416455,"hypo",NA,NA,"PKNOX2",74713,NA,"distal_intergenic","PBX/knotted 1 homeobox 2",209
+"NC_089227.1","9",58203758,58203999,13,12,43.1617826014169,4.80277188693418,"hyper",NA,NA,"JAZF1",81590,NA,"distal_intergenic","JAZF zinc finger 1",241
+"NC_089236.1","18",79278509,79278606,14,12,43.0246520813554,16.0226732279452,"hyper",NA,NA,"SOX1",32438,NA,"distal_intergenic","SRY-box transcription factor 1",97
+"NC_089219.1","1",42857380,42857612,15,11,42.9393499315633,7.07843325735696,"hyper",NA,NA,"EPS15",70215,NA,"distal_intergenic","epidermal growth factor receptor pathway substrate 15",232
+"NC_089228.1","10",9774791,9774989,16,12,-42.4545570972197,-3.91723089200762,"hypo",NA,NA,"GRM7",54988,NA,"distal_intergenic","glutamate metabotropic receptor 7",198
+"NC_089222.1","4",2720467,2720564,17,11,-42.040238768236,-12.4313127297707,"hypo",NA,NA,"OXSM",50375,NA,"distal_intergenic","3-oxoacyl-ACP synthase, mitochondrial",97
+"NC_089223.1","5",36624096,36624248,18,11,40.6327016660721,6.73720662546717,"hyper",NA,"PTPN13","PTPN13",0,"PTPN13","gene_body","protein tyrosine phosphatase non-receptor type 13",152
+"NC_089230.1","12",3242706,3242828,19,11,-39.5477959226493,-6.02480805964314,"hypo",NA,NA,"PDE10A",141779,NA,"distal_intergenic","phosphodiesterase 10A",122
+"NC_089226.1","8",10125014,10125536,20,11,-39.1980148052094,-13.844526028954,"hypo",NA,"GRAMD1B","GRAMD1B",0,"GRAMD1B","gene_body","GRAM domain containing 1B",522
+"NC_089221.1","3",84707620,84707724,21,11,38.1080711646686,9.5654436585147,"hyper",NA,NA,"NUDT12",202321,NA,"distal_intergenic","nudix hydrolase 12",104
+"NC_089225.1","7",60450323,60450811,22,10,-37.5373720224484,-14.0156344813579,"hypo",NA,NA,"PRKRA",8957,"PRKRA","nearby","protein activator of interferon induced protein kinase EIF2AK2",488
+"NC_089220.1","2",159096680,159096848,23,10,37.1307265036661,10.6000774752558,"hyper",NA,"PDSS1","PDSS1",0,"PDSS1","gene_body","decaprenyl diphosphate synthase subunit 1",168
+"NC_089237.1","19",25210500,25210850,24,8,36.9326040351574,9.46840679655831,"hyper",NA,"LOC136139078","LOC136139078",0,"LOC136139078","gene_body","leucine-rich repeat-containing protein 37A2-like",350
+"NC_089228.1","10",8675833,8676102,25,10,-36.7502984898941,-14.7766124036507,"hypo",NA,NA,"GRM7",200550,NA,"distal_intergenic","glutamate metabotropic receptor 7",269
+"NC_089225.1","7",88427179,88427484,26,8,-36.6435293270572,-11.8831687039992,"hypo",NA,"UNC80","UNC80",0,"UNC80","gene_body","unc-80 homolog, NALCN channel complex subunit",305
+"NC_089240.1","X",7004223,7004331,27,11,36.6297272387969,24.7979021284906,"hyper",NA,NA,"GPR143",5389,"GPR143","nearby","G protein-coupled receptor 143",108
+"NC_089231.1","13",31240660,31240932,28,10,-35.6317872106842,-18.0746974069192,"hypo",NA,NA,"SYT4",398527,NA,"distal_intergenic","synaptotagmin 4",272
+"NC_089234.1","16",6070555,6071091,29,9,-34.877703956214,-15.2553980014706,"hypo",NA,"ADAM12","ADAM12",0,"ADAM12","gene_body","ADAM metallopeptidase domain 12",536
+"NC_089224.1","6",31196097,31196249,30,10,34.6052759778779,8.78786987741216,"hyper",NA,NA,"TUT7",119878,NA,"distal_intergenic","terminal uridylyl transferase 7",152
+"NC_089220.1","2",14397772,14397939,31,10,-34.4138350352453,-3.65774580205486,"hypo",NA,NA,"FOXN3",56709,NA,"distal_intergenic","forkhead box N3",167
+"NC_089227.1","9",75049701,75049812,32,10,-33.8992432556832,-6.31876417295733,"hypo",NA,NA,"ANKRD7",401595,NA,"distal_intergenic","ankyrin repeat domain 7",111
+"NC_089224.1","6",108697400,108697696,33,9,33.1248825882994,17.0484782507189,"hyper",NA,NA,"IER5L",6041,"IER5L","nearby","immediate early response 5 like",296
+"NC_089230.1","12",6999719,7000126,34,8,32.4609192736587,13.1561362136845,"hyper",NA,"PRKN","PRKN",0,"PRKN","gene_body","parkin RBR E3 ubiquitin protein ligase",407
+"NC_089219.1","1",96088978,96089278,35,9,31.6517620426955,18.7480291226152,"hyper",NA,"AKNAD1","AKNAD1",0,"AKNAD1","gene_body","AKNA domain containing 1",300
+"NC_089221.1","3",45962494,45962992,36,7,-31.1136039511907,-10.9143926823947,"hypo",NA,"RAB3C","RAB3C",0,"RAB3C","gene_body","RAB3C, member RAS oncogene family",498
+"NC_089229.1","11",42867976,42868044,37,9,31.0110621512534,22.1886726670864,"hyper","CAPS2","CAPS2","CAPS2",0,"CAPS2","promoter","calcyphosine 2",68
+"NC_089236.1","18",80459482,80459691,38,7,-30.9227507233512,-9.6873200074438,"hypo",NA,"CDC16","CDC16",0,"CDC16","gene_body","cell division cycle 16",209
+"NC_089230.1","12",39291194,39291270,39,8,-30.2308217776825,-4.32163250096795,"hypo",NA,NA,"GJA1",404045,NA,"distal_intergenic","gap junction protein alpha 1",76
+"NC_089232.1","14",57809358,57809695,40,8,30.1514181290174,15.1118626385182,"hyper",NA,NA,"SLC8A1",7717,"SLC8A1","nearby","solute carrier family 8 member A1",337
+"NC_089225.1","7",65316282,65316366,41,8,-29.1842598843895,-4.61705800952346,"hypo",NA,NA,"NUP35",336797,NA,"distal_intergenic","nucleoporin 35",84
+"NC_089225.1","7",74248695,74248895,42,8,-29.0388542135394,-8.139200422218,"hypo",NA,NA,"TMEFF2",1176198,NA,"distal_intergenic","transmembrane protein with EGF like and two follistatin like domains 2",200
+"NC_089224.1","6",49359014,49359228,43,8,28.9848147973044,6.91455456981357,"hyper",NA,"CNTLN","CNTLN",0,"CNTLN","gene_body","centlein",214
+"NC_089226.1","8",10180744,10181101,44,8,-28.7055686121528,-25.2339642051458,"hypo",NA,NA,"GRAMD1B",8348,"GRAMD1B","nearby","GRAM domain containing 1B",357
+"NC_089235.1","17",74191316,74191437,45,8,-28.3305016563226,-3.27304654659245,"hypo",NA,NA,"KHDRBS3",282924,NA,"distal_intergenic","KH RNA binding domain containing, signal transduction associated 3",121
+"NC_089238.1","20",49943443,49943694,46,8,-28.2555206367474,-7.69487331817975,"hypo",NA,"WWOX","WWOX",0,"WWOX","gene_body","WW domain containing oxidoreductase",251
+"NC_089231.1","13",62268327,62268422,47,8,28.2091190788083,0.341171823535049,"hyper",NA,"SPIRE1","SPIRE1",0,"SPIRE1","gene_body","spire type actin nucleation factor 1",95
+"NC_089235.1","17",13459787,13460137,48,7,-28.1864859414921,-8.90757655757839,"hypo",NA,"CPA6","CPA6",0,"CPA6","gene_body","carboxypeptidase A6",350
+"NC_089227.1","9",20975546,20975881,49,8,-28.1182980428477,-16.8547233828043,"hypo",NA,NA,"MAGI2",7306,"MAGI2","nearby","membrane associated guanylate kinase, WW and PDZ domain containing 2",335
+"NC_089231.1","13",71233288,71233715,50,7,-27.9515685362097,-20.9937577997014,"hypo",NA,"GRK3","GRK3",0,"GRK3","gene_body","G protein-coupled receptor kinase 3",427
+"NC_089239.1","21",4886989,4887280,51,8,27.7021195740494,10.991081789609,"hyper",NA,"ZMAT4","ZMAT4",0,"ZMAT4","gene_body","zinc finger matrin-type 4",291
+"NC_089231.1","13",21721964,21722237,52,7,-27.6458097418659,-8.39030705590291,"hypo",NA,NA,"DCC",103477,NA,"distal_intergenic","DCC netrin 1 receptor",273
+"NC_089236.1","18",74235765,74236015,53,7,-27.595082003274,-6.54440540372214,"hypo",NA,NA,"EFNB2",995409,NA,"distal_intergenic","ephrin B2",250
+"NC_089236.1","18",73360412,73360628,54,8,-27.3251653949999,-5.49229295530118,"hypo",NA,NA,"SLC10A2",941690,NA,"distal_intergenic","solute carrier family 10 member 2",216
+"NC_089222.1","4",12342428,12342555,55,8,-26.9890153494166,-17.7725944462878,"hypo",NA,NA,"COLQ",5897,"COLQ","nearby","collagen like tail subunit of asymmetric acetylcholinesterase",127
+"NC_089225.1","7",50386626,50386941,56,7,-26.8292333902689,-9.67709175650378,"hypo",NA,NA,"XIRP2",14209,NA,"distal_intergenic","xin actin binding repeat containing 2",315
+"NC_089229.1","11",24050217,24051290,57,7,-26.7625787582325,-20.3458630873497,"hypo",NA,NA,"NEDD1",281593,NA,"distal_intergenic","NEDD1 gamma-tubulin ring complex targeting factor",1073
+"NC_089226.1","8",8523482,8523798,58,6,-26.7310188103682,-15.4311621643142,"hypo",NA,"PATE1","PATE1",0,"PATE1","gene_body","prostate and testis expressed 1",316
+"NC_089226.1","8",79948221,79948406,59,7,-26.2648680351598,-10.7636470607548,"hypo",NA,NA,"BDNF",38699,NA,"distal_intergenic","brain derived neurotrophic factor",185
+"NC_089221.1","3",147569274,147569588,60,7,-25.9420193248042,-4.79528992041652,"hypo",NA,"RANBP17","RANBP17",0,"RANBP17","gene_body","RAN binding protein 17",314
+"NC_089234.1","16",80017350,80017449,61,5,25.9277251399869,14.0419999581258,"hyper",NA,NA,"MAP10",138450,NA,"distal_intergenic","microtubule associated protein 10",99
+"NC_089234.1","16",50920678,50920949,62,6,-25.8668892153467,-14.7949137938747,"hypo",NA,NA,"LOC136136576",214241,NA,"distal_intergenic","60S ribosomal export protein NMD3-like",271
+"NC_089223.1","5",111917827,111918100,63,6,-25.5653127908846,-9.66323308488694,"hypo",NA,NA,"LARP7",67165,NA,"distal_intergenic","La ribonucleoprotein 7, transcriptional regulator",273
+"NC_089220.1","2",17920802,17921043,64,7,-25.0255745154609,-14.9522176415421,"hypo",NA,NA,"FLRT2",454206,NA,"distal_intergenic","fibronectin leucine rich transmembrane protein 2",241
+"NC_089223.1","5",69632413,69633503,65,7,-24.918160424805,-12.9730867751012,"hypo",NA,"GABRA2","GABRA2",0,"GABRA2","gene_body","gamma-aminobutyric acid type A receptor subunit alpha2",1090
+"NC_089236.1","18",49967740,49967871,66,6,-24.4358288383325,-13.548344015007,"hypo",NA,NA,"TBC1D4",480882,NA,"distal_intergenic","TBC1 domain family member 4",131
+"NC_089219.1","1",110041293,110041367,67,7,24.3897932192022,9.6915891258402,"hyper",NA,NA,"THEM4",4307,"THEM4","nearby","thioesterase superfamily member 4",74
+"NC_089239.1","21",16656403,16656780,68,6,-24.3643400010122,-9.52156494745229,"hypo",NA,"SGCZ","SGCZ",0,"SGCZ","gene_body","sarcoglycan zeta",377
+"NC_089232.1","14",48806837,48807136,69,6,-24.3468620946799,-6.91826551294461,"hypo",NA,"NRXN1","NRXN1",0,"NRXN1","gene_body","neurexin 1",299
+"NC_089239.1","21",14940333,14940456,70,6,-24.3383752061846,-9.93167025614301,"hypo",NA,NA,"PRAG1",63509,NA,"distal_intergenic","PEAK1 related, kinase-activating pseudokinase 1",123
+"NC_089236.1","18",22166466,22166716,71,6,24.2201092637183,9.88980229286378,"hyper",NA,"TSC22D1","TSC22D1",0,"TSC22D1","gene_body","TSC22 domain family member 1",250
+"NC_089234.1","16",1658562,1658638,72,7,-24.2099119360161,-5.73854948630634,"hypo",NA,"TCERG1L","TCERG1L",0,"TCERG1L","gene_body","transcription elongation regulator 1 like",76
+"NC_089222.1","4",7119841,7120992,73,7,-24.1772785128542,-16.2148080921606,"hypo",NA,NA,"ZNF385D",133737,NA,"distal_intergenic","zinc finger protein 385D",1151
+"NC_089223.1","5",101139702,101140035,74,6,-24.1714035323186,-15.055335664459,"hypo",NA,"CLNK","CLNK",0,"CLNK","gene_body","cytokine dependent hematopoietic cell linker",333
+"NC_089232.1","14",22444548,22444775,75,5,-24.0073751897124,-13.2761347150575,"hypo",NA,NA,"LRRTM4",80488,NA,"distal_intergenic","leucine rich repeat transmembrane neuronal 4",227
+"NC_089220.1","2",156659939,156660275,76,6,-23.9890493545116,-7.23429842741093,"hypo",NA,"CELF2","CELF2",0,"CELF2","gene_body","CUGBP Elav-like family member 2",336
+"NC_089220.1","2",60473258,60473462,77,6,-23.7288137322961,-11.0316385022211,"hypo",NA,NA,"SSTR1",87712,NA,"distal_intergenic","somatostatin receptor 1",204
+"NC_089233.1","15",30442318,30442467,78,7,-23.7133161232376,-11.9643549629363,"hypo",NA,NA,"GRIN2A",211020,NA,"distal_intergenic","glutamate ionotropic receptor NMDA type subunit 2A",149
+"NC_089230.1","12",74857245,74857398,79,6,-23.600648357188,-9.8620622293703,"hypo",NA,NA,"TENT5A",249460,NA,"distal_intergenic","terminal nucleotidyltransferase 5A",153
+"NC_089221.1","3",159804309,159804524,80,5,-23.4674169669527,-8.49217532594859,"hypo",NA,"WIZ","WIZ",0,"WIZ","gene_body","WIZ zinc finger",215
+"NC_089226.1","8",39167690,39167946,81,5,23.3201912663245,16.4345733627232,"hyper",NA,NA,"SESN3",96677,NA,"distal_intergenic","sestrin 3",256
+"NC_089230.1","12",13147169,13147245,82,7,23.3128126082811,4.61754718407072,"hyper",NA,"RGS17","RGS17",0,"RGS17","gene_body","regulator of G protein signaling 17",76
+"NC_089222.1","4",49298985,49299165,83,6,22.9214102154517,15.6344630354112,"hyper",NA,NA,"ACTRT3",151658,NA,"distal_intergenic","actin related protein T3",180
+"NC_089230.1","12",58181043,58181271,84,5,-22.861553400291,-16.2824468136925,"hypo",NA,"FAXC","FAXC",0,"FAXC","gene_body","failed axon connections homolog, metaxin like GST domain containing",228
+"NC_089221.1","3",122930597,122930957,85,4,22.8314238838403,18.387182091948,"hyper",NA,NA,"PRELID2",28041,NA,"distal_intergenic","PRELI domain containing 2",360
+"NC_089222.1","4",37505606,37505957,86,6,-22.5813921271822,-14.6464680491352,"hypo",NA,"LOC136121954","LOC136121954",0,"LOC136121954","gene_body","vomeronasal type-2 receptor 1-like",351
+"NC_089227.1","9",80227455,80227660,87,6,-22.4805110406519,-10.4232938206175,"hypo",NA,NA,"POT1",478898,NA,"distal_intergenic","protection of telomeres 1",205
+"NC_089239.1","21",27938327,27938569,88,6,-22.4327458247686,-14.5450927545932,"hypo",NA,"CSMD1","CSMD1",0,"CSMD1","gene_body","CUB and Sushi multiple domains 1",242
+"NC_089234.1","16",57224995,57225198,89,6,-22.3180370502954,-20.4782833045164,"hypo",NA,"LRMDA","LRMDA",0,"LRMDA","gene_body","leucine rich melanocyte differentiation associated",203
+"NC_089224.1","6",29408209,29408455,90,6,-22.1965609033653,-3.9371538561021,"hypo",NA,"FANCC","FANCC",0,"FANCC","gene_body","FA complementation group C",246
+"NC_089237.1","19",3838798,3838947,91,6,-21.992631952695,-18.8402971060319,"hypo",NA,NA,"SOX9",777485,NA,"distal_intergenic","SRY-box transcription factor 9",149
+"NC_089219.1","1",24799772,24799867,92,6,21.9360791468649,5.35849568374867,"hyper",NA,"ZCCHC17","ZCCHC17",0,"ZCCHC17","gene_body","zinc finger CCHC-type containing 17",95
+"NC_089220.1","2",139653541,139653665,93,6,-21.8977857666722,-21.4085938568639,"hypo",NA,NA,"PRC1",507,"PRC1","nearby","protein regulator of cytokinesis 1",124
+"NC_089221.1","3",75857454,75857662,94,5,-21.8964042548484,-12.6731833016964,"hypo",NA,"ARB2A","ARB2A",0,"ARB2A","gene_body","ARB2 cotranscriptional regulator A",208
+"NC_089224.1","6",43813739,43814372,95,6,-21.7457834238927,-15.7557507054689,"hypo",NA,NA,"LOC136125038",415717,NA,"distal_intergenic","tigger transposable element-derived protein 1-like",633
+"NC_089222.1","4",6657347,6657533,96,6,21.7436131693388,15.7105484176794,"hyper",NA,"ZNF385D","ZNF385D",0,"ZNF385D","gene_body","zinc finger protein 385D",186
+"NC_089229.1","11",25185446,25185509,97,6,21.6818852865641,2.68947425193744,"hyper",NA,"CCDC38","CCDC38",0,"CCDC38","gene_body","coiled-coil domain containing 38",63
+"NC_089220.1","2",48597696,48597944,98,5,-21.4911864384455,-7.28849983473522,"hypo",NA,NA,"FRMD6",160177,NA,"distal_intergenic","FERM domain containing 6",248
+"NC_089222.1","4",105899660,105900155,99,5,-21.3062324333245,-8.92797442528042,"hypo",NA,NA,"HTR1F",65155,NA,"distal_intergenic","5-hydroxytryptamine receptor 1F",495
+"NC_089228.1","10",55497798,55498079,100,5,-21.2780534257129,-7.16575698693471,"hypo",NA,NA,"RBMS3",259290,NA,"distal_intergenic","RNA binding motif single stranded interacting protein 3",281
+"NC_089233.1","15",2827068,2827317,101,4,-21.2608285183449,-12.4611691335916,"hypo",NA,"SDK1","SDK1",0,"SDK1","gene_body","sidekick cell adhesion molecule 1",249
+"NC_089222.1","4",136097644,136097862,102,6,-21.1499645725814,-19.8691482693592,"hypo",NA,"RCAN1","RCAN1",0,"RCAN1","gene_body","regulator of calcineurin 1",218
+"NC_089231.1","13",43158215,43158515,103,6,-21.0886378577466,-7.71625281195628,"hypo",NA,"GAREM1","GAREM1",0,"GAREM1","gene_body","GRB2 associated regulator of MAPK1 subtype 1",300
+"NC_089220.1","2",147204723,147204955,104,6,-21.066329101203,-10.2863350420188,"hypo",NA,NA,"DIP2C",8867,"DIP2C","nearby","disco interacting protein 2 homolog C",232
+"NC_089236.1","18",49966936,49967438,105,6,-20.9324818876609,-15.2132835381735,"hypo",NA,NA,"TBC1D4",481315,NA,"distal_intergenic","TBC1 domain family member 4",502
+"NC_089223.1","5",118600391,118600555,106,6,-20.8454414082968,-12.6816597760002,"hypo",NA,NA,"PRDM5",264311,NA,"distal_intergenic","PR/SET domain 5",164
+"NC_089226.1","8",5606582,5606731,107,6,-20.8433173308865,-25.3160172789646,"hypo",NA,"ARHGAP32","ARHGAP32",0,"ARHGAP32","gene_body","Rho GTPase activating protein 32",149
+"NC_089235.1","17",50374697,50374901,108,5,-20.8039959189836,-9.06251047488021,"hypo",NA,NA,"OXR1",197733,NA,"distal_intergenic","oxidation resistance 1",204
+"NC_089223.1","5",6154841,6155177,109,5,-20.696764956303,-10.7534147001537,"hypo",NA,NA,"MARCHF1",70538,NA,"distal_intergenic","membrane associated ring-CH-type finger 1",336
+"NC_089233.1","15",23017515,23017571,110,6,-20.6586786963647,-9.11087989749316,"hypo",NA,"VPS35L","VPS35L",0,"VPS35L","gene_body","VPS35 endosomal protein sorting factor like",56
+"NC_089237.1","19",30556534,30556615,111,5,-20.5366216432991,-24.916000945904,"hypo",NA,NA,"DYNLL2",15096,NA,"distal_intergenic","dynein light chain LC8-type 2",81
+"NC_089223.1","5",4598740,4599051,112,5,-20.5359144353574,-16.2534700455982,"hypo",NA,"FSTL5","FSTL5",0,"FSTL5","gene_body","follistatin like 5",311
+"NC_089240.1","X",57544229,57544315,113,6,-20.4663964435119,-2.96581660036252,"hypo",NA,"OPHN1","OPHN1",0,"OPHN1","gene_body","oligophrenin 1",86
+"NC_089222.1","4",41602807,41603110,114,6,-20.4537172488968,-23.9936969326779,"hypo",NA,"IFT80","IFT80",0,"IFT80","gene_body","intraflagellar transport 80",303
+"NC_089233.1","15",43299540,43299670,115,6,-20.4535244066456,-12.3286482842212,"hypo",NA,NA,"CD93",42030,NA,"distal_intergenic","CD93 molecule",130
+"NC_089238.1","20",37776601,37777094,116,5,-20.3785398712251,-18.8967242847545,"hypo",NA,NA,"CDH11",613440,NA,"distal_intergenic","cadherin 11",493
+"NC_089240.1","X",9651237,9651671,117,5,-20.2979633803804,-20.8741235594238,"hypo",NA,"FRMPD4","FRMPD4",0,"FRMPD4","gene_body","FERM and PDZ domain containing 4",434
+"NC_089224.1","6",86576368,86576551,118,5,20.1481479431059,5.85757347239402,"hyper",NA,NA,"LOC136125103",84909,NA,"distal_intergenic","probable ATP-dependent RNA helicase DDX27",183
+"NC_089240.1","X",81732379,81732526,119,5,-20.1179175743208,-13.1625276562701,"hypo",NA,NA,"LOC136142184",369035,NA,"distal_intergenic","igE-binding protein-like",147
+"NC_089219.1","1",179406482,179406548,120,6,-20.0541413012583,-10.6942290135193,"hypo",NA,NA,"CDC73",1050280,NA,"distal_intergenic","cell division cycle 73",66
+"NC_089227.1","9",16665885,16666110,121,5,-20.0061249089512,-11.514509692955,"hypo",NA,NA,"PIK3CG",23027,NA,"distal_intergenic","phosphatidylinositol-4,5-bisphosphate 3-kinase catalytic subunit gamma",225
+"NC_089223.1","5",6201661,6201874,122,5,-19.9980139333369,-10.0758614737955,"hypo",NA,NA,"MARCHF1",117358,NA,"distal_intergenic","membrane associated ring-CH-type finger 1",213
+"NC_089221.1","3",78061744,78061911,123,4,19.9900271865122,14.199708091967,"hyper",NA,NA,"ELL2",185664,NA,"distal_intergenic","elongation factor for RNA polymerase II 2",167
+"NC_089226.1","8",55172238,55172291,124,5,19.9659798527535,6.3110361100062,"hyper",NA,NA,"AQP11",54278,NA,"distal_intergenic","aquaporin 11",53
+"NC_089222.1","4",81518477,81518747,125,5,-19.8912458711852,-18.8432414782058,"hypo",NA,NA,"IGSF11",316543,NA,"distal_intergenic","immunoglobulin superfamily member 11",270
+"NC_089226.1","8",61535616,61535764,126,5,19.8092724241345,17.266592165912,"hyper",NA,NA,"CNGA4",165,"CNGA4","nearby","cyclic nucleotide gated channel subunit alpha 4",148
+"NC_089229.1","11",24049109,24049402,127,5,-19.7213788162484,-11.8152827806042,"hypo",NA,NA,"NEDD1",283481,NA,"distal_intergenic","NEDD1 gamma-tubulin ring complex targeting factor",293
+"NC_089240.1","X",9675183,9675254,128,4,-19.5856307327563,-13.3713294570472,"hypo",NA,"FRMPD4","FRMPD4",0,"FRMPD4","gene_body","FERM and PDZ domain containing 4",71
+"NC_089223.1","5",26996653,26997209,129,5,-19.4513428431959,-8.62051413838806,"hypo",NA,"ARHGAP10","ARHGAP10",0,"ARHGAP10","gene_body","Rho GTPase activating protein 10",556
+"NC_089221.1","3",25311015,25311157,130,5,-19.3710435670917,-6.80232190423941,"hypo",NA,NA,"LOC136120556",569690,NA,"distal_intergenic","cadherin-6",142
+"NC_089221.1","3",8212529,8213229,131,5,-19.3630690228587,-10.944875891469,"hypo",NA,NA,"TAS2R1",59972,NA,"distal_intergenic","taste 2 receptor member 1",700
+"NC_089221.1","3",12867539,12867751,132,5,-19.3596559347882,-15.2795734004333,"hypo",NA,NA,"ANKH",171416,NA,"distal_intergenic","ANKH inorganic pyrophosphate transport regulator",212
+"NC_089221.1","3",151032861,151033137,133,5,-19.3085018176744,-23.6067206334162,"hypo",NA,NA,"DRD1",264759,NA,"distal_intergenic","dopamine receptor D1",276
+"NC_089220.1","2",169116667,169116988,134,5,-19.2462936415958,-6.96053767896828,"hypo",NA,NA,"MCM10",2936,"MCM10","nearby","minichromosome maintenance 10 replication initiation factor",321
+"NC_089223.1","5",47004526,47004759,135,5,19.1436597245804,10.9835686692398,"hyper",NA,NA,"ODAPH",2370,"ODAPH","nearby","odontogenesis associated phosphoprotein",233
+"NC_089236.1","18",20855852,20856073,136,5,-19.1236837243398,-4.76804604967867,"hypo",NA,"ZC3H13","ZC3H13",0,"ZC3H13","gene_body","zinc finger CCCH-type containing 13",221
+"NC_089223.1","5",58838914,58839131,137,5,-19.1234819684463,-12.642173282763,"hypo",NA,NA,"ADGRL3",266664,NA,"distal_intergenic","adhesion G protein-coupled receptor L3",217
+"NC_089221.1","3",167468584,167468744,138,4,-19.0198232789577,-18.7204668800006,"hypo","ELAVL1",NA,"ELAVL1",650,"ELAVL1","promoter","ELAV like RNA binding protein 1",160
+"NC_089222.1","4",30170830,30171074,139,5,-19.0102981876343,-12.8169127598788,"hypo",NA,NA,"AGTR1",173752,NA,"distal_intergenic","angiotensin II receptor type 1",244
+"NC_089226.1","8",8395949,8396186,140,5,-18.9909823600421,-11.0511547177835,"hypo",NA,"CDON","CDON",0,"CDON","gene_body","cell adhesion associated, oncogene regulated",237
+"NC_089225.1","7",85150242,85150617,141,5,-18.7931856484503,-11.1925830510273,"hypo",NA,NA,"NRP2",37051,NA,"distal_intergenic","neuropilin 2",375
+"NC_089222.1","4",54587895,54588039,142,5,-18.7721564986031,-5.78327857905873,"hypo",NA,"NAALADL2","NAALADL2",0,"NAALADL2","gene_body","N-acetylated alpha-linked acidic dipeptidase like 2",144
+"NC_089239.1","21",2879085,2879149,143,5,18.7338467883028,6.98420974906422,"hyper","POMK",NA,"POMK",1243,"POMK","promoter","protein O-mannose kinase",64
+"NC_089238.1","20",5426376,5427044,144,5,18.6550687372452,12.5164762798407,"hyper",NA,NA,"LOC136140808",5506,"LOC136140808","nearby","zinc finger protein 350-like",668
+"NC_089225.1","7",85222657,85222844,145,5,-18.5113913300539,-17.2287384713797,"hypo",NA,NA,"INO80D",96887,NA,"distal_intergenic","INO80 complex subunit D",187
+"NC_089239.1","21",35140158,35140317,146,4,-18.4550433722315,-9.80958311264884,"hypo",NA,NA,"TENM3",688225,NA,"distal_intergenic","teneurin transmembrane protein 3",159
+"NC_089232.1","14",7599067,7599576,147,4,18.4147025938879,23.6793646498433,"hyper",NA,"TSGA10","TSGA10",0,"TSGA10","gene_body","testis specific 10",509
+"NC_089222.1","4",32505478,32505571,148,5,-18.3226004647587,-9.64008708809506,"hypo",NA,NA,"MED12L",29880,NA,"distal_intergenic","mediator complex subunit 12L",93
+"NC_089239.1","21",16414382,16414786,149,4,-18.242452373564,-12.2123417795631,"hypo",NA,"SGCZ","SGCZ",0,"SGCZ","gene_body","sarcoglycan zeta",404
+"NC_089227.1","9",97446313,97446487,150,5,-18.2038010422049,-18.4129079916135,"hypo",NA,"CNTNAP2","CNTNAP2",0,"CNTNAP2","gene_body","contactin associated protein 2",174
+"NC_089225.1","7",97907803,97908030,151,5,-18.1446577054772,-10.8097582565796,"hypo",NA,NA,"SLC4A3",810164,NA,"distal_intergenic","solute carrier family 4 member 3",227
+"NC_089234.1","16",49642201,49642383,152,5,-18.1253520001751,-18.6395411347679,"hypo",NA,NA,"GRID1",150125,NA,"distal_intergenic","glutamate ionotropic receptor delta type subunit 1",182
+"NC_089223.1","5",84246391,84246618,153,4,-18.0924394603955,-10.9880357780491,"hypo",NA,NA,"PCDH7",1409070,NA,"distal_intergenic","protocadherin 7",227
+"NC_089226.1","8",45772212,45772537,154,5,-18.0788242506324,-14.1582702141723,"hypo",NA,NA,"RAB38",292837,NA,"distal_intergenic","RAB38, member RAS oncogene family",325
+"NC_089236.1","18",63052170,63052591,155,5,-18.0448092944971,-14.4261500503352,"hypo",NA,"GPC5","GPC5",0,"GPC5","gene_body","glypican 5",421
+"NC_089229.1","11",1515206,1515331,156,5,-17.9471225838845,-15.7397275965892,"hypo",NA,NA,"TAFA5",148795,NA,"distal_intergenic","TAFA chemokine like family member 5",125
+"NC_089220.1","2",57124323,57124416,157,5,-17.9197593176763,-8.19913700051343,"hypo",NA,NA,"LRFN5",128992,NA,"distal_intergenic","leucine rich repeat and fibronectin type III domain containing 5",93
+"NC_089230.1","12",14967979,14968156,158,5,-17.9047956362105,-7.35994963988819,"hypo",NA,"MTHFD1L","MTHFD1L",0,"MTHFD1L","gene_body","methylenetetrahydrofolate dehydrogenase (NADP+ dependent) 1 like",177
+"NC_089229.1","11",45909731,45910135,159,5,-17.8186023969315,-9.9679629439327,"hypo",NA,"TSPAN8","TSPAN8",0,"TSPAN8","gene_body","tetraspanin 8",404
+"NC_089231.1","13",11676141,11676365,160,4,-17.8099784358952,-18.2752752938902,"hypo",NA,NA,"CDH7",449120,NA,"distal_intergenic","cadherin 7",224
+"NC_089230.1","12",7940101,7940175,161,5,-17.8017163721579,-10.2053420693239,"hypo",NA,NA,"SOD2",5036,"SOD2","nearby","superoxide dismutase 2",74
+"NC_089240.1","X",26375658,26375883,162,4,-17.7983783780611,-23.4750008036252,"hypo",NA,NA,"TASL",15715,NA,"distal_intergenic","TLR adaptor interacting with endolysosomal SLC15A4",225
+"NC_089222.1","4",6224302,6224628,163,5,-17.798269947835,-12.0418474550481,"hypo",NA,NA,"ZNF385D",427045,NA,"distal_intergenic","zinc finger protein 385D",326
+"NC_089224.1","6",49272395,49272651,164,5,17.7650287071538,8.78986569090712,"hyper",NA,"CNTLN","CNTLN",0,"CNTLN","gene_body","centlein",256
+"NC_089220.1","2",91568268,91568391,165,5,-17.7595589709206,-15.9730756966959,"hypo",NA,"SHC4","SHC4",0,"SHC4","gene_body","SHC adaptor protein 4",123
+"NC_089223.1","5",29238977,29239202,166,5,-17.7378711030663,-9.77635438270561,"hypo",NA,NA,"DCLK2",33601,NA,"distal_intergenic","doublecortin like kinase 2",225
+"NC_089224.1","6",24773058,24773118,167,5,-17.724105644073,-7.09107713987464,"hypo","MFSD14B",NA,"MFSD14B",612,"MFSD14B","promoter","major facilitator superfamily domain containing 14B",60
+"NC_089232.1","14",76406667,76406859,168,5,17.7035148582448,6.8109955953926,"hyper",NA,NA,"NT5C1B",30677,NA,"distal_intergenic","5'-nucleotidase, cytosolic IB",192
+"NC_089225.1","7",104488356,104488426,169,4,-17.6990698687174,-13.2650662447996,"hypo",NA,"SPHKAP","SPHKAP",0,"SPHKAP","gene_body","SPHK1 interactor, AKAP domain containing",70
+"NC_089240.1","X",4481354,4481600,170,5,-17.6639364240381,-8.43773409818415,"hypo",NA,NA,"PUDP",138135,NA,"distal_intergenic","pseudouridine 5'-phosphatase",246
+"NC_089223.1","5",9936630,9936856,171,5,-17.6180058154037,-5.81324780671598,"hypo",NA,"CCSER1","CCSER1",0,"CCSER1","gene_body","coiled-coil serine rich protein 1",226
+"NC_089223.1","5",44483057,44483251,172,4,17.6171250100501,12.1501760350147,"hyper",NA,"FRAS1","FRAS1",0,"FRAS1","gene_body","Fraser extracellular matrix complex subunit 1",194
+"NC_089236.1","18",79278693,79278748,173,5,17.5494654849751,8.19645652566108,"hyper",NA,NA,"SOX1",32622,NA,"distal_intergenic","SRY-box transcription factor 1",55
+"NC_089219.1","1",34207049,34207212,174,5,17.4812433589176,29.607094697489,"hyper",NA,NA,"GUCA2B",121207,NA,"distal_intergenic","guanylate cyclase activator 2B",163
+"NC_089224.1","6",96002140,96002246,175,5,-17.4358975359498,-9.23881154589634,"hypo",NA,"AKNA","AKNA",0,"AKNA","gene_body","AT-hook transcription factor",106
+"NC_089234.1","16",6073057,6073879,176,4,-17.4303973141195,-33.7008673009943,"hypo",NA,"ADAM12","ADAM12",0,"ADAM12","gene_body","ADAM metallopeptidase domain 12",822
+"NC_089219.1","1",24799962,24800035,177,5,17.4291981795391,5.32667048595937,"hyper",NA,"ZCCHC17","ZCCHC17",0,"ZCCHC17","gene_body","zinc finger CCHC-type containing 17",73
+"NC_089224.1","6",11489054,11489119,178,5,-17.4261942924282,-20.9110594278397,"hypo",NA,NA,"SCARA3",16565,NA,"distal_intergenic","scavenger receptor class A member 3",65
+"NC_089230.1","12",20986903,20986986,179,5,-17.3794990229717,-7.8343535380601,"hypo",NA,NA,"PHACTR2",80115,NA,"distal_intergenic","phosphatase and actin regulator 2",83
+"NC_089222.1","4",140876847,140876900,180,5,-17.3705773218646,-16.6464120672288,"hypo",NA,NA,"B3GALT5",24294,NA,"distal_intergenic","beta-1,3-galactosyltransferase 5",53
+"NC_089219.1","1",70574353,70574641,181,5,-17.3684507921517,-8.98896520270434,"hypo",NA,NA,"ADGRL2",1239553,NA,"distal_intergenic","adhesion G protein-coupled receptor L2",288
+"NC_089226.1","8",52627018,52627228,182,4,-17.3472711639246,-18.2519663300399,"hypo",NA,NA,"TENM4",1133599,NA,"distal_intergenic","teneurin transmembrane protein 4",210
+"NC_089226.1","8",10151863,10151994,183,4,-17.3199482014765,-13.5511675499748,"hypo",NA,"GRAMD1B","GRAMD1B",0,"GRAMD1B","gene_body","GRAM domain containing 1B",131
+"NC_089238.1","20",41509120,41509334,184,4,-17.2735671332429,-15.007662752709,"hypo",NA,NA,"LOC136140315",6209,"LOC136140315","nearby","zinc finger protein 90-like",214
+"NC_089222.1","4",101012618,101012993,185,5,-17.263954564423,-14.7163279612035,"hypo",NA,"EPHA6","EPHA6",0,"EPHA6","gene_body","EPH receptor A6",375
+"NC_089231.1","13",61042767,61042923,186,5,17.2522529258336,18.5325634490495,"hyper",NA,NA,"APCDD1",125333,NA,"distal_intergenic","APC down-regulated 1",156
+"NC_089219.1","1",46950370,46950486,187,4,-17.2439930640145,-12.4791471092855,"hypo",NA,NA,"USP24",638748,NA,"distal_intergenic","ubiquitin specific peptidase 24",116
+"NC_089236.1","18",14086881,14087053,188,5,-17.1771860057772,-3.56392208195896,"hypo",NA,NA,"NHLRC3",43655,NA,"distal_intergenic","NHL repeat containing 3",172
+"NC_089219.1","1",160517852,160518077,189,5,-17.1754633896328,-9.31552020061305,"hypo",NA,"CATSPERE","CATSPERE",0,"CATSPERE","gene_body","catsper channel auxiliary subunit epsilon",225
+"NC_089236.1","18",45318150,45318229,190,5,-17.1384846001811,-8.62893774854605,"hypo",NA,NA,"LOC136137546",1187201,NA,"distal_intergenic","transcription factor TFIIIB component B'' homolog",79
+"NC_089229.1","11",39211944,39212119,191,5,17.1363190773334,8.08490271751242,"hyper",NA,"SYT1","SYT1",0,"SYT1","gene_body","synaptotagmin 1",175
+"NC_089226.1","8",34335561,34336144,192,4,-17.1332248563397,-17.2615874805205,"hypo",NA,"CNTN5","CNTN5",0,"CNTN5","gene_body","contactin 5",583
+"NC_089230.1","12",35356568,35356714,193,4,-17.0575951808516,-6.48893073514537,"hypo",NA,NA,"CENPW",127126,NA,"distal_intergenic","centromere protein W",146
+"NC_089237.1","19",48376138,48376278,194,5,17.0215535674995,-0.742830279430834,"hypo",NA,NA,"ZZEF1",7084,"ZZEF1","nearby","zinc finger ZZ-type and EF-hand domain containing 1",140
+"NC_089232.1","14",85760179,85760615,195,4,-16.9710763518205,-13.3485646889621,"hypo",NA,NA,"CMPK2",224200,NA,"distal_intergenic","cytidine/uridine monophosphate kinase 2",436
+"NC_089223.1","5",10656690,10656791,196,4,-16.9287956749087,-14.8984597787155,"hypo",NA,"CCSER1","CCSER1",0,"CCSER1","gene_body","coiled-coil serine rich protein 1",101
+"NC_089238.1","20",40120870,40121185,197,4,-16.90927254635,-11.2386989906943,"hypo",NA,"NAE1","NAE1",0,"NAE1","gene_body","NEDD8 activating enzyme E1 subunit 1",315
+"NC_089234.1","16",16004419,16004708,198,4,16.8922444188432,24.3840419247462,"hyper",NA,NA,"CCDC186",3853,"CCDC186","nearby","coiled-coil domain containing 186",289
+"NC_089231.1","13",81442751,81443007,199,4,-16.866470973404,-9.67025106823428,"hypo",NA,"CUX2","CUX2",0,"CUX2","gene_body","cut like homeobox 2",256
+"NC_089235.1","17",3512515,3512578,200,5,-16.8592390792354,-14.2377563388043,"hypo",NA,NA,"ATP6V1H",52781,NA,"distal_intergenic","ATPase H+ transporting V1 subunit H",63
+"NC_089240.1","X",50215575,50215648,201,5,16.8190452238042,21.1317094051217,"hyper",NA,NA,"LOC136142849",144166,NA,"distal_intergenic","zinc finger X-linked protein ZXDB-like",73
+"NC_089232.1","14",88579327,88579430,202,4,-16.8017919461619,-18.3260060206867,"hypo",NA,NA,"MYT1L",361868,NA,"distal_intergenic","myelin transcription factor 1 like",103
+"NC_089223.1","5",5226341,5226577,203,4,-16.6912383696608,-18.7654087561875,"hypo",NA,NA,"NAF1",190751,NA,"distal_intergenic","nuclear assembly factor 1 ribonucleoprotein",236
+"NC_089230.1","12",31915295,31915398,204,4,-16.6526903774659,-13.0580903798172,"hypo",NA,NA,"TMEM200A",15159,NA,"distal_intergenic","transmembrane protein 200A",103
+"NC_089220.1","2",40117591,40117698,205,5,-16.6221939897451,-1.29747123120593,"hypo",NA,"MNAT1","MNAT1",0,"MNAT1","gene_body","MNAT1 component of CDK activating kinase",107
+"NC_089234.1","16",22011668,22011824,206,4,-16.5784463837295,-1.80216387672182,"hypo",NA,"SORCS1","SORCS1",0,"SORCS1","gene_body","sortilin related VPS10 domain containing receptor 1",156
+"NC_089222.1","4",136097228,136097291,207,5,-16.5579090153545,-9.89188250554866,"hypo",NA,"RCAN1","RCAN1",0,"RCAN1","gene_body","regulator of calcineurin 1",63
+"NC_089240.1","X",100755187,100755268,208,4,-16.515374749986,-11.0757341858348,"hypo",NA,NA,"SEPTIN6",13555,NA,"distal_intergenic","septin 6",81
+"NC_089224.1","6",92709124,92709313,209,4,-16.4801738851481,-10.2972754046669,"hypo",NA,"SVEP1","SVEP1",0,"SVEP1","gene_body","sushi, von Willebrand factor type A, EGF and pentraxin domain containing 1",189
+"NC_089224.1","6",30590077,30590166,210,4,-16.4517592579344,-4.87102405492698,"hypo",NA,NA,"GAS1",199928,NA,"distal_intergenic","growth arrest specific 1",89
+"NC_089220.1","2",96093416,96093677,211,4,-16.4510567175096,-13.8194642329112,"hypo",NA,NA,"MYO5A",12481,NA,"distal_intergenic","myosin VA",261
+"NC_089234.1","16",33530960,33531024,212,4,16.2941003595122,4.91351850134106,"hyper",NA,NA,"MYOF",90722,NA,"distal_intergenic","myoferlin",64
+"NC_089235.1","17",69637232,69637500,213,4,-16.2857534133317,-20.4537247730247,"hypo",NA,NA,"GSDMC",601814,NA,"distal_intergenic","gasdermin C",268
+"NC_089237.1","19",26129314,26129542,214,4,-16.131567832703,-11.7095019730677,"hypo",NA,"SYNRG","SYNRG",0,"SYNRG","gene_body","synergin gamma",228
+"NC_089234.1","16",23306255,23306749,215,4,-16.1214969149447,-13.6043851414973,"hypo",NA,NA,"SORCS3",307874,NA,"distal_intergenic","sortilin related VPS10 domain containing receptor 3",494
+"NC_089233.1","15",67759202,67759390,216,4,-16.1179590783825,-9.50979982444575,"hypo",NA,NA,"DHX35",518978,NA,"distal_intergenic","DEAH-box helicase 35",188
+"NC_089231.1","13",44760528,44760728,217,4,-16.1158191065814,-12.732026566851,"hypo",NA,NA,"DSC3",373135,NA,"distal_intergenic","desmocollin 3",200
+"NC_089222.1","4",136159153,136159398,218,4,-16.0910917088969,-14.7980793370488,"hypo",NA,"RCAN1","RCAN1",0,"RCAN1","gene_body","regulator of calcineurin 1",245
+"NC_089240.1","X",121727246,121727327,219,4,-16.0430298183996,-15.1508008622247,"hypo",NA,NA,"SLITRK2",485225,NA,"distal_intergenic","SLIT and NTRK like family member 2",81
+"NC_089226.1","8",19548437,19548635,220,4,-15.9980602062191,-11.9577425606048,"hypo",NA,"NCAM1","NCAM1",0,"NCAM1","gene_body","neural cell adhesion molecule 1",198
+"NC_089228.1","10",84827712,84827991,221,4,-15.9812466992705,-27.1381507638931,"hypo",NA,NA,"LOC136129688",6455,"LOC136129688","nearby","histone H2B type 1-A",279
+"NC_089221.1","3",134325397,134325751,222,4,-15.9481806586441,-13.6611617800358,"hypo",NA,NA,"CLINT1",213338,NA,"distal_intergenic","clathrin interactor 1",354
+"NC_089222.1","4",127931169,127931382,223,4,15.8777631622316,9.09416082021302,"hyper",NA,"APP","APP",0,"APP","gene_body","amyloid beta precursor protein",213
+"NC_089223.1","5",133205811,133205891,224,4,-15.8363885456056,-4.0489462441933,"hypo",NA,NA,"PCDH18",67457,NA,"distal_intergenic","protocadherin 18",80
+"NC_089223.1","5",55144426,55144608,225,4,15.802233094836,22.2477688303776,"hyper",NA,NA,"EPHA5",52388,NA,"distal_intergenic","EPH receptor A5",182
+"NC_089225.1","7",57030542,57030667,226,4,15.8000596897101,13.1372192588719,"hyper",NA,NA,"CHRNA1",546,"CHRNA1","nearby","cholinergic receptor nicotinic alpha 1 subunit",125
+"NC_089222.1","4",114767449,114767566,227,4,-15.7388688604568,-7.71245698466539,"hypo",NA,NA,"ROBO1",250293,NA,"distal_intergenic","roundabout guidance receptor 1",117
+"NC_089222.1","4",124539735,124539840,228,4,15.7135918370697,12.0063843833026,"hyper",NA,NA,"NCAM2",787410,NA,"distal_intergenic","neural cell adhesion molecule 2",105
+"NC_089224.1","6",76519733,76519828,229,4,15.6994088638014,15.7352417111982,"hyper",NA,NA,"LOC136124322",23410,NA,"distal_intergenic","transducin-like enhancer protein 1",95
+"NC_089225.1","7",104503528,104503779,230,4,-15.6891614774397,-9.24515470285846,"hypo",NA,"SPHKAP","SPHKAP",0,"SPHKAP","gene_body","SPHK1 interactor, AKAP domain containing",251
+"NC_089233.1","15",50708193,50708315,231,4,15.6883635213495,13.1010732697422,"hyper",NA,"SNAP25","SNAP25",0,"SNAP25","gene_body","synaptosome associated protein 25",122
+"NC_089224.1","6",90324028,90324187,232,4,15.6831037868448,16.6257942045895,"hyper",NA,NA,"LOC136124761",29047,NA,"distal_intergenic","signal peptidase complex catalytic subunit SEC11A-like",159
+"NC_089221.1","3",62743618,62743828,233,4,-15.681563874663,-11.8846992570462,"hypo",NA,NA,"ARSB",78617,NA,"distal_intergenic","arylsulfatase B",210
+"NC_089232.1","14",12098107,12098247,234,4,15.6156170694823,6.93680957668674,"hyper",NA,NA,"IL37",18825,NA,"distal_intergenic","interleukin 37",140
+"NC_089227.1","9",60402556,60402655,235,4,-15.5562737176815,-4.77958333472139,"hypo",NA,"MINDY4","MINDY4",0,"MINDY4","gene_body","MINDY lysine 48 deubiquitinase 4",99
+"NC_089223.1","5",63958002,63958166,236,4,15.536644439306,13.1721540527518,"hyper",NA,NA,"EXOC1L",18702,NA,"distal_intergenic","exocyst complex component 1 like",164
+"NC_089221.1","3",22390978,22391231,237,4,-15.4788282516537,-13.4886454923987,"hypo",NA,NA,"CDH9",33984,NA,"distal_intergenic","cadherin 9",253
+"NC_089220.1","2",119910974,119911278,238,4,-15.4133134595638,-12.2098215986129,"hypo",NA,"TBC1D2B","TBC1D2B",0,"TBC1D2B","gene_body","TBC1 domain family member 2B",304
+"NC_089228.1","10",100786086,100786352,239,4,15.4098959603344,9.56064065932433,"hyper",NA,NA,"LY86",83956,NA,"distal_intergenic","lymphocyte antigen 86",266
+"NC_089234.1","16",6068579,6068995,240,4,-15.4015474787418,-10.3139395476299,"hypo",NA,"ADAM12","ADAM12",0,"ADAM12","gene_body","ADAM metallopeptidase domain 12",416
+"NC_089232.1","14",17860782,17860895,241,4,-15.3922098782929,-15.1527811290086,"hypo",NA,NA,"CTNNA2",1260838,NA,"distal_intergenic","catenin alpha 2",113
+"NC_089222.1","4",116009201,116009494,242,4,-15.386611612297,-13.3885501790827,"hypo",NA,NA,"ROBO2",83857,NA,"distal_intergenic","roundabout guidance receptor 2",293
+"NC_089220.1","2",10162572,10162726,243,4,15.3833461328729,9.94558411431687,"hyper",NA,"DDX24","DDX24",0,"DDX24","gene_body","DEAD-box helicase 24",154
+"NC_089229.1","11",89351057,89351134,244,4,-15.3641303704619,-12.6072414581343,"hypo",NA,NA,"LMO3",44152,NA,"distal_intergenic","LIM domain only 3",77
+"NC_089227.1","9",58170863,58171426,245,4,15.2854365011767,13.9221849937163,"hyper",NA,NA,"JAZF1",48695,NA,"distal_intergenic","JAZF zinc finger 1",563
+"NC_089224.1","6",68517972,68518159,246,4,-15.2630610583051,-9.02519048024416,"hypo",NA,NA,"ZFAND5",27480,NA,"distal_intergenic","zinc finger AN1-type containing 5",187
+"NC_089220.1","2",92051567,92051807,247,4,-15.2622677408353,-11.0382195203052,"hypo",NA,"FAM227B","FAM227B",0,"FAM227B","gene_body","family with sequence similarity 227 member B",240
+"NC_089223.1","5",8401215,8401438,248,4,15.2523794027574,14.3263912978302,"hyper",NA,NA,"TIGD2",23560,NA,"distal_intergenic","tigger transposable element derived 2",223
+"NC_089230.1","12",86129348,86129639,249,4,-15.2432602133654,-10.7413575746912,"hypo",NA,NA,"LOC136131925",429120,NA,"distal_intergenic","large ribosomal subunit protein eL42-like",291
+"NC_089227.1","9",10679987,10680070,250,4,-15.2346372606882,-25.1178734844463,"hypo",NA,NA,"C9H7orf25",15440,NA,"distal_intergenic","chromosome 9 C7orf25 homolog",83
+"NC_089222.1","4",68420981,68421098,251,4,15.2137692347472,7.4693296771907,"hyper",NA,NA,"CLDN1",7528,"CLDN1","nearby","claudin 1",117
+"NC_089239.1","21",16821396,16821603,252,4,-15.2085608648845,-13.116756016013,"hypo",NA,"SGCZ","SGCZ",0,"SGCZ","gene_body","sarcoglycan zeta",207
+"NC_089219.1","1",184018923,184019117,253,4,-15.190557172408,-15.5187833776309,"hypo",NA,NA,"NR5A2",514099,NA,"distal_intergenic","nuclear receptor subfamily 5 group A member 2",194
+"NC_089231.1","13",80409382,80409675,254,4,15.1885582734763,17.6476755002945,"hyper",NA,"CCDC60","CCDC60",0,"CCDC60","gene_body","coiled-coil domain containing 60",293
+"NC_089235.1","17",9455255,9455680,255,4,-15.1698047689145,-12.5966883622014,"hypo",NA,"NKAIN3","NKAIN3",0,"NKAIN3","gene_body","sodium/potassium transporting ATPase interacting 3",425
+"NC_089220.1","2",141872492,141872610,256,4,15.1684132048872,8.51023214318118,"hyper",NA,"ADAMTSL3","ADAMTSL3",0,"ADAMTSL3","gene_body","ADAMTS like 3",118
+"NC_089237.1","19",45437460,45437893,257,4,-15.1435832961563,-15.1429242909525,"hypo",NA,"BLMH","BLMH",0,"BLMH","gene_body","bleomycin hydrolase",433
+"NC_089221.1","3",28840211,28840562,258,4,-15.1393641767169,-10.2051325816214,"hypo",NA,"TTC23L","TTC23L",0,"TTC23L","gene_body","tetratricopeptide repeat domain 23 like",351
+"NC_089220.1","2",103548495,103549131,259,4,-15.132693648832,-22.5734874263153,"hypo",NA,"ICE2","ICE2",0,"ICE2","gene_body","interactor of little elongation complex ELL subunit 2",636
+"NC_089223.1","5",6149424,6149592,260,4,-15.1317622888028,-14.7323091233943,"hypo",NA,NA,"MARCHF1",65121,NA,"distal_intergenic","membrane associated ring-CH-type finger 1",168
+"NC_089223.1","5",22476697,22476751,261,4,15.1007417864568,9.32099350358,"hyper",NA,"INPP4B","INPP4B",0,"INPP4B","gene_body","inositol polyphosphate-4-phosphatase type II B",54
+"NC_089236.1","18",3994442,3994526,262,4,-15.0940265218462,-15.0369572322602,"hypo",NA,"ATP8A2","ATP8A2",0,"ATP8A2","gene_body","ATPase phospholipid transporting 8A2",84
+"NC_089225.1","7",60449683,60449740,263,4,-15.0696012380778,-20.1071910597734,"hypo",NA,NA,"PRKRA",10028,NA,"distal_intergenic","protein activator of interferon induced protein kinase EIF2AK2",57
+"NC_089234.1","16",22197063,22197419,264,4,-15.0564481187674,-11.2373006454428,"hypo",NA,"SORCS1","SORCS1",0,"SORCS1","gene_body","sortilin related VPS10 domain containing receptor 1",356
+"NC_089224.1","6",14453933,14454074,265,4,-15.0557440829543,-5.31417141780329,"hypo",NA,NA,"ADAM28",84183,NA,"distal_intergenic","ADAM metallopeptidase domain 28",141
+"NC_089222.1","4",30179828,30180171,266,4,-15.0441617622108,-18.2574545782009,"hypo",NA,NA,"AGTR1",164655,NA,"distal_intergenic","angiotensin II receptor type 1",343
+"NC_089230.1","12",47174766,47174941,267,4,-15.0275753590791,-10.9041715291972,"hypo",NA,"LAMA4","LAMA4",0,"LAMA4","gene_body","laminin subunit alpha 4",175
+"NC_089233.1","15",2912456,2912585,268,4,-15.014460748152,-6.76981836089074,"hypo",NA,"SDK1","SDK1",0,"SDK1","gene_body","sidekick cell adhesion molecule 1",129
+"NC_089226.1","8",25944627,25944680,269,4,-14.9697508890333,-5.76126166964565,"hypo",NA,NA,"GUCY1A2",268445,NA,"distal_intergenic","guanylate cyclase 1 soluble subunit alpha 2",53
+"NC_089222.1","4",7277508,7277662,270,4,-14.9616333798303,-10.8950643756492,"hypo",NA,NA,"ZNF385D",291404,NA,"distal_intergenic","zinc finger protein 385D",154
+"NC_089222.1","4",43661446,43662057,271,4,-14.9545346822381,-20.7397211574795,"hypo",NA,NA,"OTOL1",879805,NA,"distal_intergenic","otolin 1",611
+"NC_089239.1","21",8261819,8262065,272,4,-14.9498780441689,-11.5432408105673,"hypo",NA,NA,"KCNU1",287874,NA,"distal_intergenic","potassium calcium-activated channel subfamily U member 1",246
+"NC_089231.1","13",42766595,42766685,273,4,-14.9410441395887,-18.8959199635955,"hypo",NA,NA,"LOC136133180",38591,NA,"distal_intergenic","large ribosomal subunit protein P1-like",90
+"NC_089233.1","15",25606554,25606682,274,4,14.9196942311261,9.12683924577878,"hyper",NA,"MARF1","MARF1",0,"MARF1","gene_body","meiosis regulator and mRNA stability factor 1",128
+"NC_089236.1","18",49962502,49962617,275,4,-14.9127915299274,-13.3382788645584,"hypo",NA,NA,"TBC1D4",486136,NA,"distal_intergenic","TBC1 domain family member 4",115
+"NC_089222.1","4",117596858,117597086,276,4,-14.8782221491881,-16.4268564595541,"hypo",NA,NA,"SAMSN1",18396,NA,"distal_intergenic","SAM domain, SH3 domain and nuclear localization signals 1",228
+"NC_089236.1","18",38983673,38983921,277,4,-14.8708377928977,-16.3787322154407,"hypo",NA,"PCDH9","PCDH9",0,"PCDH9","gene_body","protocadherin 9",248
+"NC_089238.1","20",45047141,45047367,278,4,-14.8685362393014,-11.8120212091307,"hypo",NA,"PHLPP2","PHLPP2",0,"PHLPP2","gene_body","PH domain and leucine rich repeat protein phosphatase 2",226
+"NC_089239.1","21",27936550,27936776,279,4,-14.766708764774,-9.90728592749707,"hypo",NA,"CSMD1","CSMD1",0,"CSMD1","gene_body","CUB and Sushi multiple domains 1",226
+"NC_089220.1","2",85100655,85100841,280,4,14.7622844465478,14.9151942865914,"hyper",NA,"EHD4","EHD4",0,"EHD4","gene_body","EH domain containing 4",186
+"NC_089226.1","8",91286357,91286443,281,4,-14.7506858531643,-7.71322140288183,"hypo",NA,NA,"LRRC4C",434698,NA,"distal_intergenic","leucine rich repeat containing 4C",86
+"NC_089222.1","4",31941593,31941719,282,4,14.7505327626629,5.68195323643916,"hyper",NA,"TSC22D2","TSC22D2",0,"TSC22D2","gene_body","TSC22 domain family member 2",126
+"NC_089223.1","5",11848114,11848332,283,4,-14.7093796696051,-11.5612648904974,"hypo",NA,"GRID2","GRID2",0,"GRID2","gene_body","glutamate ionotropic receptor delta type subunit 2",218
+"NC_089226.1","8",83766605,83766787,284,4,-14.7066265184934,-11.0458275811329,"hypo",NA,NA,"PAX6",87249,NA,"distal_intergenic","paired box 6",182
+"NC_089224.1","6",7226965,7227054,285,4,-14.689862606378,-5.17753054773796,"hypo",NA,"FBXO8","FBXO8",0,"FBXO8","gene_body","F-box protein 8",89
+"NC_089219.1","1",165356535,165356780,286,4,14.6815220050633,16.3348050368906,"hyper",NA,NA,"DEGS1",15,"DEGS1","nearby","delta 4-desaturase, sphingolipid 1",245
+"NC_089222.1","4",36662247,36662439,287,4,-14.6799376079257,-14.0708693017473,"hypo",NA,NA,"LOC136122656",329019,NA,"distal_intergenic","tropomyosin alpha-3 chain-like",192
+"NC_089239.1","21",13738220,13738481,288,4,-14.6738353884914,-14.3317295447615,"hypo",NA,NA,"DUSP4",102872,NA,"distal_intergenic","dual specificity phosphatase 4",261
+"NC_089226.1","8",89733533,89733743,289,4,-14.6541545806082,-6.60543410458584,"hypo",NA,NA,"LRRC4C",1115969,NA,"distal_intergenic","leucine rich repeat containing 4C",210
+"NC_089227.1","9",101956223,101956352,290,4,-14.647165180835,-12.3537797351354,"hypo",NA,NA,"LOC136128001",369809,NA,"distal_intergenic","dentin sialophosphoprotein-like",129
+"NC_089235.1","17",11261003,11261181,291,4,-14.6389964030828,-5.80906667765008,"hypo",NA,NA,"CYP7B1",161255,NA,"distal_intergenic","cytochrome P450 family 7 subfamily B member 1",178
+"NC_089225.1","7",74552845,74553046,292,4,-14.6351997710351,-8.71473414782686,"hypo",NA,NA,"SLC39A10",1334335,NA,"distal_intergenic","solute carrier family 39 member 10",201
+"NC_089238.1","20",227827,227963,293,4,-14.6348688580719,-8.51110601225118,"hypo",NA,NA,"LOC136140833",78789,NA,"distal_intergenic","tigger transposable element-derived protein 1-like",136
+"NC_089234.1","16",80997635,80998004,294,4,14.6252344124296,9.35291158495737,"hyper",NA,NA,"TSNAX",11090,NA,"distal_intergenic","translin associated factor X",369
+"NC_089231.1","13",48595917,48596165,295,4,-14.6244017627066,-16.9285045865236,"hypo",NA,NA,"SS18",262532,NA,"distal_intergenic","SS18 subunit of BAF chromatin remodeling complex",248
+"NC_089228.1","10",9226383,9226467,296,4,-14.5840174110947,-12.3016449025554,"hypo",NA,"GRM7","GRM7",0,"GRM7","gene_body","glutamate metabotropic receptor 7",84
+"NC_089235.1","17",29158290,29158446,297,4,-14.5823485278149,-15.19602124176,"hypo",NA,NA,"CA2",104165,NA,"distal_intergenic","carbonic anhydrase 2",156
+"NC_089220.1","2",103539148,103539218,298,4,-14.572555518812,-7.44745394951039,"hypo",NA,"ICE2","ICE2",0,"ICE2","gene_body","interactor of little elongation complex ELL subunit 2",70
+"NC_089219.1","1",66431056,66431243,299,4,-14.5410706535684,-23.2675770110821,"hypo",NA,NA,"LOC136131103",74502,NA,"distal_intergenic","protein arginine N-methyltransferase 5-like",187
+"NC_089232.1","14",7909680,7910118,300,4,-14.5302594128073,-9.44280523303875,"hypo",NA,"MGAT4A","MGAT4A",0,"MGAT4A","gene_body","alpha-1,3-mannosyl-glycoprotein 4-beta-N-acetylglucosaminyltransferase A",438
+"NC_089235.1","17",65001659,65001766,301,4,-14.5297266838244,-4.58407598006454,"hypo",NA,NA,"C17H8orf76",2715,"C17H8orf76","nearby","chromosome 17 C8orf76 homolog",107
+"NC_089227.1","9",73237255,73237311,302,4,-14.5202287624588,-15.2457391208219,"hypo",NA,NA,"MET",3917,"MET","nearby","MET proto-oncogene, receptor tyrosine kinase",56
+"NC_089222.1","4",123417107,123417188,303,4,-14.5183228838156,-7.52618641420921,"hypo",NA,NA,"NCAM2",123606,NA,"distal_intergenic","neural cell adhesion molecule 2",81
+"NC_089222.1","4",128032038,128032176,304,4,14.5178879930266,13.853724677928,"hyper",NA,"APP","APP",0,"APP","gene_body","amyloid beta precursor protein",138
+"NC_089222.1","4",126685489,126685692,305,4,-14.5168389249343,-20.2857071644234,"hypo",NA,NA,"MRPL39",810758,NA,"distal_intergenic","mitochondrial ribosomal protein L39",203
+"NC_089219.1","1",51839155,51839318,306,4,-14.5061312890459,-12.243218865034,"hypo",NA,NA,"NFIA",311158,NA,"distal_intergenic","nuclear factor I A",163
+"NC_089240.1","X",19872343,19872436,307,4,14.5054518550195,12.5796758613968,"hyper",NA,NA,"PRDX4",73417,NA,"distal_intergenic","peroxiredoxin 4",93
+"NC_089219.1","1",57371887,57372228,308,4,14.4632274968895,6.02348650975587,"hyper",NA,NA,"SGIP1",64852,NA,"distal_intergenic","SH3GL interacting endocytic adaptor 1",341
+"NC_089232.1","14",63955030,63955411,309,4,14.4454286089246,10.7085424717134,"hyper",NA,NA,"TTC27",48349,NA,"distal_intergenic","tetratricopeptide repeat domain 27",381
+"NC_089222.1","4",35850194,35850311,310,4,-14.4260793988298,-7.23020989361525,"hypo",NA,NA,"MME",272441,NA,"distal_intergenic","membrane metalloendopeptidase",117
+"NC_089235.1","17",2061416,2061491,311,4,-14.4130087651973,-2.04020554978746,"hypo",NA,"SNTG1","SNTG1",0,"SNTG1","gene_body","syntrophin gamma 1",75
+"NC_089222.1","4",48133809,48133953,312,4,-14.4063765765139,-10.2040514091577,"hypo",NA,NA,"GOLIM4",198744,NA,"distal_intergenic","golgi integral membrane protein 4",144
+"NC_089222.1","4",142031475,142031550,313,4,14.3873977651819,14.4922276220791,"hyper",NA,NA,"DSCAM",40792,NA,"distal_intergenic","DS cell adhesion molecule",75
+"NC_089222.1","4",60614718,60614884,314,4,-14.3849481361693,-11.100259321649,"hypo",NA,NA,"SOX2",58762,NA,"distal_intergenic","SRY-box transcription factor 2",166
+"NC_089235.1","17",31535228,31535324,315,4,-14.3743715871444,-14.3760049745383,"hypo",NA,"MMP16","MMP16",0,"MMP16","gene_body","matrix metallopeptidase 16",96
+"NC_089226.1","8",29966550,29966688,316,4,14.3697340671864,9.85480696384688,"hyper",NA,NA,"PDGFD",18402,NA,"distal_intergenic","platelet derived growth factor D",138
+"NC_089222.1","4",120126132,120126252,317,4,-14.3599113960126,-10.0428748564999,"hypo",NA,NA,"LOC136122851",3903,"LOC136122851","nearby","short transmembrane mitochondrial protein 1-like",120
+"NC_089232.1","14",22010715,22010868,318,4,14.3518445558449,18.7931118258716,"hyper",NA,NA,"LRRTM4",514395,NA,"distal_intergenic","leucine rich repeat transmembrane neuronal 4",153
+"NC_089230.1","12",76263548,76263624,319,4,-14.3468812751467,-16.0005827046311,"hypo",NA,NA,"SH3BGRL2",397,"SH3BGRL2","nearby","SH3 domain binding glutamate rich protein like 2",76
+"NC_089223.1","5",12225042,12225114,320,4,-14.3411344963295,-13.483451399393,"hypo",NA,"GRID2","GRID2",0,"GRID2","gene_body","glutamate ionotropic receptor delta type subunit 2",72
+"NC_089219.1","1",145045783,145046280,321,4,-14.3362571884023,-11.7980901834429,"hypo",NA,"RPS6KC1","RPS6KC1",0,"RPS6KC1","gene_body","ribosomal protein S6 kinase C1",497
+"NC_089226.1","8",89827575,89827718,322,4,-14.3257555815652,-21.0757007852871,"hypo",NA,NA,"LRRC4C",1021994,NA,"distal_intergenic","leucine rich repeat containing 4C",143
+"NC_089228.1","10",29637910,29638006,323,4,-14.3237732678849,-8.47468873280158,"hypo",NA,"FHIT","FHIT",0,"FHIT","gene_body","fragile histidine triad diadenosine triphosphatase",96
+"NC_089220.1","2",91672144,91672223,324,4,14.3219358406233,14.8408870677092,"hyper",NA,NA,"SHC4",4268,"SHC4","nearby","SHC adaptor protein 4",79
+"NC_089225.1","7",102589783,102589965,325,4,-14.30709143106,-12.2890168019798,"hypo",NA,NA,"NYAP2",49970,NA,"distal_intergenic","neuronal tyrosine-phosphorylated phosphoinositide-3-kinase adaptor 2",182
+"NC_089223.1","5",111016587,111016804,326,4,-14.3059403383745,-13.224100746288,"hypo",NA,NA,"FAM241A",421293,NA,"distal_intergenic","family with sequence similarity 241 member A",217
+"NC_089226.1","8",45770055,45770259,327,4,-14.3056793214302,-10.9543414085517,"hypo",NA,NA,"RAB38",290680,NA,"distal_intergenic","RAB38, member RAS oncogene family",204
+"NC_089234.1","16",82240664,82240908,328,4,-14.2973107564591,-16.2305759012748,"hypo",NA,NA,"GALNT2",149492,NA,"distal_intergenic","polypeptide N-acetylgalactosaminyltransferase 2",244
+"NC_089239.1","21",12661872,12661956,329,4,-14.2883811632689,-14.2642785449483,"hypo",NA,NA,"TEX15",7087,"TEX15","nearby","testis expressed 15, meiosis and synapsis associated",84
+"NC_089221.1","3",110187127,110187341,330,4,-14.2766416437848,-5.62018772226388,"hypo",NA,NA,"CSF2",1635,"CSF2","nearby","colony stimulating factor 2",214
+"NC_089229.1","11",86649542,86649658,331,4,-14.2727361642263,-8.71535209587999,"hypo",NA,NA,"AEBP2",382856,NA,"distal_intergenic","AE binding protein 2",116
+"NC_089231.1","13",69817346,69817493,332,4,14.2632820311384,5.26553601627961,"hyper",NA,NA,"MN1",282059,NA,"distal_intergenic","MN1 proto-oncogene, transcriptional regulator",147
+"NC_089222.1","4",7594971,7595402,333,4,-14.2423953870792,-11.8632475940964,"hypo",NA,NA,"SGO1",498501,NA,"distal_intergenic","shugoshin 1",431
+"NC_089234.1","16",43044890,43044998,334,4,-14.2325708033477,-2.00205843446527,"hypo",NA,NA,"ZWINT",311579,NA,"distal_intergenic","ZW10 interacting kinetochore protein",108
+"NC_089227.1","9",33970708,33970818,335,4,-14.2304423818632,-9.09299998335612,"hypo",NA,NA,"POLR1F",65519,NA,"distal_intergenic","RNA polymerase I subunit F",110
+"NC_089232.1","14",38607415,38607545,336,4,-14.2234750734132,-6.44671627068919,"hypo",NA,NA,"XPO1",107070,NA,"distal_intergenic","exportin 1",130
+"NC_089234.1","16",22350484,22350657,337,4,-14.2172922381033,-16.3912824898443,"hypo",NA,"SORCS1","SORCS1",0,"SORCS1","gene_body","sortilin related VPS10 domain containing receptor 1",173
+"NC_089221.1","3",106182763,106182832,338,4,-14.2029063651209,-2.90184993280944,"hypo",NA,NA,"PRRC1",1619,"PRRC1","nearby","proline rich coiled-coil 1",69
+"NC_089233.1","15",33877703,33877812,339,4,-14.1958855306289,-10.9632880309316,"hypo",NA,NA,"EEF2KMT",283163,NA,"distal_intergenic","eukaryotic elongation factor 2 lysine methyltransferase",109
+"NC_089220.1","2",142870268,142870553,340,4,-14.195267479016,-8.91152789629989,"hypo",NA,"TMC3","TMC3",0,"TMC3","gene_body","transmembrane channel like 3",285
+"NC_089231.1","13",6881975,6882056,341,4,-14.188003892664,-20.1777169412794,"hypo",NA,NA,"SOCS6",682984,NA,"distal_intergenic","suppressor of cytokine signaling 6",81
+"NC_089220.1","2",136493961,136494232,342,4,-14.1804279632692,-11.5452729673441,"hypo",NA,NA,"AGBL1",114256,NA,"distal_intergenic","AGBL carboxypeptidase 1",271
+"NC_089232.1","14",17873754,17874029,343,4,-14.1673778492186,-17.4265836001581,"hypo",NA,NA,"CTNNA2",1247704,NA,"distal_intergenic","catenin alpha 2",275
+"NC_089224.1","6",67170484,67170710,344,4,-14.163214829207,-14.4117733999978,"hypo",NA,"TRPM3","TRPM3",0,"TRPM3","gene_body","transient receptor potential cation channel subfamily M member 3",226
+"NC_089220.1","2",9672812,9672946,345,4,-14.1609361501099,-8.58518745042738,"hypo",NA,NA,"LOC136118060",9841,"LOC136118060","nearby","serpin A3-8-like",134
+"NC_089235.1","17",9649868,9650197,346,4,-14.146893385735,-21.5510463601139,"hypo",NA,"NKAIN3","NKAIN3",0,"NKAIN3","gene_body","sodium/potassium transporting ATPase interacting 3",329
+"NC_089229.1","11",25062681,25062877,347,4,14.1330521693089,17.1746085814705,"hyper",NA,NA,"LTA4H",18464,NA,"distal_intergenic","leukotriene A4 hydrolase",196
+"NC_089220.1","2",128900224,128900315,348,4,-14.1287993445395,-12.2516524670456,"hypo",NA,NA,"NR2F2",787415,NA,"distal_intergenic","nuclear receptor subfamily 2 group F member 2",91
+"NC_089219.1","1",159335156,159335273,349,4,14.1188193891705,9.62866176551053,"hyper",NA,"AKT3","AKT3",0,"AKT3","gene_body","AKT serine/threonine kinase 3",117
+"NC_089220.1","2",98356639,98356818,350,4,-14.0995943726289,-12.1219745012884,"hypo",NA,NA,"RSL24D1",165343,NA,"distal_intergenic","ribosomal L24 domain containing 1",179
+"NC_089229.1","11",36009567,36009625,351,4,-14.0944407953157,-6.96958172378118,"hypo",NA,NA,"LOC136131252",21489,NA,"distal_intergenic","protein FAM50A",58
+"NC_089227.1","9",28854246,28854673,352,4,-14.0869700715504,-10.5228201557494,"hypo",NA,NA,"GRM3",352128,NA,"distal_intergenic","glutamate metabotropic receptor 3",427
+"NC_089238.1","20",51713958,51714192,353,4,14.0855028223372,8.44776277378818,"hyper",NA,NA,"DYNLRB2",106518,NA,"distal_intergenic","dynein light chain roadblock-type 2",234
+"NC_089226.1","8",77081090,77081408,354,4,-14.0768772949726,-12.3560055060584,"hypo",NA,NA,"LUZP2",241577,NA,"distal_intergenic","leucine zipper protein 2",318
+"NC_089222.1","4",56099742,56099902,355,4,-14.0585264306039,-15.4068464360581,"hypo",NA,NA,"TBL1XR1",233473,NA,"distal_intergenic","TBL1X/Y related 1",160
+"NC_089222.1","4",33346040,33346153,356,4,-14.046979181469,-12.6855146683946,"hypo",NA,NA,"LOC136121952",89943,NA,"distal_intergenic","proline-rich protein 2-like",113
+"NC_089219.1","1",72489226,72489354,357,4,-14.0417969505792,-16.0906078505843,"hypo",NA,NA,"ADGRL2",531250,NA,"distal_intergenic","adhesion G protein-coupled receptor L2",128
+"NC_089223.1","5",70849903,70850246,358,4,-14.0356976609993,-8.2704892933188,"hypo",NA,NA,"GUF1",3136,"GUF1","nearby","GTP binding elongation factor GUF1",343
+"NC_089228.1","10",89267474,89267720,359,4,-14.0179567346097,-5.6732626672692,"hypo",NA,"CDKAL1","CDKAL1",0,"CDKAL1","gene_body","CDK5 regulatory subunit associated protein 1 like 1",246
+"NC_089235.1","17",1205128,1205204,360,4,-14.0057882721989,-11.4880197909482,"hypo",NA,NA,"CLXN",143069,NA,"distal_intergenic","calaxin",76
+"NC_089223.1","5",89898085,89898269,361,4,-13.9661062609757,-13.3844144299781,"hypo",NA,NA,"ADGRA3",187276,NA,"distal_intergenic","adhesion G protein-coupled receptor A3",184
+"NC_089223.1","5",28865622,28865830,362,4,-13.9627191626971,-8.81913314595016,"hypo",NA,"IQCM","IQCM",0,"IQCM","gene_body","IQ motif containing M",208
+"NC_089233.1","15",67885520,67885768,363,4,-13.9411659415488,-18.1147692273293,"hypo",NA,NA,"DHX35",645296,NA,"distal_intergenic","DEAH-box helicase 35",248
+"NC_089228.1","10",38907938,38908143,364,4,-13.9215145761607,-10.2264991767993,"hypo",NA,"C10H3orf84","C10H3orf84",0,"C10H3orf84","gene_body","chromosome 10 C3orf84 homolog",205
+"NC_089236.1","18",55314783,55314979,365,4,-13.8971184239804,-9.85602352280095,"hypo",NA,NA,"SPRY2",371158,NA,"distal_intergenic","sprouty RTK signaling antagonist 2",196
+"NC_089226.1","8",74406317,74406487,366,4,-13.8256836484655,-8.15876940929726,"hypo",NA,"NELL1","NELL1",0,"NELL1","gene_body","neural EGFL like 1",170
+"NC_089226.1","8",91431071,91431179,367,4,-13.8082382878908,-9.93657234120752,"hypo",NA,NA,"LRRC4C",579412,NA,"distal_intergenic","leucine rich repeat containing 4C",108
+"NC_089219.1","1",83336568,83336770,368,4,13.7573872567617,9.01494794233072,"hyper",NA,NA,"LOC136132347",37799,NA,"distal_intergenic","uncharacterized LOC136132347",202
+"NC_089235.1","17",39415016,39415173,369,4,-13.7407603238449,-9.2980091078807,"hypo",NA,"CDH17","CDH17",0,"CDH17","gene_body","cadherin 17",157
+"NC_089234.1","16",52159465,52159525,370,4,-13.6839986751752,-6.02735451939996,"hypo",NA,"NRG3","NRG3",0,"NRG3","gene_body","neuregulin 3",60
+"NC_089230.1","12",74700991,74701565,371,4,-13.6636161725138,-12.1973620746032,"hypo",NA,NA,"TENT5A",93206,NA,"distal_intergenic","terminal nucleotidyltransferase 5A",574
+"NC_089235.1","17",69456634,69456852,372,4,-13.6574398442228,-12.3132466645541,"hypo",NA,NA,"GSDMC",782462,NA,"distal_intergenic","gasdermin C",218
+"NC_089232.1","14",42675425,42675620,373,4,-13.65077641037,-15.9737042705069,"hypo",NA,NA,"CCDC85A",615306,NA,"distal_intergenic","coiled-coil domain containing 85A",195
+"NC_089220.1","2",71791196,71791335,374,4,-13.642057093757,-10.4228540615308,"hypo",NA,NA,"NOVA1",425392,NA,"distal_intergenic","NOVA alternative splicing regulator 1",139
+"NC_089227.1","9",89938420,89938472,375,4,-13.6393488188158,-9.77444187421194,"hypo",NA,NA,"PTN",27581,NA,"distal_intergenic","pleiotrophin",52
+"NC_089229.1","11",43078901,43078981,376,4,-13.6276051398005,-3.69377246116811,"hypo",NA,"KCNC2","KCNC2",0,"KCNC2","gene_body","potassium voltage-gated channel subfamily C member 2",80
+"NC_089220.1","2",66447779,66448010,377,4,-13.6160075363129,-9.62442938855206,"hypo",NA,"NUBPL","NUBPL",0,"NUBPL","gene_body","NUBP iron-sulfur cluster assembly factor, mitochondrial",231
+"NC_089235.1","17",36034259,36034448,378,4,-13.6064034919266,-8.69581903447882,"hypo","LRRC69",NA,"LRRC69",143,"LRRC69","promoter","leucine rich repeat containing 69",189
+"NC_089223.1","5",95487760,95487816,379,4,-13.5840128756757,-11.2120082890877,"hypo",NA,"LDB2","LDB2",0,"LDB2","gene_body","LIM domain binding 2",56
+"NC_089226.1","8",61539319,61539486,380,4,13.5839709945854,12.3710532296888,"hyper",NA,NA,"CNGA4",3868,"CNGA4","nearby","cyclic nucleotide gated channel subunit alpha 4",167
+"NC_089219.1","1",168681691,168681756,381,4,13.5545277374261,9.69040723129915,"hyper",NA,"IARS2","IARS2",0,"IARS2","gene_body","isoleucyl-tRNA synthetase 2, mitochondrial",65
+"NC_089235.1","17",50572018,50572161,382,4,-13.5178186581767,-9.65400061990204,"hypo","OXR1",NA,"OXR1",473,"OXR1","promoter","oxidation resistance 1",143
+"NC_089221.1","3",5377181,5377241,383,4,-13.5166362139752,-16.6132917906516,"hypo",NA,NA,"NSUN2",8828,"NSUN2","nearby","NOP2/Sun RNA methyltransferase 2",60
+"NC_089221.1","3",153958869,153958940,384,4,-13.5045607347191,-22.3575226964914,"hypo",NA,"COL23A1","COL23A1",0,"COL23A1","gene_body","collagen type XXIII alpha 1 chain",71
+"NC_089232.1","14",63305991,63306055,385,4,-13.446296426334,-6.14486868555828,"hypo",NA,"RASGRP3","RASGRP3",0,"RASGRP3","gene_body","RAS guanyl releasing protein 3",64
+"NC_089234.1","16",44430274,44430365,386,4,-13.4398237340215,-7.79237798444122,"hypo",NA,NA,"ZNF32",107962,NA,"distal_intergenic","zinc finger protein 32",91
+"NC_089230.1","12",74856192,74856365,387,4,-13.4375237546816,-20.797221450783,"hypo",NA,NA,"TENT5A",248407,NA,"distal_intergenic","terminal nucleotidyltransferase 5A",173
+"NC_089231.1","13",3910184,3910413,388,4,-13.4201803025467,-13.3751859253987,"hypo",NA,NA,"TSHZ1",134855,NA,"distal_intergenic","teashirt zinc finger homeobox 1",229
+"NC_089222.1","4",6652940,6653013,389,4,13.3956183830526,16.7884590098999,"hyper",NA,"ZNF385D","ZNF385D",0,"ZNF385D","gene_body","zinc finger protein 385D",73
+"NC_089225.1","7",109569005,109569832,390,4,7.22623602986965,2.67995556088135,"hyper",NA,NA,"ARL4C",119658,NA,"distal_intergenic","ADP ribosylation factor like GTPase 4C",827
