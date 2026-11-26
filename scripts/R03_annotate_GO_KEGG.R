@@ -41,6 +41,7 @@ set.seed(1234)
 ## -- Paths --------------------------------------------------------------------
 
 ref_dir    <- "/myriadfs/home/ucbt021/Scratch/porpoise_data/reference"
+## DL from https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/963/924/675/GCF_963924675.1_mPhoPho1.1/
 gff_file   <- file.path(ref_dir, "GCF_963924675.1_mPhoPho1.1_genomic.gff.gz")
 gaf_file   <- file.path(ref_dir, "GCF_963924675.1-RS_2024_06_gene_ontology.gaf.gz")
 asm_report <- file.path(ref_dir, "GCF_963924675.1_mPhoPho1.1_assembly_report.txt")
@@ -60,12 +61,8 @@ prom_up   <- 1500
 prom_down <- 500
 
 ## CpG-level threshold defining a "DMS".
-##
-## Your two options and why:
-##   1e-3  -> ~10,650 CpGs. Enough genes for enrichment to be computable.
-##            This is the discovery set and what this script defaults to.
-##   FDR<0.05 -> 42 CpGs, perhaps ~30 genes. Far too few for GO or KEGG;
-##            those 42 are for individual inspection, not enrichment.
+##   1e-3  -> 10,650 CpGs. Enough genes for enrichment to be computable.
+##            To be treated as a discovery set
 dms_p_threshold <- 1e-3
 
 ## The DML set: CpGs passing the FDR threshold, as opposed to the looser
@@ -100,7 +97,7 @@ kegg_species <- "pphc"
 message("\n=== 1. Gene models ===")
 
 ## Same chromosome table as R02. Accessions stay on every GRanges;
-## chrom is an extra column for tables and figures only.
+## chrom (=human readable) is an extra column for tables and figures only.
 seqrep <- data.table::fread(seqrep_file, sep = "\t", header = TRUE)
 data.table::setnames(seqrep, make.names(names(seqrep)))
 chr_tab <- seqrep[seqrep$Role == "assembled-molecule",
@@ -121,6 +118,9 @@ if ("gene_biotype" %in% names(mcols(genes))) {
 genes <- genes[as.character(seqnames(genes)) %in% main_chroms]
 message("Protein-coding genes on assembled chromosomes: ", length(genes))
 ## Protein-coding genes on assembled chromosomes: 18243
+
+## Keep a gene description table for later:
+geneDesc <- data.frame(Name = genes$Name, description = genes$description)
 
 ## Gene symbol. NCBI GFFs carry it in the `gene` attribute.
 gene_symbol <- if ("gene" %in% names(mcols(genes))) {
@@ -255,82 +255,85 @@ message("DMLs at FDR < ", dml_fdr_threshold, ": ", length(dml_gr))
 message("\n=== 4. Annotation ===")
 
 annotate_features <- function(feat_gr, label) {
-
-  ## Promoter hits
-  ov_p <- GenomicRanges::findOverlaps(feat_gr, proms_univ)
-  ## Gene-body hits
-  ov_g <- GenomicRanges::findOverlaps(feat_gr, genes_univ)
-  ## Nearest gene, whatever the distance
-  nr   <- GenomicRanges::distanceToNearest(feat_gr, genes_univ)
-
-  prom_gene <- rep(NA_character_, length(feat_gr))
-  prom_gene[S4Vectors::queryHits(ov_p)] <-
-    genes_univ$symbol[S4Vectors::subjectHits(ov_p)]
-
-  body_gene <- rep(NA_character_, length(feat_gr))
-  body_gene[S4Vectors::queryHits(ov_g)] <-
-    genes_univ$symbol[S4Vectors::subjectHits(ov_g)]
-
-  near_gene <- rep(NA_character_, length(feat_gr))
-  near_dist <- rep(NA_integer_,   length(feat_gr))
-  near_gene[S4Vectors::queryHits(nr)] <-
-    genes_univ$symbol[S4Vectors::subjectHits(nr)]
-  near_dist[S4Vectors::queryHits(nr)] <- mcols(nr)$distance
-
-  out <- data.frame(
-    chr          = as.character(seqnames(feat_gr)),
-    chrom        = unname(chr_map[as.character(seqnames(feat_gr))]),   ## for chromosome names readable
-    start        = start(feat_gr),
-    end          = end(feat_gr),
-    as.data.frame(mcols(feat_gr)),
-    promoter_gene = prom_gene,
-    body_gene     = body_gene,
-    nearest_gene  = near_gene,
-    dist_to_gene  = near_dist,
-    stringsAsFactors = FALSE
-  )
-
-  ## A single "assigned gene" for enrichment: promoter beats body beats
-  ## nearest-within-max_dist_bp. Anything further away gets no gene, which is
-  ## the honest answer for a distal intergenic feature.
-  out$assigned_gene <- ifelse(
-    !is.na(out$promoter_gene), out$promoter_gene,
-    ifelse(!is.na(out$body_gene), out$body_gene,
-           ifelse(!is.na(out$dist_to_gene) & out$dist_to_gene <= max_dist_bp,
-                  out$nearest_gene, NA_character_)))
-
-  out$assignment <- ifelse(
-    !is.na(out$promoter_gene), "promoter",
-    ifelse(!is.na(out$body_gene), "gene_body",
-           ifelse(!is.na(out$assigned_gene), "nearby", "distal_intergenic")))
-
-  message(label, " assignment:")
-  print(table(out$assignment))
-  out
+    ## Promoter hits
+    ov_p <- suppressWarnings({GenomicRanges::findOverlaps(feat_gr, proms_univ)})
+    ## Gene-body hits
+    ov_g <- suppressWarnings({GenomicRanges::findOverlaps(feat_gr, genes_univ)})
+    ## Nearest gene, whatever the distance
+    nr   <- suppressWarnings({GenomicRanges::distanceToNearest(feat_gr, genes_univ)})
+    prom_gene <- rep(NA_character_, length(feat_gr))
+    prom_gene[S4Vectors::queryHits(ov_p)] <-
+        genes_univ$symbol[S4Vectors::subjectHits(ov_p)]
+    body_gene <- rep(NA_character_, length(feat_gr))
+    body_gene[S4Vectors::queryHits(ov_g)] <-
+        genes_univ$symbol[S4Vectors::subjectHits(ov_g)]
+    near_gene <- rep(NA_character_, length(feat_gr))
+    near_dist <- rep(NA_integer_,   length(feat_gr))
+    near_gene[S4Vectors::queryHits(nr)] <-
+        genes_univ$symbol[S4Vectors::subjectHits(nr)]
+    near_dist[S4Vectors::queryHits(nr)] <- mcols(nr)$distance
+    out <- data.frame(
+        chr          = as.character(seqnames(feat_gr)),
+        chrom        = unname(chr_map[as.character(seqnames(feat_gr))]),   ## for chromosome names readable
+        start        = start(feat_gr),
+        end          = end(feat_gr),
+        as.data.frame(mcols(feat_gr)),
+        promoter_gene = prom_gene,
+        body_gene     = body_gene,
+        nearest_gene  = near_gene,
+        dist_to_gene  = near_dist,
+        stringsAsFactors = FALSE
+    )
+    ## A single "assigned gene" for enrichment: promoter beats body beats
+    ## nearest-within-max_dist_bp. Anything further away gets no gene, which is
+    ## the honest answer for a distal intergenic feature.
+    out$assigned_gene <- ifelse(
+        !is.na(out$promoter_gene), out$promoter_gene,
+                         ifelse(!is.na(out$body_gene), out$body_gene,
+                         ifelse(!is.na(out$dist_to_gene) & out$dist_to_gene <= max_dist_bp,
+                                out$nearest_gene, NA_character_)))
+    out$assignment <- ifelse(
+        !is.na(out$promoter_gene), "promoter",
+                      ifelse(!is.na(out$body_gene), "gene_body",
+                      ifelse(!is.na(out$assigned_gene), "nearby", "distal_intergenic")))
+    message(label, " assignment:")
+    print(table(out$assignment))
+    ## add gene description based on previous object geneDesc
+    out$geneDescription <- geneDesc$description[match(out$nearest_gene, geneDesc$Name)]
+    out
 }
 
-dmr_ann <- annotate_features(dmr_gr, "DMR")
-dms_ann <- annotate_features(dms_gr, "DMS")
+dml_ann <- annotate_features(dml_gr, "42 DML")
+dms_ann <- annotate_features(dms_gr, "10 650 DMS")
+dmr_ann <- annotate_features(dmr_gr, "390 DMR")
 
-## DMR assignment:
-## distal_intergenic         gene_body            nearby          promoter
-##              210               137                36                 7
+## 42 DML assignment:
+## distal_intergenic         gene_body            nearby 
+##               23                17                 2 
 
-## DMS assignment:
-## distal_intergenic         gene_body            nearby          promoter
-##              6418              3468               691                73
+## 10 650 DMS assignment:
+## distal_intergenic         gene_body            nearby          promoter 
+##             6418              3468               691                73 
 
-write.csv(dmr_ann, file.path(out_dir, "DMR_gene_annotation.csv"),
+## 390 DMR assignment:
+## distal_intergenic         gene_body            nearby          promoter 
+##              210               137                36                 7 
+
+write.csv(dmr_ann, file.path(out_dir, "DMR390_gene_annotation.csv"),
           row.names = FALSE)
-write.csv(dms_ann, file.path(out_dir, "DMS_gene_annotation.csv"),
+write.csv(dml_ann, file.path(out_dir, "DMS42_gene_annotation.csv"),
           row.names = FALSE)
 
 dmr_genes <- unique(stats::na.omit(dmr_ann$assigned_gene))
 dms_genes <- unique(stats::na.omit(dms_ann$assigned_gene))
-message("\nGenes with >=1 DMR: ", length(dmr_genes))
-message("Genes with >=1 DMS: ", length(dms_genes))
-## Genes with >=1 DMR: 153
-## Genes with >=1 DMS: 1543
+dml_genes <- unique(stats::na.omit(dml_ann$assigned_gene))
+
+message("\nGenes with >=1 DMR (390 DMRs): ", length(dmr_genes))
+message("Genes with >=1 DMS (10 650 DMSs): ", length(dms_genes))
+message("Genes with >=1 DML (42 DMLs): ", length(dml_genes))
+## Genes with >=1 DMR (390 DMRs): 153
+## Genes with >=1 DMS (10 650 DMSs): 1543
+## Genes with >=1 DML (42 DMLs): 13
 
 ## DMS At 0.05 FDR (called DML here)
 dml_ann <- annotate_features(dml_gr, "DML")
@@ -991,7 +994,7 @@ gene_anchors <- function(d, n_max = Inf) {
   out
 }
 
-manhattan <- function(d, ga, ylab, ttl, sub, top_expand = 0.20) {
+manhattan <- function(d, ga, ylab, ttl, sub = NULL, top_expand = 0.20) {
   p <- ggplot(d, aes(x = cum, y = yval)) +
     geom_vline(xintercept = chr_bounds, colour = "grey85", size = 0.15) +
     geom_point(aes(colour = shade), size = 1.9, alpha = 0.95,
@@ -1084,6 +1087,7 @@ dC <- data.frame(
   shade = factor(chr_tab$idx[match(dml_ann$chr, chr_tab$refseq)] %% 2),
   gene  = dml_ann$assigned_gene,
   genic = dml_ann$assignment %in% c("promoter", "gene_body"))
+
 pC <- manhattan(dC, gene_anchors(dC),
                 expression(-log[10](p)), "C   CpG-level")
 
