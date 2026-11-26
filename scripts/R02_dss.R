@@ -1,4 +1,3 @@
-
 ## =============================================================================
 ## R02_dss.R -- DMS & DMR discovery with DSS
 ## Nov 2026
@@ -406,7 +405,6 @@ if (nrow(dml) > 0) {
   message("  |difference|: median ", round(median(abs(dml$diff_pct)), 2),
           " pp, max ", round(max(abs(dml$diff_pct)), 2), " pp")
 }
-## --- Calling DMRs (p < 0.001) ---
 ##  hyper in high-PCB: 13 / hypo: 29
 ##  |difference|: median 32.01 pp, max 60.38 pp
 
@@ -437,7 +435,8 @@ if (is.null(dmrs) || nrow(dmrs) == 0) {
 }
 
 message("Candidate regions: ", nrow(dmrs))
-## Candidate regions: 390                                                                                                                                                               
+## Candidate regions: 390 
+
 ## -----------------------------------------------------------------------------
 ## 7. ADD AN INTERPRETABLE EFFECT SIZE
 ## -----------------------------------------------------------------------------

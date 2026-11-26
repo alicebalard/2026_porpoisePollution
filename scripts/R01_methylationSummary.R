@@ -6,6 +6,7 @@ library(cowplot)
 
 # ---- Config ----
 cov_dir <- here("gitignore/coverageFiles/destrandedCov/") ## on myriad: /myriadfs/home/ucbt021/Scratch/porpoise_data/destrandedCov/
+metadata <- readxl::read_xlsx(here("dataIn/Table1_sample_metadataFINAL.xlsx"))
 out_file <- here("dataOut/figures/cpg_coverage_per_sample.pdf")
 excluded_samples <- c("S5", "S11", "S14")   # low-quality samples, excluded from the "in all samples" stats below
 
@@ -14,6 +15,10 @@ cov_files <- list.files(cov_dir, pattern = "\\.cov\\.gz$", full.names = TRUE)
 stopifnot(length(cov_files) > 0)
 
 length(cov_files) ## 27 
+
+## Select only males (rm females)
+cov_files <- cov_files[!sub("-.*$", "", basename(cov_files)) %in% metadata$sample[metadata$Sex %in% "F"]]
+length(cov_files) ## 25 males 
 
 # "1-SW200020_1_val_1_bismark_bt2_pe.deduplicated.bismark.cov.gz" -> "S1"
 sample_names <- paste0("S", sub("-.*$", "", basename(cov_files)))
@@ -31,11 +36,12 @@ compute_depth_curve <- function(f, sample) {
   by_depth[, .(sample, depth, at_least)]
 }
 
+## Compute
 depth_df <- map2(cov_files, sample_names, compute_depth_curve) |>
   bind_rows()
 
 ## Maximum number of CpG sampled
-# max(depth_df$at_least) # 33.906.573
+max(depth_df$at_least) # 33.906.573
 # 25792304/33906573
 # 0.7606874
 
@@ -55,9 +61,34 @@ label_df <- as_tibble(label_df) |> arrange(sample)
 # placement works fine as-is
 low_labels <- label_df |> filter(sample %in% excluded_samples)
 
-# main cluster: curves overlap too tightly throughout their range for in-place labels,
-# so these get pushed into a clean label column to the right instead
-main_labels <- label_df |> filter(!sample %in% excluded_samples)
+## --- staggered anchors: one label per sample, each at its own depth --------
+lab_depth_range <- c(6, 42)    # depth window the labels are spread across
+nudge_frac      <- 0.1       # label offset above its curve, as a fraction
+# of the y range
+
+low_samples  <- unique(low_labels$sample)
+main_samples <- setdiff(unique(depth_df$sample), low_samples)
+
+## curve height at a common reference depth, used only to order the samples
+ref_depth <- mean(lab_depth_range)
+ref_y <- vapply(main_samples, function(s) {
+  d <- depth_df[depth_df$sample == s & depth_df$depth <= ref_depth, ]
+  if (!nrow(d)) NA_real_ else d$at_least[which.max(d$depth)]
+}, numeric(1))
+
+ord <- main_samples[order(ref_y, decreasing = TRUE)]
+anchor_depth <- setNames(
+  round(seq(lab_depth_range[1], lab_depth_range[2], length.out = length(ord))),
+  ord)
+
+## the point on each sample's own curve at its anchor depth
+main_labels <- do.call(rbind, lapply(ord, function(s) {
+  dd <- depth_df[depth_df$sample == s & depth_df$depth <= anchor_depth[[s]], ]
+  if (!nrow(dd)) return(NULL)
+  dd[which.max(dd$depth), , drop = FALSE]
+}))
+
+y_span <- diff(range(depth_df$at_least))
 
 # ---- Plot ----
 cols <- hcl.colors(length(cov_files), palette = "Dark 3")
@@ -73,40 +104,43 @@ p <- ggplot(depth_df, aes(x = depth, y = at_least, color = sample)) +
     direction = "y",
     min.segment.length = 0,
     segment.size = 0.2,
-    size = 3,
+    size = 5,
     box.padding = 0.2,
     max.overlaps = Inf
   ) +
   geom_label_repel(
     data = main_labels,
     aes(label = sample, x = depth, y = at_least),
-    hjust = 0,
-    xlim = c(margin_x*.6, NA),   # hard-constrains labels to the margin -- can never overlap the curves
-    direction = "y",
-    force = 0.5,
+    nudge_y            = nudge_frac * y_span,   # lift it clear of its own curve
+    direction          = "both",
+    force              = 1.2,
+    force_pull         = 0.6,                   # keeps it near its anchor
     min.segment.length = 0,
-    segment.size = 0.2,
-    size = 3,
-    box.padding = 0.15,
-    max.overlaps = Inf
+    segment.size       = .8,
+    segment.colour     = "grey55",
+    size               = 5,
+    label.padding      = unit(0.12, "lines"),
+    label.size         = 0.2,
+    box.padding        = 0.18,
+    max.overlaps       = Inf,
+    seed               = 123
   ) +
   scale_color_manual(values = cols) +
   scale_y_continuous(labels = scales::comma) +
   coord_cartesian(
-    xlim = c(1, margin_x * 1.15),
+    xlim = c(1, margin_x * 1.5),
     clip = "off"
   ) +
   guides(color = "none") +
   labs(
     x = "Read depth",
-    y = "Number of CpGs covered \u2265 depth",
+    y = "Number of CpGs covered ≥ depth",
     title = "CpG coverage depth per sample"
   ) +
   theme_minimal(base_size = 12) +
   theme(panel.grid.minor = element_blank())
 
-print(p)
-ggsave(out_file, p, width = 10, height = 7)
+p
 
 ##################################################################################################
 # ---- Coverage yield curve: CpGs covered >= depth in ALL retained samples, across all depths ----
@@ -150,7 +184,7 @@ p_yield <- ggplot(yield_curve, aes(x = depth, y = n_cpgs_all_samples)) +
   geom_text_repel(
     data = candidate_pts,
     aes(label = paste0(depth, "X: ", scales::comma(n_cpgs_all_samples))),
-    nudge_y = max(yield_curve$n_cpgs_all_samples) * 0.05,
+    nudge_y = max(yield_curve$n_cpgs_all_samples) * 0.25,
     direction = "y",
     min.segment.length = 0,
     segment.color = "grey50",
@@ -167,8 +201,7 @@ p_yield <- ggplot(yield_curve, aes(x = depth, y = n_cpgs_all_samples)) +
   theme_minimal(base_size = 12) +
   theme(panel.grid.minor = element_blank())
 
-print(p_yield)
-ggsave(here("dataOut/figures/cpg_coverage_yield_curve.pdf"), p_yield, width = 9, height = 6)
+p_yield
 
 ## Save both figures:
 ggsave(here("dataOut/figures/FigS1.png"),
