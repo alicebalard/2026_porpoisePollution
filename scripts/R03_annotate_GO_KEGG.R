@@ -32,8 +32,9 @@ suppressPackageStartupMessages({
   library(rtracklayer)     # read the GFF
   library(bsseq)           # to count measured CpGs per gene
   library(HDF5Array)
-#  library(goseq)           # bias-corrected enrichment
+  library(goseq)           # bias-corrected enrichment
   library(ggplot2)
+  library(dplyr)
 })
 
 set.seed(1234)
@@ -71,10 +72,6 @@ dms_p_threshold <- 1e-3
 ## annotated individually. They are NOT run through GO/KEGG -- ~30 genes is
 ## far too few for enrichment to mean anything.
 dml_fdr_threshold <- 0.05
-
-## A gene enters the universe only if it has at least this many measured CpGs
-## in its promoter+body.
-min_cpg_per_gene <- 3
 
 ## Maximum distance (bp) from a DMR/DMS to a gene for "nearest gene"
 ## assignment to be reported as plausibly regulatory: 10kb
@@ -183,10 +180,10 @@ message("CpGs per gene: median ", stats::median(n_cpg_gene),
 ## CpGs per gene: median 263, range 0-21217 
 
 ## The universe: genes we actually had the data to detect.
-universe <- names(n_cpg_gene)[n_cpg_gene >= min_cpg_per_gene]
-message("Universe (genes with >=", min_cpg_per_gene, " measured CpGs): ",
-        length(universe), " of ", length(n_cpg_gene))
-## Universe (genes with >=3 measured CpGs): 18102 of 18243
+universe <- names(n_cpg_gene)
+message("Universe (genes with measured CpGs in our data): ",
+        length(universe))
+## Universe (genes with measured CpGs in our data): 18243
 
 ## Keep the gene objects aligned to the universe for everything downstream.
 keep_idx    <- match(universe, domains$symbol)
@@ -319,6 +316,94 @@ dmr_ann <- annotate_features(dmr_gr, "390 DMR")
 ## distal_intergenic         gene_body            nearby          promoter 
 ##              210               137                36                 7 
 
+## -----------------------------------------------------------------------------
+## 4b. FEATURE ENRICHMENT / DEPLETION
+## -----------------------------------------------------------------------------
+## Null = where we COULD have found something, i.e. the annotation categories of
+## all tested CpGs. Using genomic bp instead would confound the result with the
+## coverage filter, which preferentially retains CpG-dense promoters.
+
+message("\n=== 4b. Feature enrichment (chi-square) ===")
+
+## Category only -- a 26.3M-row data.frame would not fit, and we only need the
+## factor. Precedence matches annotate_features(): promoter > body > nearby.
+classify <- function(gr) {
+  cls <- rep("distal_intergenic", length(gr))
+  nr  <- suppressWarnings(GenomicRanges::distanceToNearest(gr, genes_univ))
+  d   <- rep(NA_integer_, length(gr))
+  d[S4Vectors::queryHits(nr)] <- mcols(nr)$distance
+  cls[!is.na(d) & d <= max_dist_bp]          <- "nearby"
+  cls[IRanges::overlapsAny(gr, genes_univ)]  <- "gene_body"
+  cls[IRanges::overlapsAny(gr, proms_univ)]  <- "promoter"
+  factor(cls, levels = c("promoter", "gene_body", "nearby", "distal_intergenic"))
+}
+
+bg_p <- prop.table(table(classify(cpg_gr)))
+message("Background, all ", format(length(cpg_gr), big.mark = ","), " tested CpGs (%):")
+print(round(100 * bg_p, 2))
+
+## Background, all 26,333,203 tested CpGs (%):
+##       promoter         gene_body            nearby distal_intergenic 
+##          1.97             42.55             10.17             45.30 
+
+feature_enrichment <- function(ann, label) {
+  obs <- table(factor(ann$assignment, levels = names(bg_p)))
+  exp <- as.numeric(bg_p) * sum(obs)
+
+  ## Monte Carlo, because the promoter cell has an expected count near 4 --
+  ## below where the chi-square approximation is trustworthy.
+  cs <- chisq.test(as.numeric(obs), p = as.numeric(bg_p),
+                   simulate.p.value = TRUE, B = 1e5)
+
+  out <- data.frame(
+    category  = names(obs),
+    observed  = as.integer(obs),
+    expected  = round(exp, 1),
+    obs_exp   = round(as.integer(obs) / exp, 2),
+    std_resid = round(as.numeric(cs$residuals), 2),
+    p_binom   = vapply(seq_along(obs), function(i)
+                  stats::binom.test(as.integer(obs)[i], sum(obs),
+                                    as.numeric(bg_p)[i])$p.value, numeric(1)),
+    stringsAsFactors = FALSE)
+  out$p_adj <- stats::p.adjust(out$p_binom, "bonferroni")
+
+  message("\n--- ", label, " (n = ", sum(obs), ") ---")
+  message("Overall chi-square = ", round(cs$statistic, 1),
+          ", Monte Carlo p = ", signif(cs$p.value, 3))
+  print(out, row.names = FALSE, digits = 3)
+  invisible(out)
+}
+
+enr_dmr <- feature_enrichment(dmr_ann, "390 DMRs")
+## --- 390 DMRs (n = 390) ---
+## Overall chi-square = 11.7, Monte Carlo p = 0.00898
+##           category observed expected obs_exp std_resid  p_binom   p_adj
+##           promoter        7      7.7    0.91     -0.25 1.000000 1.00000
+##          gene_body      137    166.0    0.83     -2.25 0.002951 0.01180
+##             nearby       36     39.7    0.91     -0.58 0.614980 1.00000
+##  distal_intergenic      210    176.7    1.19      2.51 0.000771 0.00309
+
+enr_dms <- feature_enrichment(dms_ann, "10,650 DMSs")
+## --- 10,650 DMSs (n = 10650) ---
+## Overall chi-square = 1008, Monte Carlo p = 1e-05
+##           category observed expected obs_exp std_resid   p_binom     p_adj
+##           promoter       73      210    0.35     -9.47  5.53e-28  2.21e-27
+##          gene_body     3468     4532    0.77    -15.81  3.19e-99  1.28e-98
+##             nearby      691     1083    0.64    -11.92  1.03e-40  4.12e-40
+##  distal_intergenic     6418     4824    1.33     22.94 1.75e-210 7.01e-210
+
+enr_dml <- feature_enrichment(dml_ann, "42 DMLs") ## too low to have testing power if not MASSIVE effects
+## --- 42 DMLs (n = 42) ---
+## Overall chi-square = 2.9, Monte Carlo p = 0.379
+##           category observed expected obs_exp std_resid p_binom p_adj
+##           promoter        0      0.8    0.00     -0.91   1.000     1
+##          gene_body       17     17.9    0.95     -0.21   0.876     1
+##             nearby        2      4.3    0.47     -1.10   0.315     1
+##  distal_intergenic       23     19.0    1.21      0.91   0.278     1
+
+## Add DMR length on DMR file
+dmr_ann$length <- dmr_ann$end - dmr_ann$start
+
 write.csv(dmr_ann, file.path(out_dir, "DMR390_gene_annotation.csv"),
           row.names = FALSE)
 write.csv(dml_ann, file.path(out_dir, "DMS42_gene_annotation.csv"),
@@ -335,24 +420,6 @@ message("Genes with >=1 DML (42 DMLs): ", length(dml_genes))
 ## Genes with >=1 DMS (10 650 DMSs): 1543
 ## Genes with >=1 DML (42 DMLs): 13
 
-## DMS At 0.05 FDR (called DML here)
-dml_ann <- annotate_features(dml_gr, "DML")
-
-## Sorted by FDR so the strongest sites are at the top of the file.
-dml_ann <- dml_ann[order(dml_ann$fdr), ]
-write.csv(dml_ann, file.path(out_dir, "DML_gene_annotation.csv"),
-          row.names = FALSE)
-
-dml_genes <- unique(stats::na.omit(dml_ann$assigned_gene))
-message("Genes with >=1 DML: ", length(dml_genes))
-## Genes with >=1 DML: 13
-
-## Print the lot -- with ~42 sites
-message("\nAll DMLs (FDR < ", dml_fdr_threshold, "):")
-print(dml_ann[, c("chrom", "start", "pval", "fdr", "assigned_gene",
-                  "assignment", "dist_to_gene")],
-      row.names = FALSE, digits = 3)
-
 ## Does any DML sit inside a called DMR? Overlap means the two analyses agree
 ## on that locus, which is the strongest evidence in the dataset.
 dml_in_dmr <- GenomicRanges::countOverlaps(dml_gr, dmr_gr) > 0
@@ -361,41 +428,33 @@ message("\nDMLs falling inside a called DMR: ", sum(dml_in_dmr),
 
 ## DMLs falling inside a called DMR: 14 of 42
 
-## -----------------------------------------------------------------------------
-## 5. TOP GENES
-## -----------------------------------------------------------------------------
-## Ranked by the strongest evidence attached to the gene, not by DMR count --
-## a long gene accumulating several weak DMRs is the bias at work, not a
-## stronger signal. nCpG is carried along so you can see that bias directly.
+dml_ann[GenomicRanges::countOverlaps(dml_gr, dmr_gr) == 1,
+        c("nearest_gene", "assignment", "geneDescription")]
 
-message("\n=== 5. Top genes ===")
-
-dmr_ok  <- dmr_ann[!is.na(dmr_ann$assigned_gene), ]
-top_genes <- data.table::as.data.table(dmr_ok)[
-  , .(n_DMR        = .N,
-      best_areaStat = max(abs(areaStat)),
-      max_abs_diff  = max(abs(diff_pct)),
-      directions    = paste(sort(unique(direction)), collapse = "/"),
-      assignments   = paste(sort(unique(assignment)), collapse = "/"),
-      best_rank     = min(rank)),
-  by = .(gene = assigned_gene)]
-
-top_genes$n_CpG_measured <- as.numeric(n_cpg_gene[top_genes$gene])
-top_genes <- top_genes[order(-best_areaStat)]
-
-message("Top 25 genes by best |areaStat|:")
-print(utils::head(top_genes, 25))
-
-write.csv(top_genes, file.path(out_dir, "top_genes_DMR.csv"), row.names = FALSE)
+##     nearest_gene        assignment                                  geneDescription
+## 4         RAB3C         gene_body                RAB3C, member RAS oncogene family
+## 6       PRELID2 distal_intergenic                        PRELI domain containing 2
+## 7       PRELID2 distal_intergenic                        PRELI domain containing 2
+## 8           WIZ         gene_body                                  WIZ zinc finger
+## 9           WIZ         gene_body                                  WIZ zinc finger
+## 13        UNC80         gene_body    unc-80 homolog, NALCN channel complex subunit
+## 25         GRK3         gene_body              G protein-coupled receptor kinase 3
+## 26         GRK3         gene_body              G protein-coupled receptor kinase 3
+## 30         SDK1         gene_body                sidekick cell adhesion molecule 1
+## 32        MAP10 distal_intergenic                microtubule associated protein 10
+## 33        MAP10 distal_intergenic                microtubule associated protein 10
+## 36 LOC136139078         gene_body leucine-rich repeat-containing protein 37A2-like
+## 37 LOC136139078         gene_body leucine-rich repeat-containing protein 37A2-like
+## 41         SGCZ         gene_body                                 sarcoglycan zeta
 
 ## -----------------------------------------------------------------------------
-## 6. GO ANNOTATION FROM THE NCBI GAF
+## 5. GO ANNOTATION FROM THE NCBI GAF
 ## -----------------------------------------------------------------------------
 ## GAF 2.x is 17 tab-separated columns with '!' comment lines. The ones we
 ## need: 2 = object ID (GeneID), 3 = symbol, 4 = qualifier, 5 = GO ID,
 ## 7 = evidence code, 9 = aspect (P/F/C).
 
-message("\n=== 6. GO annotation ===")
+message("\n=== 5. GO annotation ===")
 
 gaf <- data.table::fread(
   cmd = paste0("zcat ", shQuote(gaf_file), " | grep -v '^!'"),
@@ -416,7 +475,7 @@ gaf <- gaf[!grepl("NOT", qualifier, fixed = TRUE)]
 ## Keep the three GO aspects separate; mixing them makes results hard to read.
 ##   P = biological process, F = molecular function, C = cellular component
 
-## The GAF may key on symbol or on GeneID. Test both and use whichever
+## The GAF may key on symbol or on GeneID. We test both and use whichever
 ## matches more of our universe, rather than assuming.
 match_sym <- sum(unique(gaf$symbol)    %in% universe)
 match_eid <- sum(unique(gaf$object_id) %in% genes_univ$entrez)
@@ -456,7 +515,7 @@ go_aspect <- go_aspect[!duplicated(go_aspect$go_id), ]
 
 
 ## -----------------------------------------------------------------------------
-## 7. BIAS-CORRECTED ENRICHMENT  (the core of the analysis)
+## 6. BIAS-CORRECTED ENRICHMENT  (the core of the analysis)
 ## -----------------------------------------------------------------------------
 ## For each gene set collection (GO, then KEGG) and each feature type (DMR,
 ## DMS), we:
@@ -466,7 +525,7 @@ go_aspect <- go_aspect[!duplicated(go_aspect$go_id), ]
 ##
 ## Step 2 is the length/density correction. The fitted curve is also saved as
 ## a plot: if it slopes upward, the bias is real in your data and an
-## uncorrected Fisher test would have been wrong.
+## uncorrected Fisher test would have been wrong (it is the case!).
 
 run_goseq <- function(hit_genes, gene2cat, label, method = "Wallenius") {
 
@@ -490,7 +549,7 @@ run_goseq <- function(hit_genes, gene2cat, label, method = "Wallenius") {
   dev.off()
 
   ## Wallenius is goseq's default approximation and is appropriate here.
-  ## Use method="Sampling" if you want a slower, assumption-free version.
+  ## Use method="Sampling" if we want a slower, assumption-free version.
   res <- goseq::goseq(pwf, gene2cat = gene2cat, method = method,
                       use_genes_without_cat = FALSE)
 
@@ -510,150 +569,125 @@ run_goseq <- function(hit_genes, gene2cat, label, method = "Wallenius") {
   res
 }
 
+## From package vignette (how to read our results):
+##     goseq returns a data frame with several columns.  The first column
+##     gives the name of the category, the second gives the p-value for
+##     the associated category being over represented amongst DE genes.
+##     The third column gives the p-value for the associated category
+##     being under represented amongst DE genes.  The p-values have not
+##     been corrected for multiple hypothesis testing. The fourth and
+##     fifth columns give the number of differentially expressed genes in
+##     the category and total genes in the category respectively. If any
+##     of the categories was a GO term, there will be two additional
+##     columns for the GO term and its ontology.
+
 ## -- 7a. GO, DMR genes ----
 go_dmr <- run_goseq(dmr_genes, go_map, "GO_DMR")
 go_dmr$aspect <- go_aspect$aspect[match(go_dmr$category, go_aspect$go_id)]
 
 ##--- goseq: GO_DMR ---
-##hits in universe: 153 / 18102
-##
-##Using manually entered categories.
-##For 1577 genes, we could not find any categories. These genes will be excluded.
-##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
-##This was the default behavior for version 1.15.1 and earlier.
-##Calculating the p-values...
-##'select()' returned 1:1 mapping between keys and columns
-##Using manually entered categories.
-##For 1577 genes, we could not find any categories. These genes will be excluded.
-##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
-##This was the default behavior for version 1.15.1 and earlier.
-##Calculating the p-values...
-##'select()' returned 1:1 mapping between keys and columns
-##Warning message:
-##In pcls(G) : initial point very close to some inequality constraints
+##hits in universe: 153 / 18243
 
 ## -- 7b. GO, DMS genes ----
 go_dms <- run_goseq(dms_genes, go_map, "GO_DMS")
 go_dms$aspect <- go_aspect$aspect[match(go_dms$category, go_aspect$go_id)]
 
 ##--- goseq: GO_DMS ---
-##hits in universe: 1543 / 18102
-##Using manually entered categories.
-##For 1577 genes, we could not find any categories. These genes will be excluded.
-##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
-##This was the default behavior for version 1.15.1 and earlier.
-##Calculating the p-values...
-##'select()' returned 1:1 mapping between keys and columns
-##Using manually entered categories.
-##For 1577 genes, we could not find any categories. These genes will be excluded.
-##To force their use, please run with use_genes_without_cat=TRUE (see documentation).
-##This was the default behavior for version 1.15.1 and earlier.
-##Calculating the p-values...
-##'select()' returned 1:1 mapping between keys and columns
-##Warning message:
-##In pcls(G) : initial point very close to some inequality constraints
+##hits in universe: 1543 / 18243
 
 write.csv(go_dmr, file.path(out_dir, "GO_enrichment_DMR.csv"), row.names = FALSE)
 write.csv(go_dms, file.path(out_dir, "GO_enrichment_DMS.csv"), row.names = FALSE)
 
-report_top <- function(res, label, n = 20) {
-  message("\n", label, ": terms at FDR < 0.05 = ", sum(res$FDR_over < 0.05))
-  cols <- c("category", "aspect", "term", "numDEInCat", "numInCat",
-            "over_represented_pvalue", "FDR_over", "pvalue_uncorrected")
-  cols <- cols[cols %in% names(res)]
-  print(utils::head(res[, cols], n), row.names = FALSE)
-}
-report_top(go_dmr, "GO / DMR")
-report_top(go_dms, "GO / DMS")
+## How many are significant after mutliple testing?
+go_dmr[go_dmr$FDR_over <=0.05,]
+go_dms[go_dms$FDR_over <=0.05,]
+## None
 
-##GO / DMR: terms at FDR < 0.05 = 0
-##   category aspect                                                                    term numDEInCat numInCat
-## GO:0035197      F                                                           siRNA binding          2        4
-## GO:0005129      F       granulocyte macrophage colony-stimulating factor receptor binding          1        1
-## GO:0004784      F                                           superoxide dismutase activity          1        1
-## GO:0097177      F                                          mitochondrial ribosome binding          1        1
-## GO:0070920      P regulation of production of small RNA involved in gene silencing by RNA          1        1
-## GO:0030250      F                                    guanylate cyclase activator activity          1        2
-## GO:0034199      P                                 activation of protein kinase A activity          1        1
-## GO:0019200      F                                            carbohydrate kinase activity          1        1
-## GO:0070578      C                                                    RISC-loading complex          1        2
-## GO:0043418      P                                          homocysteine catabolic process          1        1
-## GO:0070005      F                                   cysteine-type aminopeptidase activity          1        1
-## GO:0070175      P                            positive regulation of enamel mineralization          1        3
-## GO:0099518      P                                        vesicle cytoskeletal trafficking          1        3
-## GO:0045945      P              positive regulation of transcription by RNA polymerase III          1        1
-## GO:0070032      C                 synaptobrevin 2-SNAP-25-syntaxin-1a-complexin I complex          1        1
-## GO:0006289      P                                              nucleotide-excision repair          2       23
-## GO:0043489      P                                                       RNA stabilization          1        1
-## GO:0019781      F                                        NEDD8 activating enzyme activity          1        2
-## GO:1990023      C                                                 mitotic spindle midzone          1        3
-## GO:0042284      F                                sphingolipid delta-4 desaturase activity          1        2
-## over_represented_pvalue FDR_over pvalue_uncorrected
-##            0.0004611703        1        0.000393243
-##            0.0012924570        1        0.008169440
-##            0.0029102870        1        0.008169440
-##            0.0030156401        1        0.008169440
-##            0.0034238039        1        0.008169440
-##            0.0035186668        1        0.016272631
-##            0.0041741588        1        0.008169440
-##            0.0051923586        1        0.008169440
-##            0.0056678574        1        0.016272631
-##            0.0060828378        1        0.008169440
-##            0.0060828378        1        0.008169440
-##            0.0072077268        1        0.024310106
-##            0.0076814843        1        0.024310106
-##            0.0077593106        1        0.008169440
-##            0.0081252589        1        0.008169440
-##            0.0081909806        1        0.014981028
-##            0.0084368464        1        0.008169440
-##            0.0085057247        1        0.016272631
-##            0.0089407972        1        0.024310106
-##            0.0089646827        1        0.016272631
-##> 
-##GO / DMS: terms at FDR < 0.05 = 0
-##   category aspect                                                                             term numDEInCat
-## GO:0016407      F                                                       acetyltransferase activity          2
-## GO:0016342      C                                                                  catenin complex         15
-## GO:0072559      C                                                       NLRP3 inflammasome complex          2
-## GO:0016339      P calcium-dependent cell-cell adhesion via plasma membrane cell adhesion molecules         11
-## GO:0031145      P                           anaphase-promoting complex-dependent catabolic process          4
-## GO:0034332      P                                                   adherens junction organization         11
-## GO:0034056      F                                                estrogen response element binding          6
-## GO:0000049      F                                                                     tRNA binding          7
-## GO:0042719      C                    mitochondrial intermembrane space protein transporter complex          1
-## GO:0031870      F                                                  thromboxane A2 receptor binding          2
-## GO:0007129      P                                         homologous chromosome pairing at meiosis          4
-## GO:0044331      P                                          cell-cell adhesion mediated by cadherin         11
-## GO:0005129      F                granulocyte macrophage colony-stimulating factor receptor binding          1
-## GO:0097060      C                                                                synaptic membrane          3
-## GO:0001655      P                                                    urogenital system development          2
-## GO:0005680      C                                                       anaphase-promoting complex          4
-## GO:0046548      P                                                     retinal rod cell development          2
-## GO:0009790      P                                                               embryo development          6
-## GO:0042438      P                                                     melanin biosynthetic process          2
-## GO:0033162      C                                                              melanosome membrane          2
-## numInCat over_represented_pvalue FDR_over pvalue_uncorrected
-##        2             0.002704393        1       7.483618e-03
-##       40             0.004864308        1       5.337152e-07
-##        4             0.006093927        1       3.989512e-02
-##       28             0.007469328        1       1.054292e-05
-##       14             0.008205256        1       2.763108e-02
-##       29             0.008389507        1       1.566157e-05
-##       10             0.009610092        1       6.429985e-05
-##       37             0.011154565        1       3.698587e-02
-##        1             0.011453653        1       8.653555e-02
-##        2             0.011543902        1       7.483618e-03
-##       13             0.011728164        1       2.115467e-02
-##       29             0.012239109        1       1.566157e-05
-##        1             0.012616868        1       8.653555e-02
-##        6             0.013186252        1       1.059109e-02
-##        6             0.015598628        1       8.878353e-02
-##       19             0.015649065        1       7.592429e-02
-##        3             0.016885177        1       2.115731e-02
-##       24             0.020069744        1       1.436238e-02
-##        2             0.021218796        1       7.483618e-03
-##        2             0.021667796        1       7.483618e-03
-##
+## How many GO are significant before multiple testing (exploratory)
+go_dmr[go_dmr$over_represented_pvalue <= 0.05,] %>% nrow ## 90
+go_dms[go_dms$over_represented_pvalue <= 0.05,] %>% nrow ## 103
+
+## -----------------------------------------------------------------------------
+## GO DOT PLOT -- goseq results, raw over-representation p-value
+## -----------------------------------------------------------------------------
+makeGOdf <- function(res, effect_label, p_max = 0.05,
+                     min_in_cat = 5, min_hits = 2) {
+  keep <- !is.na(res$over_represented_pvalue) &
+          res$over_represented_pvalue <= p_max &
+          res$numInCat   >= min_in_cat &
+          res$numDEInCat >= min_hits
+  message(effect_label, ": ", sum(keep), " terms at p <= ", p_max,
+          " with >=", min_hits, " hits in a term of >=", min_in_cat)
+  if (!any(keep)) return(NULL)
+  d <- res[keep, , drop = FALSE]
+  data.frame(
+    GO.id       = d$category,
+    GO.name     = d$term,
+    GO.category = c(BP = "Biological processes",
+                    CC = "Cellular components",
+                    MF = "Molecular functions")[d$ontology],
+    p.value     = d$over_represented_pvalue,
+    Count       = d$numDEInCat,
+    Size        = d$numInCat,
+    genePercent = 100 * d$numDEInCat / d$numInCat,
+    Effect      = effect_label,
+    stringsAsFactors = FALSE)
+}
+
+makeGOplot <- function(dfGO, p_max = 0.05, posleg = "top") {
+  ## terms ordered by their best p-value across effects, strongest at the top
+  best <- tapply(dfGO$p.value, dfGO$GO.name, min)
+  dfGO$GO.name     <- factor(dfGO$GO.name,
+                             levels = names(sort(best, decreasing = TRUE)))
+  dfGO$Effect      <- factor(dfGO$Effect, levels = unique(dfGO$Effect))
+  dfGO$GO.category <- factor(dfGO$GO.category,
+                             levels = c("Biological processes",
+                                        "Cellular components",
+                                        "Molecular functions"))
+
+  ggplot(dfGO, aes(x = Effect, y = GO.name)) +
+    geom_point(aes(colour = p.value, size = genePercent)) +
+    scale_colour_gradient(
+      name = "over-representation\np-value (uncorrected)",
+      low = "red", high = "blue",
+      limits = c(0, p_max),
+      breaks = c(0, p_max / 2, p_max),
+      labels = c("0", format(p_max / 2), format(p_max))) +
+    scale_size_continuous(name = "% of genes in term") +
+    theme_bw() + ylab("") + xlab("") +
+    theme(legend.box.background = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
+          legend.background     = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
+          legend.key            = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
+          legend.position = posleg,
+          axis.text.y = element_text(size = 8),
+          axis.text.x = element_text(size = 8, hjust = 1)) +
+    facet_wrap(~ GO.category, scales = "free")
+}
+
+dfGO <- do.call(rbind, list(makeGOdf(go_dmr, "DMR"),
+                            makeGOdf(go_dms, "DMS")))
+
+## DMR: 14 terms at p <= 0.05 with >=2 hits in a term of >=5 
+## DMS: 49 terms at p <= 0.05 with >=2 hits in a term of >=5 
+
+
+if (!is.null(dfGO)) {
+  p_go <- makeGOplot(dfGO)
+  ggsave(file.path(out_dir, "GO_dotplot.pdf"), p_go, width = 12, height = 7)
+  write.csv(dfGO, file.path(out_dir, "GO_dotplot_data.csv"), row.names = FALSE)
+} else {
+  message("No term passed the filters -- nothing to plot.")
+}
+
+
+
+
+
+
+
+
+
+
 
 ## -----------------------------------------------------------------------------
 ## 8. KEGG
@@ -879,26 +913,7 @@ hits_per_path(dmr_genes, kegg_dmr)
 
 message("\n=== 9. Plots ===")
 
-## -- 9a. Where the features fall ----
-feat_dist <- rbind(
-  data.frame(set = "DMR", assignment = dmr_ann$assignment),
-  data.frame(set = "DMS", assignment = dms_ann$assignment))
-feat_dist$assignment <- factor(
-  feat_dist$assignment,
-  levels = c("promoter", "gene_body", "nearby", "distal_intergenic"))
-
-p_dist <- ggplot(feat_dist, aes(x = assignment, fill = set)) +
-  geom_bar(position = "dodge") +
-  scale_fill_grey(start = 0.3, end = 0.7) +
-  labs(x = NULL, y = "Features", fill = NULL,
-       title = "Where do the candidate features sit?",
-       subtitle = "Promoter overlaps carry the strongest regulatory case") +
-  theme_minimal(base_size = 12) +
-  theme(axis.text.x = element_text(angle = 20, hjust = 1))
-ggsave(file.path(out_dir, "feature_distribution.pdf"), p_dist,
-       width = 7, height = 4.5)
-
-message("\n=== 9b. Main figure ===")
+message("\n=== DMS/DMR figure ===")
 
 ## ggrepel is used for the two scatter panels (A, B) where labels attach to
 ## single points. Panels C and D place labels deterministically instead, so
@@ -1121,6 +1136,14 @@ if (requireNamespace("patchwork", quietly = TRUE)) {
 }
 message("Figure written: ", fig_file)
 
+
+
+
+
+
+
+
+
 ## -- 9c. Top enriched terms ----
 ## Plotted on raw p-values with the FDR shown, because with an uncalibrated
 ## input set the FDR here is optimistic and a bar chart of "significant"
@@ -1156,7 +1179,6 @@ if (exists("kegg_dms")) plot_terms(kegg_dms, "KEGG_DMS")
 saveRDS(list(prom_up          = prom_up,
              prom_down        = prom_down,
              dms_p_threshold  = dms_p_threshold,
-             min_cpg_per_gene = min_cpg_per_gene,
              max_dist_bp      = max_dist_bp,
              kegg_species     = kegg_species,
              n_universe       = length(universe),
