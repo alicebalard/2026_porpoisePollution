@@ -4,16 +4,24 @@
 ##
 ## INPUT
 ##   - dataOut/dss/dss_candidate_DMRs.csv   from R02_dss.R
+##   - dataOut/dss/dss_DML_per_sample.csv   from R02_dss.R section 5b
 ##   - gitignore/cache/dss_dmlTest.rds      CpG-level test, from R02_dss.R
 ##   - gitignore/cache/bs_filt              the filtered CpG set
 ##   - reference GFF and the NCBI GO annotation (GAF) already downloaded
+##   - dataIn/sequence_report.tsv           RefSeq accession -> chromosome name
 ##
 ## OUTPUT dataOut/annotation/
-##   - DMR and DMS gene annotation tables
-##   - ranked "top genes" table
-##   - GO enrichment (DMR-genes and DMS-genes, separately)
-##   - KEGG enrichment
-##   - a bias-fit diagnostic plot
+##   - DMR, DMS and DML gene annotation tables
+##   - feature enrichment / depletion tests
+##   - the four-panel candidate figure
+##   - GO enrichment (DMR-genes and DMS-genes, separately) + dot plot
+##   - KEGG enrichment + pathway gene lists + dot plot
+##   - bias-fit diagnostic plots
+##
+## ORDER OF OPERATIONS -- do not shuffle these:
+##   gene models -> universe/bias -> features -> annotation -> enrichment tests
+##   -> gene lists -> FIGURE -> GO -> KEGG
+## The figure needs dml_ann / dmr_ann, so it cannot sit before section 4.
 ## =============================================================================
 
 
@@ -22,7 +30,8 @@
 ## -----------------------------------------------------------------------------
 
 ## Install once:
-##   BiocManager::install(c("goseq", "rtracklayer", "org.Hs.eg.db", "limma"))
+##   BiocManager::install(c("goseq", "rtracklayer", "limma"))
+##   install.packages(c("ggrepel", "patchwork"))
 ## goseq pulls in BiasedUrn and geneLenDataBase; we never use the built-in
 ## gene-length tables because we supply our own bias vector.
 suppressPackageStartupMessages({
@@ -57,7 +66,7 @@ dml_ps_file <- here("dataOut/dss/dss_DML_per_sample.csv")   # from R02 Section 5
 
 ## -- Parameters ----------------------------------------------------------------
 
-## Promoter window, relative to the TSS: 1.5 kb upstream / 500 bp downstream 
+## Promoter window, relative to the TSS: 1.5 kb upstream / 500 bp downstream
 prom_up   <- 1500
 prom_down <- 500
 
@@ -69,13 +78,31 @@ dms_p_threshold <- 1e-3
 ## The DML set: CpGs passing the FDR threshold, as opposed to the looser
 ## discovery threshold above. These 42 sites are the only result in the
 ## project that survives a formal multiple-testing correction, so they get
-## annotated individually. They are NOT run through GO/KEGG -- ~30 genes is
+## annotated individually. They are NOT run through GO/KEGG -- ~13 genes is
 ## far too few for enrichment to mean anything.
 dml_fdr_threshold <- 0.05
 
 ## Maximum distance (bp) from a DMR/DMS to a gene for "nearest gene"
 ## assignment to be reported as plausibly regulatory: 10kb
 max_dist_bp <- 10000
+
+## FIX: moved here from section 2, so every tunable sits in one place.
+## A gene enters the universe if at least one of its CpGs was measured.
+## Genes with ZERO covered CpGs cannot be hits by construction, so leaving them
+## in inflates the denominator and, more importantly, places points at bias = 0
+## where nullp()'s monotone spline is least stable.
+min_cpg_per_gene <- 1
+
+## KEGG species. KEGG has a native harbour porpoise genome: pphc
+## see https://www.genome.jp/kegg/catalog/org_list.html
+## FIX: moved here from section 8, same reason.
+kegg_species <- "pphc"
+
+## Display filters shared by the GO and KEGG dot plots. Single-gene categories
+## otherwise dominate, because genePercent = 100% for a 1/1 term.
+plot_p_max      <- 0.05
+plot_min_in_cat <- 5
+plot_min_hits   <- 2
 
 
 ## -----------------------------------------------------------------------------
@@ -109,9 +136,6 @@ genes <- genes[as.character(seqnames(genes)) %in% main_chroms]
 message("Protein-coding genes on assembled chromosomes: ", length(genes))
 ## Protein-coding genes on assembled chromosomes: 18243
 
-## Keep a gene description table for later:
-geneDesc <- data.frame(Name = genes$Name, description = genes$description)
-
 ## Gene symbol. NCBI GFFs carry it in the `gene` attribute.
 gene_symbol <- if ("gene" %in% names(mcols(genes))) {
   as.character(genes$gene)
@@ -119,9 +143,19 @@ gene_symbol <- if ("gene" %in% names(mcols(genes))) {
   as.character(genes$Name)
 }
 
+## Keep a gene description table for later.
+## FIX: keyed on `gene_symbol`, the same identifier that ends up in
+## genes_univ$symbol and therefore in nearest_gene. Keying on genes$Name worked
+## only because Name and gene happen to agree in this GFF -- it is not
+## guaranteed, and a silent mismatch would empty the geneDescription column.
+geneDesc <- data.frame(Name        = gene_symbol,
+                       description = as.character(genes$description),
+                       stringsAsFactors = FALSE)
+geneDesc <- geneDesc[!duplicated(geneDesc$Name), ]
+
 ## NCBI GeneID, pulled out of Dbxref (e.g. "GeneID:123456"). The GAF file may
 ## key on either symbol or GeneID, so we keep both and match on whichever
-## works (checked in section 5).
+## works (checked in section 6).
 dbx <- mcols(genes)$Dbxref
 gene_entrez <- vapply(as.list(dbx), function(x) {
   h <- grep("^GeneID:", x, value = TRUE)
@@ -137,7 +171,7 @@ mcols(genes) <- S4Vectors::DataFrame(symbol = gene_symbol,
 genes <- genes[!is.na(genes$symbol) & genes$symbol != ""]
 genes <- genes[!duplicated(genes$symbol)]
 message("Genes with a unique symbol: ", length(genes))
-## Genes with a unique symbol: 18243 
+## Genes with a unique symbol: 18243
 
 ## Promoters: strand-aware, so the window is always upstream in the direction
 ## of transcription.
@@ -170,19 +204,13 @@ names(n_cpg_gene) <- domains$symbol
 
 message("CpGs per gene: median ", stats::median(n_cpg_gene),
         ", range ", min(n_cpg_gene), "-", max(n_cpg_gene))
-## CpGs per gene: median 263, range 0-21217 
-
-## A gene enters the universe if at least one of its CpGs was measured.
-## Genes with ZERO covered CpGs cannot be hits by construction, so leaving them
-## in inflates the denominator and, more importantly, places points at bias = 0
-## where nullp()'s monotone spline is least stable
-min_cpg_per_gene <- 1
+## CpGs per gene: median 263, range 0-21217
 
 message("Genes with 0 measured CpGs (excluded): ", sum(n_cpg_gene == 0))
 universe <- names(n_cpg_gene)[n_cpg_gene >= min_cpg_per_gene]
 message("Universe (genes with >=", min_cpg_per_gene, " measured CpG): ",
         length(universe), " of ", length(n_cpg_gene))
-## Universe (genes with >=1 measured CpG): 18117 of 18243 
+## Universe (genes with >=1 measured CpG): 18117 of 18243
 
 ## Keep the gene objects aligned to the universe for everything downstream.
 keep_idx    <- match(universe, domains$symbol)
@@ -238,16 +266,251 @@ mcols(dml_gr) <- S4Vectors::DataFrame(stat = dml$stat,
 message("DMLs at FDR < ", dml_fdr_threshold, ": ", length(dml_gr))
 ## DMLs at FDR < 0.05: 42
 
-message("\n=== DMS/DMR figure ===")
 
-## ggrepel is used for the two scatter panels (A, B) where labels attach to
-## single points. Panels C and D place labels deterministically instead, so
-## that one gene name can fan out to several sites.
+## -----------------------------------------------------------------------------
+## 4. ANNOTATE FEATURES TO GENES
+## -----------------------------------------------------------------------------
+## Three pieces of evidence per feature, reported separately rather than
+## collapsed, because they mean different things:
+##   - promoter overlap : strongest case for a regulatory effect
+##   - gene-body overlap: real but weaker, and common by chance in long genes
+##   - nearest gene     : context only; an intergenic DMR 50 kb from a gene is
+##                        not evidence about that gene
+
+message("\n=== 4. Annotation ===")
+
+annotate_features <- function(feat_gr, label) {
+    ## Promoter hits
+    ov_p <- suppressWarnings({GenomicRanges::findOverlaps(feat_gr, proms_univ)})
+    ## Gene-body hits
+    ov_g <- suppressWarnings({GenomicRanges::findOverlaps(feat_gr, genes_univ)})
+    ## Nearest gene, whatever the distance
+    nr   <- suppressWarnings({GenomicRanges::distanceToNearest(feat_gr, genes_univ)})
+    prom_gene <- rep(NA_character_, length(feat_gr))
+    prom_gene[S4Vectors::queryHits(ov_p)] <-
+        genes_univ$symbol[S4Vectors::subjectHits(ov_p)]
+    body_gene <- rep(NA_character_, length(feat_gr))
+    body_gene[S4Vectors::queryHits(ov_g)] <-
+        genes_univ$symbol[S4Vectors::subjectHits(ov_g)]
+    near_gene <- rep(NA_character_, length(feat_gr))
+    near_dist <- rep(NA_integer_,   length(feat_gr))
+    near_gene[S4Vectors::queryHits(nr)] <-
+        genes_univ$symbol[S4Vectors::subjectHits(nr)]
+    near_dist[S4Vectors::queryHits(nr)] <- mcols(nr)$distance
+    out <- data.frame(
+        chr          = as.character(seqnames(feat_gr)),
+        chrom        = unname(chr_map[as.character(seqnames(feat_gr))]),   ## readable chromosome names
+        start        = start(feat_gr),
+        end          = end(feat_gr),
+        as.data.frame(mcols(feat_gr)),
+        promoter_gene = prom_gene,
+        body_gene     = body_gene,
+        nearest_gene  = near_gene,
+        dist_to_gene  = near_dist,
+        stringsAsFactors = FALSE
+    )
+    ## A single "assigned gene" for enrichment: promoter beats body beats
+    ## nearest-within-max_dist_bp. Anything further away gets no gene, which is
+    ## the honest answer for a distal intergenic feature.
+    out$assigned_gene <- ifelse(
+        !is.na(out$promoter_gene), out$promoter_gene,
+                         ifelse(!is.na(out$body_gene), out$body_gene,
+                         ifelse(!is.na(out$dist_to_gene) & out$dist_to_gene <= max_dist_bp,
+                                out$nearest_gene, NA_character_)))
+    out$assignment <- ifelse(
+        !is.na(out$promoter_gene), "promoter",
+                      ifelse(!is.na(out$body_gene), "gene_body",
+                      ifelse(!is.na(out$assigned_gene), "nearby", "distal_intergenic")))
+    message(label, " assignment:")
+    print(table(out$assignment))
+    ## add gene description based on previous object geneDesc
+    out$geneDescription <- geneDesc$description[match(out$nearest_gene, geneDesc$Name)]
+    out
+}
+
+dml_ann <- annotate_features(dml_gr, "42 DML")
+
+dms_ann <- annotate_features(dms_gr, "10 650 DMS")
+
+dmr_ann <- annotate_features(dmr_gr, "390 DMR")
+
+## 42 DML assignment:
+## distal_intergenic         gene_body            nearby
+##               23                17                 2
+
+## 10 650 DMS assignment:
+## distal_intergenic         gene_body            nearby          promoter
+##             6417              3468               692                73
+
+## 390 DMR assignment:
+## distal_intergenic         gene_body            nearby          promoter
+##              210               137                36                 7
+
+## FIX: DSS reports region length as end - start + 1, so the +1 keeps this
+## column consistent with the median width quoted by R02 (196.5, not 195.5).
+dmr_ann$length <- dmr_ann$end - dmr_ann$start + 1L
+
+
+## -----------------------------------------------------------------------------
+## 4b. FEATURE ENRICHMENT / DEPLETION
+## -----------------------------------------------------------------------------
+## Null = where we COULD have found something, i.e. the annotation categories of
+## all tested CpGs. Using genomic bp instead would confound the result with the
+## coverage filter, which preferentially retains CpG-dense promoters.
+
+message("\n=== 4b. Feature enrichment (chi-square) ===")
+
+## Category only -- a 26.3M-row data.frame would not fit, and we only need the
+## factor. Precedence matches annotate_features(): promoter > body > nearby.
+classify <- function(gr) {
+  cls <- rep("distal_intergenic", length(gr))
+  nr  <- suppressWarnings(GenomicRanges::distanceToNearest(gr, genes_univ))
+  d   <- rep(NA_integer_, length(gr))
+  d[S4Vectors::queryHits(nr)] <- mcols(nr)$distance
+  cls[!is.na(d) & d <= max_dist_bp]          <- "nearby"
+  cls[IRanges::overlapsAny(gr, genes_univ)]  <- "gene_body"
+  cls[IRanges::overlapsAny(gr, proms_univ)]  <- "promoter"
+  factor(cls, levels = c("promoter", "gene_body", "nearby", "distal_intergenic"))
+}
+
+bg_p <- prop.table(table(classify(cpg_gr)))
+message("Background, all ", format(length(cpg_gr), big.mark = ","), " tested CpGs (%):")
+print(round(100 * bg_p, 2))
+
+## Background, all 26,333,203 tested CpGs (%):
+##       promoter         gene_body            nearby distal_intergenic
+##           1.97             42.55             10.18             45.30
+
+feature_enrichment <- function(ann, label) {
+  obs <- table(factor(ann$assignment, levels = names(bg_p)))
+  exp <- as.numeric(bg_p) * sum(obs)
+
+  ## Monte Carlo, because the promoter cell has an expected count near 4 --
+  ## below where the chi-square approximation is trustworthy.
+  cs <- chisq.test(as.numeric(obs), p = as.numeric(bg_p),
+                   simulate.p.value = TRUE, B = 1e5)
+
+  out <- data.frame(
+    category  = names(obs),
+    observed  = as.integer(obs),
+    expected  = round(exp, 1),
+    obs_exp   = round(as.integer(obs) / exp, 2),
+    std_resid = round(as.numeric(cs$residuals), 2),
+    p_binom   = vapply(seq_along(obs), function(i)
+                  stats::binom.test(as.integer(obs)[i], sum(obs),
+                                    as.numeric(bg_p)[i])$p.value, numeric(1)),
+    stringsAsFactors = FALSE)
+  ## Bonferroni, not BH: only four cells, and they are constrained to sum to a
+  ## fixed total, so they are not independent.
+  out$p_adj <- stats::p.adjust(out$p_binom, "bonferroni")
+
+  message("\n--- ", label, " (n = ", sum(obs), ") ---")
+  message("Overall chi-square = ", round(cs$statistic, 1),
+          ", Monte Carlo p = ", signif(cs$p.value, 3))
+  print(out, row.names = FALSE, digits = 3)
+  invisible(out)
+}
+
+enr_dmr <- feature_enrichment(dmr_ann, "390 DMRs")
+## --- 390 DMRs (n = 390) ---
+## Overall chi-square = 11.8, Monte Carlo p = 0.00894
+##           category observed expected obs_exp std_resid  p_binom   p_adj
+##           promoter        7      7.7    0.91     -0.25 1.000000 1.00000
+##          gene_body      137    166.0    0.83     -2.25 0.002951 0.01180
+##             nearby       36     39.7    0.91     -0.58 0.615007 1.00000
+## distal_intergenic      210    176.7    1.19      2.51 0.000771 0.00308
+
+## slow so commented
+## enr_dms <- feature_enrichment(dms_ann, "10,650 DMSs")
+## --- 10,650 DMSs (n = 10650) ---
+## Overall chi-square = 1007.1, Monte Carlo p = 1e-05
+##           category observed expected obs_exp std_resid   p_binom     p_adj
+##           promoter       73      210    0.35     -9.47  5.53e-28  2.21e-27
+##          gene_body     3468     4532    0.77    -15.81  3.19e-99  1.28e-98
+##             nearby      692     1084    0.64    -11.90  1.34e-40  5.35e-40
+##  distal_intergenic     6417     4824    1.33     22.94 3.10e-210 1.24e-209
+## NOTE: smoothing correlates neighbouring CpGs, so these 10,650 sites are
+## nowhere near independent and the p-values here are anti-conservative by a
+## wide margin. We report the obs_exp ratios descriptively; the DMR test above,
+## whose 390 regions sit at distinct loci, is the inferential one.
+
+enr_dml <- feature_enrichment(dml_ann, "42 DMLs") ## too few to have power unless effects are massive
+## --- 42 DMLs (n = 42) ---
+## Overall chi-square = 2.9, Monte Carlo p = 0.379
+##           category observed expected obs_exp std_resid p_binom p_adj
+##           promoter        0      0.8    0.00     -0.91   1.000     1
+##          gene_body       17     17.9    0.95     -0.21   0.876     1
+##             nearby        2      4.3    0.47     -1.10   0.315     1
+##  distal_intergenic       23     19.0    1.21      0.91   0.278     1
+
+write.csv(enr_dmr, file.path(out_dir, "feature_enrichment_DMR.csv"), row.names = FALSE)
+## Too big. write.csv(enr_dms, file.path(out_dir, "feature_enrichment_DMS.csv"), row.names = FALSE)
+write.csv(enr_dml, file.path(out_dir, "feature_enrichment_DML.csv"), row.names = FALSE)
+
+
+## -----------------------------------------------------------------------------
+## 4c. WRITE ANNOTATION TABLES AND BUILD GENE LISTS
+## -----------------------------------------------------------------------------
+
+write.csv(dmr_ann, file.path(out_dir, "DMR390_gene_annotation.csv"),
+          row.names = FALSE)
+write.csv(dml_ann, file.path(out_dir, "DML42_gene_annotation.csv"),
+          row.names = FALSE)
+## don't save dms_ann, too big
+
+dmr_genes <- unique(stats::na.omit(dmr_ann$assigned_gene))
+dms_genes <- unique(stats::na.omit(dms_ann$assigned_gene))
+dml_genes <- unique(stats::na.omit(dml_ann$assigned_gene))
+
+message("\nGenes with >=1 DMR (390 DMRs): ", length(dmr_genes))
+message("Genes with >=1 DMS (10 650 DMSs): ", length(dms_genes))
+message("Genes with >=1 DML (42 DMLs): ", length(dml_genes))
+## Genes with >=1 DMR (390 DMRs): 153
+## Genes with >=1 DMS (10 650 DMSs): 1544
+## Genes with >=1 DML (42 DMLs): 13
+
+## Does any DML sit inside a called DMR? Overlap means the two analyses agree
+## on that locus, which is the strongest evidence in the dataset.
+## FIX: > 0 rather than == 1, and computed once. DMRs do not currently overlap
+## one another, but == 1 would silently drop any DML that fell in two.
+dml_in_dmr <- GenomicRanges::countOverlaps(dml_gr, dmr_gr) > 0
+message("\nDMLs falling inside a called DMR: ", sum(dml_in_dmr),
+        " of ", length(dml_gr))
+## DMLs falling inside a called DMR: 14 of 42
+
+## dml_ann rows are in dml_gr order (annotate_features does not reorder), so
+## dml_in_dmr indexes it directly. Do not sort dml_ann above this line.
+print(dml_ann[dml_in_dmr, c("chrom", "start", "nearest_gene",
+                            "assignment", "geneDescription")],
+      row.names = FALSE)
+
+## Which genes carry BOTH a DMR and an FDR-passing DML? These are the loci on
+## which the two levels of the analysis agree.
+both_genes <- sort(intersect(dmr_genes, dml_genes))
+message("\nGenes with both a DMR and a DML: ", length(both_genes), " -- ",
+        paste(both_genes, collapse = ", "))
+## Genes with both a DMR and a DML: 9 -- GRK3, LOC136139078, LOC136140315, RAB3C, SDK1, SGCZ, TSGA10, UNC80, WIZ
+
+## -----------------------------------------------------------------------------
+## 5. MAIN FIGURE -- effect vs evidence, and genomic distribution
+## -----------------------------------------------------------------------------
+## MOVED: this block previously sat before section 4 and referenced dml_ann /
+## dmr_ann, which did not exist yet. It must run after the annotation.
+##
+##   A  the 42 FDR-passing CpGs: effect size vs evidence
+##   B  the 390 candidate regions: the same view
+##   C  Manhattan of the 42 CpGs, genic sites labelled
+##   D  Manhattan of the 390 regions, strongest genic regions labelled
+
+message("\n=== 5. Main figure ===")
+
+## ggrepel is used for all four panels. Panels C and D anchor each gene's label
+## at its strongest feature and link the anchor to that gene's other features.
 ##   install.packages("ggrepel")
 has_repel <- requireNamespace("ggrepel", quietly = TRUE)
 if (!has_repel)
-  message("ggrepel not installed -- A and B labels will be plain and may ",
-          'overlap. install.packages("ggrepel")')
+  message("ggrepel not installed -- labels will be plain and may overlap. ",
+          'install.packages("ggrepel")')
 
 ## -- alternating chromosome colours -----------------------------------------
 ## Soft blue / soft amber. Blue-vs-orange is the safest axis for colour-vision
@@ -399,7 +662,7 @@ pA <- ggplot(dA, aes(x = diff_pct, y = stat)) +
 pA <- add_repel(pA, dA)
 
 ## -- Panel B: DMRs, effect vs evidence --------------------------------------
-## Built from dmr_ann, not dmrs, because it now needs the gene assignment.
+## Built from dmr_ann, not dmrs, because it needs the gene assignment.
 dB <- data.frame(
   diff_pct = dmr_ann$diff_pct,
   areaStat = abs(dmr_ann$areaStat),
@@ -429,7 +692,8 @@ dC <- data.frame(
   genic = dml_ann$assignment %in% c("promoter", "gene_body"))
 
 pC <- manhattan(dC, gene_anchors(dC),
-                expression(-log[10](p)), "C   CpG-level")
+                expression(-log[10](p)), "C   CpG-level",
+                "Genic sites labelled; links join multiple sites in one gene")
 
 ## -- Panel D: Manhattan, region level ---------------------------------------
 dD <- data.frame(
@@ -460,224 +724,16 @@ if (requireNamespace("patchwork", quietly = TRUE)) {
            get(paste0("p", nm)), width = 5.5, height = 4.5)
 }
 message("Figure written: ", fig_file)
-
-
-## -----------------------------------------------------------------------------
-## 4. ANNOTATE FEATURES TO GENES
-## -----------------------------------------------------------------------------
-## Three pieces of evidence per feature, reported separately rather than
-## collapsed, because they mean different things:
-##   - promoter overlap : strongest case for a regulatory effect
-##   - gene-body overlap: real but weaker, and common by chance in long genes
-##   - nearest gene     : context only; an intergenic DMR 50 kb from a gene is
-##                        not evidence about that gene
-
-message("\n=== 4. Annotation ===")
-
-annotate_features <- function(feat_gr, label) {
-    ## Promoter hits
-    ov_p <- suppressWarnings({GenomicRanges::findOverlaps(feat_gr, proms_univ)})
-    ## Gene-body hits
-    ov_g <- suppressWarnings({GenomicRanges::findOverlaps(feat_gr, genes_univ)})
-    ## Nearest gene, whatever the distance
-    nr   <- suppressWarnings({GenomicRanges::distanceToNearest(feat_gr, genes_univ)})
-    prom_gene <- rep(NA_character_, length(feat_gr))
-    prom_gene[S4Vectors::queryHits(ov_p)] <-
-        genes_univ$symbol[S4Vectors::subjectHits(ov_p)]
-    body_gene <- rep(NA_character_, length(feat_gr))
-    body_gene[S4Vectors::queryHits(ov_g)] <-
-        genes_univ$symbol[S4Vectors::subjectHits(ov_g)]
-    near_gene <- rep(NA_character_, length(feat_gr))
-    near_dist <- rep(NA_integer_,   length(feat_gr))
-    near_gene[S4Vectors::queryHits(nr)] <-
-        genes_univ$symbol[S4Vectors::subjectHits(nr)]
-    near_dist[S4Vectors::queryHits(nr)] <- mcols(nr)$distance
-    out <- data.frame(
-        chr          = as.character(seqnames(feat_gr)),
-        chrom        = unname(chr_map[as.character(seqnames(feat_gr))]),   ## for chromosome names readable
-        start        = start(feat_gr),
-        end          = end(feat_gr),
-        as.data.frame(mcols(feat_gr)),
-        promoter_gene = prom_gene,
-        body_gene     = body_gene,
-        nearest_gene  = near_gene,
-        dist_to_gene  = near_dist,
-        stringsAsFactors = FALSE
-    )
-    ## A single "assigned gene" for enrichment: promoter beats body beats
-    ## nearest-within-max_dist_bp. Anything further away gets no gene, which is
-    ## the honest answer for a distal intergenic feature.
-    out$assigned_gene <- ifelse(
-        !is.na(out$promoter_gene), out$promoter_gene,
-                         ifelse(!is.na(out$body_gene), out$body_gene,
-                         ifelse(!is.na(out$dist_to_gene) & out$dist_to_gene <= max_dist_bp,
-                                out$nearest_gene, NA_character_)))
-    out$assignment <- ifelse(
-        !is.na(out$promoter_gene), "promoter",
-                      ifelse(!is.na(out$body_gene), "gene_body",
-                      ifelse(!is.na(out$assigned_gene), "nearby", "distal_intergenic")))
-    message(label, " assignment:")
-    print(table(out$assignment))
-    ## add gene description based on previous object geneDesc
-    out$geneDescription <- geneDesc$description[match(out$nearest_gene, geneDesc$Name)]
-    out
-}
-
-dml_ann <- annotate_features(dml_gr, "42 DML")
-dms_ann <- annotate_features(dms_gr, "10 650 DMS")
-dmr_ann <- annotate_features(dmr_gr, "390 DMR")
-
-## 42 DML assignment:
-## distal_intergenic         gene_body            nearby 
-##               23                17                 2 
-
-## 10 650 DMS assignment:
-## distal_intergenic         gene_body            nearby          promoter 
-##             6418              3468               691                73 
-
-## 390 DMR assignment:
-## distal_intergenic         gene_body            nearby          promoter 
-##              210               137                36                 7 
+## Figure written: /myriadfs/home/ucbt021/Scratch/2026_porpoisePollution/dataOut/annotation/Figure_candidates.pdf
 
 ## -----------------------------------------------------------------------------
-## 4b. FEATURE ENRICHMENT / DEPLETION
-## -----------------------------------------------------------------------------
-## Null = where we COULD have found something, i.e. the annotation categories of
-## all tested CpGs. Using genomic bp instead would confound the result with the
-## coverage filter, which preferentially retains CpG-dense promoters.
-
-message("\n=== 4b. Feature enrichment (chi-square) ===")
-
-## Category only -- a 26.3M-row data.frame would not fit, and we only need the
-## factor. Precedence matches annotate_features(): promoter > body > nearby.
-classify <- function(gr) {
-  cls <- rep("distal_intergenic", length(gr))
-  nr  <- suppressWarnings(GenomicRanges::distanceToNearest(gr, genes_univ))
-  d   <- rep(NA_integer_, length(gr))
-  d[S4Vectors::queryHits(nr)] <- mcols(nr)$distance
-  cls[!is.na(d) & d <= max_dist_bp]          <- "nearby"
-  cls[IRanges::overlapsAny(gr, genes_univ)]  <- "gene_body"
-  cls[IRanges::overlapsAny(gr, proms_univ)]  <- "promoter"
-  factor(cls, levels = c("promoter", "gene_body", "nearby", "distal_intergenic"))
-}
-
-bg_p <- prop.table(table(classify(cpg_gr)))
-message("Background, all ", format(length(cpg_gr), big.mark = ","), " tested CpGs (%):")
-print(round(100 * bg_p, 2))
-
-## Background, all 26,333,203 tested CpGs (%):
-##       promoter         gene_body            nearby distal_intergenic 
-##          1.97             42.55             10.17             45.30 
-
-feature_enrichment <- function(ann, label) {
-  obs <- table(factor(ann$assignment, levels = names(bg_p)))
-  exp <- as.numeric(bg_p) * sum(obs)
-
-  ## Monte Carlo, because the promoter cell has an expected count near 4 --
-  ## below where the chi-square approximation is trustworthy.
-  cs <- chisq.test(as.numeric(obs), p = as.numeric(bg_p),
-                   simulate.p.value = TRUE, B = 1e5)
-
-  out <- data.frame(
-    category  = names(obs),
-    observed  = as.integer(obs),
-    expected  = round(exp, 1),
-    obs_exp   = round(as.integer(obs) / exp, 2),
-    std_resid = round(as.numeric(cs$residuals), 2),
-    p_binom   = vapply(seq_along(obs), function(i)
-                  stats::binom.test(as.integer(obs)[i], sum(obs),
-                                    as.numeric(bg_p)[i])$p.value, numeric(1)),
-    stringsAsFactors = FALSE)
-  out$p_adj <- stats::p.adjust(out$p_binom, "bonferroni")
-
-  message("\n--- ", label, " (n = ", sum(obs), ") ---")
-  message("Overall chi-square = ", round(cs$statistic, 1),
-          ", Monte Carlo p = ", signif(cs$p.value, 3))
-  print(out, row.names = FALSE, digits = 3)
-  invisible(out)
-}
-
-enr_dmr <- feature_enrichment(dmr_ann, "390 DMRs")
-## --- 390 DMRs (n = 390) ---
-## Overall chi-square = 11.7, Monte Carlo p = 0.00898
-##           category observed expected obs_exp std_resid  p_binom   p_adj
-##           promoter        7      7.7    0.91     -0.25 1.000000 1.00000
-##          gene_body      137    166.0    0.83     -2.25 0.002951 0.01180
-##             nearby       36     39.7    0.91     -0.58 0.614980 1.00000
-##  distal_intergenic      210    176.7    1.19      2.51 0.000771 0.00309
-
-enr_dms <- feature_enrichment(dms_ann, "10,650 DMSs")
-## --- 10,650 DMSs (n = 10650) ---
-## Overall chi-square = 1008, Monte Carlo p = 1e-05
-##           category observed expected obs_exp std_resid   p_binom     p_adj
-##           promoter       73      210    0.35     -9.47  5.53e-28  2.21e-27
-##          gene_body     3468     4532    0.77    -15.81  3.19e-99  1.28e-98
-##             nearby      691     1083    0.64    -11.92  1.03e-40  4.12e-40
-##  distal_intergenic     6418     4824    1.33     22.94 1.75e-210 7.01e-210
-
-enr_dml <- feature_enrichment(dml_ann, "42 DMLs") ## too low to have testing power if not MASSIVE effects
-## --- 42 DMLs (n = 42) ---
-## Overall chi-square = 2.9, Monte Carlo p = 0.379
-##           category observed expected obs_exp std_resid p_binom p_adj
-##           promoter        0      0.8    0.00     -0.91   1.000     1
-##          gene_body       17     17.9    0.95     -0.21   0.876     1
-##             nearby        2      4.3    0.47     -1.10   0.315     1
-##  distal_intergenic       23     19.0    1.21      0.91   0.278     1
-
-## Add DMR length on DMR file
-dmr_ann$length <- dmr_ann$end - dmr_ann$start
-
-write.csv(dmr_ann, file.path(out_dir, "DMR390_gene_annotation.csv"),
-          row.names = FALSE)
-write.csv(dml_ann, file.path(out_dir, "DMS42_gene_annotation.csv"),
-          row.names = FALSE)
-
-dmr_genes <- unique(stats::na.omit(dmr_ann$assigned_gene))
-dms_genes <- unique(stats::na.omit(dms_ann$assigned_gene))
-dml_genes <- unique(stats::na.omit(dml_ann$assigned_gene))
-
-message("\nGenes with >=1 DMR (390 DMRs): ", length(dmr_genes))
-message("Genes with >=1 DMS (10 650 DMSs): ", length(dms_genes))
-message("Genes with >=1 DML (42 DMLs): ", length(dml_genes))
-## Genes with >=1 DMR (390 DMRs): 153
-## Genes with >=1 DMS (10 650 DMSs): 1543
-## Genes with >=1 DML (42 DMLs): 13
-
-## Does any DML sit inside a called DMR? Overlap means the two analyses agree
-## on that locus, which is the strongest evidence in the dataset.
-dml_in_dmr <- GenomicRanges::countOverlaps(dml_gr, dmr_gr) > 0
-message("\nDMLs falling inside a called DMR: ", sum(dml_in_dmr),
-        " of ", length(dml_gr))
-
-## DMLs falling inside a called DMR: 14 of 42
-
-dml_ann[GenomicRanges::countOverlaps(dml_gr, dmr_gr) == 1,
-        c("nearest_gene", "assignment", "geneDescription")]
-
-##     nearest_gene        assignment                                  geneDescription
-## 4         RAB3C         gene_body                RAB3C, member RAS oncogene family
-## 6       PRELID2 distal_intergenic                        PRELI domain containing 2
-## 7       PRELID2 distal_intergenic                        PRELI domain containing 2
-## 8           WIZ         gene_body                                  WIZ zinc finger
-## 9           WIZ         gene_body                                  WIZ zinc finger
-## 13        UNC80         gene_body    unc-80 homolog, NALCN channel complex subunit
-## 25         GRK3         gene_body              G protein-coupled receptor kinase 3
-## 26         GRK3         gene_body              G protein-coupled receptor kinase 3
-## 30         SDK1         gene_body                sidekick cell adhesion molecule 1
-## 32        MAP10 distal_intergenic                microtubule associated protein 10
-## 33        MAP10 distal_intergenic                microtubule associated protein 10
-## 36 LOC136139078         gene_body leucine-rich repeat-containing protein 37A2-like
-## 37 LOC136139078         gene_body leucine-rich repeat-containing protein 37A2-like
-## 41         SGCZ         gene_body                                 sarcoglycan zeta
-
-## -----------------------------------------------------------------------------
-## 5. GO ANNOTATION FROM THE NCBI GAF
+## 6. GO ANNOTATION FROM THE NCBI GAF
 ## -----------------------------------------------------------------------------
 ## GAF 2.x is 17 tab-separated columns with '!' comment lines. The ones we
 ## need: 2 = object ID (GeneID), 3 = symbol, 4 = qualifier, 5 = GO ID,
 ## 7 = evidence code, 9 = aspect (P/F/C).
 
-message("\n=== 5. GO annotation ===")
+message("\n=== 6. GO annotation ===")
 
 gaf <- data.table::fread(
   cmd = paste0("zcat ", shQuote(gaf_file), " | grep -v '^!'"),
@@ -717,7 +773,7 @@ if (match_eid > match_sym) {
 
 gaf <- gaf[!is.na(gene) & gene %in% universe]
 message("GAF rows mapped to the universe: ", nrow(gaf))
-## GAF rows mapped to the universe: 84333
+## GAF rows mapped to the universe: 84407
 
 if (nrow(gaf) < 1000) {
   stop("Very few GO annotations mapped to the universe (", nrow(gaf), "). ",
@@ -732,13 +788,19 @@ message("Unique gene-GO pairs: ", nrow(go_map),
         length(unique(go_map$go_id)), " terms")
 ## Unique gene-GO pairs: 74582 covering 16539 genes and 8020 terms
 
+## Number of universe genes with NO GO annotation -- goseq drops these, so this
+## is the figure the methods section needs, not the universe size.
+message("Universe genes with no GO annotation (dropped by goseq): ",
+        length(setdiff(universe, unique(go_map$gene))))
+## Universe genes with no GO annotation (dropped by goseq): 1578
+
 ## Aspect lookup, for labelling results later.
 go_aspect <- unique(as.data.frame(gaf[, .(go_id, aspect)]))
 go_aspect <- go_aspect[!duplicated(go_aspect$go_id), ]
 
 
 ## -----------------------------------------------------------------------------
-## 6. BIAS-CORRECTED ENRICHMENT  (the core of the analysis)
+## 7. BIAS-CORRECTED ENRICHMENT  (the core of the analysis)
 ## -----------------------------------------------------------------------------
 ## For each gene set collection (GO, then KEGG) and each feature type (DMR,
 ## DMS), we:
@@ -746,9 +808,10 @@ go_aspect <- go_aspect[!duplicated(go_aspect$go_id), ]
 ##   2. fit P(gene is a hit) ~ s(number of measured CpGs)      <- nullp()
 ##   3. test each category against a null that respects that curve <- goseq()
 ##
-## Step 2 is the length/density correction. The fitted curve is also saved as
-## a plot: if it slopes upward, the bias is real in your data and an
-## uncorrected Fisher test would have been wrong (it is the case!).
+## Step 2 is the CpG-density correction. The fitted curve is also saved as a
+## plot: if it slopes upward, the bias is real in your data and an uncorrected
+## Fisher test would have been wrong (it is the case here -- the curve rises
+## roughly 35-fold across the range of CpG counts).
 
 run_goseq <- function(hit_genes, gene2cat, label, method = "Wallenius") {
 
@@ -789,7 +852,25 @@ run_goseq <- function(hit_genes, gene2cat, label, method = "Wallenius") {
   res$pvalue_uncorrected <-
     res_flat$over_represented_pvalue[match(res$category, res_flat$category)]
 
+  ## Keep the PWF: bias-aware fold enrichment needs the per-gene weights, and
+  ## recomputing them later would be both wasteful and easy to get wrong.
+  attr(res, "pwf") <- pwf
+
   res
+}
+
+## Report the count below a threshold ALONGSIDE the number expected by chance.
+## Without the second number a list of terms at p <= 0.05 reads as a result
+## when it may be fewer than noise would give.
+report_counts <- function(res, label, p_max = 0.05) {
+  nt <- sum(res$numDEInCat > 0)
+  message(label, ": ", sum(res$FDR_over <= 0.05, na.rm = TRUE),
+          " at FDR <= 0.05 | ",
+          sum(res$over_represented_pvalue <= p_max, na.rm = TRUE),
+          " at p <= ", p_max,
+          "  (categories tested: ", nt,
+          "; expected at p <= ", p_max, " by chance: ", round(p_max * nt), ")")
+  invisible(nt)
 }
 
 ## From package vignette (how to read our results):
@@ -807,40 +888,45 @@ run_goseq <- function(hit_genes, gene2cat, label, method = "Wallenius") {
 ## -- 7a. GO, DMR genes ----
 go_dmr <- run_goseq(dmr_genes, go_map, "GO_DMR")
 go_dmr$aspect <- go_aspect$aspect[match(go_dmr$category, go_aspect$go_id)]
-
 ##--- goseq: GO_DMR ---
 ## hits in universe: 153 / 18117
 
 ## -- 7b. GO, DMS genes ----
 go_dms <- run_goseq(dms_genes, go_map, "GO_DMS")
 go_dms$aspect <- go_aspect$aspect[match(go_dms$category, go_aspect$go_id)]
-
 ##--- goseq: GO_DMS ---
 ## hits in universe: 1544 / 18117
 
 write.csv(go_dmr, file.path(out_dir, "GO_enrichment_DMR.csv"), row.names = FALSE)
 write.csv(go_dms, file.path(out_dir, "GO_enrichment_DMS.csv"), row.names = FALSE)
 
-## How many are significant after mutliple testing?
-go_dmr[go_dmr$FDR_over <=0.05,]
-go_dms[go_dms$FDR_over <=0.05,]
-## None
+report_counts(go_dmr, "GO / DMR")
+report_counts(go_dms, "GO / DMS")
+## Nothing passes FDR in either set.
 
-## How many GO are significant before multiple testing (exploratory)
-go_dmr[go_dmr$over_represented_pvalue <= 0.05,] %>% nrow ## 90
-go_dms[go_dms$over_represented_pvalue <= 0.05,] %>% nrow ## 102
+## GO / DMR: 0 at FDR <= 0.05 | 90 at p <= 0.05  (categories tested: 413; expected at p <= 0.05 by chance: 21)
+## GO / DMS: 0 at FDR <= 0.05 | 102 at p <= 0.05  (categories tested: 2213; expected at p <= 0.05 by chance: 111)
+
 
 ## -----------------------------------------------------------------------------
-## GO DOT PLOT -- goseq results, raw over-representation p-value
+## 7c. GO DOT PLOT -- goseq results, raw over-representation p-value
 ## -----------------------------------------------------------------------------
-makeGOdf <- function(res, effect_label, p_max = 0.05,
-                     min_in_cat = 5, min_hits = 2) {
+## Coloured by the uncorrected p-value because every FDR_over is 1. The size
+## and hit-count filters are not optional: without them, single-gene categories
+## render at genePercent = 100 and dominate the figure.
+
+makeGOdf <- function(res, effect_label, p_max = plot_p_max,
+                     min_in_cat = plot_min_in_cat, min_hits = plot_min_hits) {
   keep <- !is.na(res$over_represented_pvalue) &
-          res$over_represented_pvalue <= p_max &
-          res$numInCat   >= min_in_cat &
+          !is.na(res$ontology) &                     ## FIX: an NA ontology
+          res$over_represented_pvalue <= p_max &     ## would create an empty
+          res$numInCat   >= min_in_cat &             ## facet panel
           res$numDEInCat >= min_hits
+  nt <- sum(res$numDEInCat > 0)
   message(effect_label, ": ", sum(keep), " terms at p <= ", p_max,
-          " with >=", min_hits, " hits in a term of >=", min_in_cat)
+          " with >=", min_hits, " hits in a term of >=", min_in_cat,
+          "  (tested: ", nt, "; expected at p <= ", p_max,
+          " by chance: ", round(p_max * nt), ")")
   if (!any(keep)) return(NULL)
   d <- res[keep, , drop = FALSE]
   data.frame(
@@ -857,7 +943,7 @@ makeGOdf <- function(res, effect_label, p_max = 0.05,
     stringsAsFactors = FALSE)
 }
 
-makeGOplot <- function(dfGO, p_max = 0.05, posleg = "top") {
+makeGOplot <- function(dfGO, p_max = plot_p_max, posleg = "top") {
   ## terms ordered by their best p-value across effects, strongest at the top
   best <- tapply(dfGO$p.value, dfGO$GO.name, min)
   dfGO$GO.name     <- factor(dfGO$GO.name,
@@ -889,9 +975,8 @@ makeGOplot <- function(dfGO, p_max = 0.05, posleg = "top") {
 
 dfGO <- do.call(rbind, list(makeGOdf(go_dmr, "DMR"),
                             makeGOdf(go_dms, "DMS")))
-
-## DMR: 14 terms at p <= 0.05 with >=2 hits in a term of >=5 
-## DMS: 49 terms at p <= 0.05 with >=2 hits in a term of >=5 
+## DMR: 14 terms at p <= 0.05 with >=2 hits in a term of >=5
+## DMS: 49 terms at p <= 0.05 with >=2 hits in a term of >=5
 
 if (!is.null(dfGO)) {
   p_go <- makeGOplot(dfGO)
@@ -906,14 +991,8 @@ if (!is.null(dfGO)) {
 ## 8. KEGG
 ## -----------------------------------------------------------------------------
 ## KEGG gene sets are fetched for `kegg_species` and mapped onto porpoise gene
-## symbols.
-## KEGG species set to a native harbour porpoise genome: pphc
-## see https://www.genome.jp/kegg/catalog/org_list.html
-kegg_species <- "pphc"
-##
-## The resulting map is run through goseq, so KEGG gets the SAME CpG-count
-## bias correction as GO. That is the main reason not to use a stock
-## enrichKEGG() call here.
+## symbols. The map is run through goseq, so KEGG gets the SAME CpG-count bias
+## correction as GO. That is the main reason not to use a stock enrichKEGG().
 
 message("\n=== 8. KEGG ===")
 
@@ -924,8 +1003,8 @@ message("\n=== 8. KEGG ===")
 ##saveRDS(list(links = kegg_links, names = path_names),
 ##        file.path(ref_dir, "kegg_pphc.rds"))
 
-## read the cached KEGG download instead of hitting the API from a
-## compute node, which has no outbound HTTPS.
+## Read the cached KEGG download instead of hitting the API from a compute
+## node, which has no outbound HTTPS.
 kegg_cache <- file.path(ref_dir, "kegg_pphc.rds")
 kegg_ok <- file.exists(kegg_cache)
 if (kegg_ok) {
@@ -936,14 +1015,18 @@ if (kegg_ok) {
   message("KEGG cache not found at ", kegg_cache,
           " -- run the login-node fetch first. Skipping KEGG.")
   kegg_links <- NULL
+  path_names <- NULL
 }
 
 if (kegg_ok && !is.null(kegg_links)) {
-    ## getGeneKEGGLinks returns Entrez GeneID and PathwayID ("path:hsa04110").
+
+    ## getGeneKEGGLinks returns Entrez GeneID and PathwayID ("path:pphc04110").
     kegg_links$PathwayID <- sub("^path:", "", kegg_links$PathwayID)
-    ## Native species code: GeneIDs should already be the organism's own.
+
+    ## Native species code: GeneIDs are already the organism's own.
     kegg_links$gene <- genes_univ$symbol[
                      match(as.character(kegg_links$GeneID), genes_univ$entrez)]
+
     kegg_map <- unique(kegg_links[!is.na(kegg_links$gene) &
                                   kegg_links$gene %in% universe,
                                   c("gene", "PathwayID")])
@@ -951,159 +1034,206 @@ if (kegg_ok && !is.null(kegg_links)) {
     message("Gene-pathway pairs in the universe: ", nrow(kegg_map),
             " covering ", length(unique(kegg_map$gene)), " genes and ",
             length(unique(kegg_map$pathway)), " pathways")
-    ## Pathway names, for a readable table.
-    path_names <- tryCatch(limma::getKEGGPathwayNames(species.KEGG = kegg_species,
-                                                      remove.qualifier = TRUE),
-                           error = function(e) NULL)
+    message("Universe genes with no KEGG annotation (dropped by goseq): ",
+            length(setdiff(universe, unique(kegg_map$gene))))
+
+    ## FIX: the live re-fetch of path_names that used to sit here overwrote the
+    ## cached value. On a compute node it fails, tryCatch returns NULL,
+    ## add_names() then silently does nothing, and sections 8c and 8d die on a
+    ## missing pathway_name column. path_names already came from the cache.
     add_names <- function(res) {
         if (!is.null(path_names)) {
             pid <- sub("^path:", "", path_names$PathwayID)
             res$pathway_name <- path_names$Description[match(res$category, pid)]
+        } else {
+            res$pathway_name <- NA_character_
         }
         res
     }
+
     kegg_dmr <- add_names(run_goseq(dmr_genes, kegg_map, "KEGG_DMR"))
     kegg_dms <- add_names(run_goseq(dms_genes, kegg_map, "KEGG_DMS"))
+
     write.csv(kegg_dmr, file.path(out_dir, "KEGG_enrichment_DMR.csv"),
               row.names = FALSE)
     write.csv(kegg_dms, file.path(out_dir, "KEGG_enrichment_DMS.csv"),
               row.names = FALSE)
+
+    ## -------------------------------------------------------------------------
+    ## 8b. HOW MANY PATHWAYS PASS?
+    ## -------------------------------------------------------------------------
+    ## FIX: 8b-8d used to sit outside this if(), so a missing KEGG cache made
+    ## them error on an undefined kegg_dmr rather than being skipped.
+    report_counts(kegg_dmr, "KEGG / DMR")
+    report_counts(kegg_dms, "KEGG / DMS")
+    ## Nothing passes FDR in either set.
+## KEGG / DMR: 0 at FDR <= 0.05 | 4 at p <= 0.05  (categories tested: 188; expected at p <= 0.05 by chance: 9)
+## KEGG / DMS: 0 at FDR <= 0.05 | 3 at p <= 0.05  (categories tested: 339; expected at p <= 0.05 by chance: 17)
+
+    ## -------------------------------------------------------------------------
+    ## 8c. WHICH GENES PUT EACH PATHWAY ON THE LIST
+    ## -------------------------------------------------------------------------
+    ## The pathway name is only a label; these genes are the candidates.
+
+    pathway_genes <- function(res, hit_genes, label, p_max = plot_p_max,
+                              min_in_cat = plot_min_in_cat,
+                              min_hits = plot_min_hits) {
+      keep <- !is.na(res$over_represented_pvalue) &
+              res$over_represented_pvalue <= p_max &
+              res$numInCat >= min_in_cat & res$numDEInCat >= min_hits
+      if (!any(keep)) {
+        message(label, ": no pathway passed the filters."); return(NULL)
+      }
+      d <- res[keep, , drop = FALSE]
+      d <-
+          d[order(d$over_represented_pvalue), ]
+
+      out <- do.call(rbind, lapply(seq_len(nrow(d)), function(i) {
+        g <- sort(intersect(kegg_map$gene[kegg_map$pathway == d$category[i]],
+                            hit_genes))
+        data.frame(pathway      = d$category[i],
+                   pathway_name = d$pathway_name[i],
+                   p_value      = d$over_represented_pvalue[i],
+                   FDR          = d$FDR_over[i],
+                   n_hits       = d$numDEInCat[i],
+                   n_in_pathway = d$numInCat[i],
+                   genePercent  = round(100 * d$numDEInCat[i] / d$numInCat[i], 1),
+                   genes        = paste(g, collapse = ", "),
+                   stringsAsFactors = FALSE)
+      }))
+      message("\n--- ", label, " ---")
+      print(out[, c("pathway_name", "n_hits", "n_in_pathway", "p_value", "genes")],
+            row.names = FALSE, digits = 3)
+      out
+    }
+
+    kegg_genes_dmr <- pathway_genes(kegg_dmr, dmr_genes, "KEGG / DMR")
+    kegg_genes_dms <- pathway_genes(kegg_dms, dms_genes, "KEGG / DMS")
+    
+    kg_all <- rbind(
+      if (!is.null(kegg_genes_dmr)) cbind(set = "DMR", kegg_genes_dmr),
+      if (!is.null(kegg_genes_dms)) cbind(set = "DMS", kegg_genes_dms))
+    if (!is.null(kg_all))
+      write.csv(kg_all, file.path(out_dir, "KEGG_pathway_genes.csv"),
+                row.names = FALSE)
+
+## --- KEGG / DMR ---
+##                                       pathway_name n_hits n_in_pathway p_value
+##  Virion - Ebolavirus, Lyssavirus and Morbillivirus      2           14 0.00519
+##                            IL-17 signaling pathway      2           86 0.04158
+##                             Olfactory transduction      3          141 0.04318
+##                                     Gastric cancer      4          147 0.04533
+##                   genes
+##           CHRNA1, NCAM1
+##            CSF2, ELAVL1
+##     CNGA4, GRK3, SLC8A1
+##  AKT3, CDH17, MET, SHC4
+## 
+## --- KEGG / DMS ---
+##                                pathway_name n_hits n_in_pathway p_value
+##              Primary bile acid biosynthesis      4           17  0.0291
+##  Valine, leucine and isoleucine degradation      9           51  0.0341
+##                          IgSF CAM signaling     55          300  0.0415
+
+##             genes
+##                                                                                                                                                                                                                                                                                                                                                                   AMACR, CYP39A1, CYP7B1, HSD17B4
+##                                                                                                                                                                                                                                                                                                                                  ACADM, ACADSB, AOX1, BCKDHB, DBT, HIBADH, HMGCLL1, HMGCS2, OXCT1
+##  AKT3, ANK2, APP, CABLES1, CADM1, CADM2, CDH1, CDH2, CNTN1, CNTNAP2, DCC, EPB41L2, EPB41L3, ERC1, GRIP1, IGSF5, IL1RAPL1, IL1RAPL2, ITGA4, JAM3, LRFN5, LRRTM4, MAGI1, MAGI2, MAP2, MAPK9, MPP3, MYH14, NCAM1, NECTIN3, NLGN1, NLGN4X, NRP1, NRP2, NTRK3, PAK3, PARD3, PLXNA2, PPFIA2, PRKCA, PTK2, PTPRD, PTPRZ1, RDX, ROBO1, ROBO2, SLIT2, SRGAP1, TJP1, TRPC6, TUBB6, UNC5C, UNC5D, VAV3, WASL
+## DMR: 4 pathways at p <= 0.05 with >=2 hits in a pathway of >=5  (tested: 188; expected at p <= 0.05 by chance: 9)
+## DMS: 3 pathways at p <= 0.05 with >=2 hits in a pathway of >=5  (tested: 339; expected at p <= 0.05 by chance: 17)
+    ##
+
+## Warning messages:
+## 1: In pcls(G) : initial point very close to some inequality constraints
+## 2: In pcls(G) : initial point very close to some inequality constraints
+    
+    ## -------------------------------------------------------------------------
+    ## 8d. KEGG DOT PLOT -- same logic as the GO plot, no ontology facet
+    ## -------------------------------------------------------------------------
+
+    makeKEGGdf <- function(res, effect_label, p_max = plot_p_max,
+                           min_in_cat = plot_min_in_cat,
+                           min_hits = plot_min_hits) {
+      keep <- !is.na(res$over_represented_pvalue) &
+              res$over_represented_pvalue <= p_max &
+              res$numInCat >= min_in_cat & res$numDEInCat >= min_hits
+      nt <- sum(res$numDEInCat > 0)
+      message(effect_label, ": ", sum(keep), " pathways at p <= ", p_max,
+              " with >=", min_hits, " hits in a pathway of >=", min_in_cat,
+              "  (tested: ", nt, "; expected at p <= ", p_max,
+              " by chance: ", round(p_max * nt), ")")
+      if (!any(keep)) return(NULL)
+      d <- res[keep, , drop = FALSE]
+      data.frame(
+        KEGG.id     = d$category,
+        KEGG.name   = ifelse(is.na(d$pathway_name), d$category, d$pathway_name),
+        p.value     = d$over_represented_pvalue,
+        Count       = d$numDEInCat,
+        Size        = d$numInCat,
+        genePercent = 100 * d$numDEInCat / d$numInCat,
+        Effect      = effect_label,
+        stringsAsFactors = FALSE)
+    }
+
+    makeKEGGplot <- function(dfK, p_max = plot_p_max, posleg = "top") {
+      best <- tapply(dfK$p.value, dfK$KEGG.name, min)
+      dfK$KEGG.name <- factor(dfK$KEGG.name,
+                              levels = names(sort(best, decreasing = TRUE)))
+      dfK$Effect    <- factor(dfK$Effect, levels = unique(dfK$Effect))
+
+      ggplot(dfK, aes(x = Effect, y = KEGG.name)) +
+        geom_point(aes(colour = p.value, size = genePercent)) +
+        scale_colour_gradient(
+          name = "over-representation\np-value (uncorrected)",
+          low = "red", high = "blue",
+          limits = c(0, p_max),
+          breaks = c(0, p_max / 2, p_max),
+          labels = c("0", format(p_max / 2), format(p_max))) +
+        scale_size_continuous(name = "% of genes in pathway") +
+        theme_bw() + ylab("") + xlab("") +
+        theme(legend.box.background = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
+              legend.background     = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
+              legend.key            = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
+              legend.position = posleg,
+              axis.text.y = element_text(size = 8),
+              axis.text.x = element_text(size = 8, hjust = 1))
+    }
+
+    dfKEGG <- do.call(rbind, list(makeKEGGdf(kegg_dmr, "DMR"),
+                                  makeKEGGdf(kegg_dms, "DMS")))
+    if (!is.null(dfKEGG)) {
+      p_kegg <- makeKEGGplot(dfKEGG)
+      ggsave(file.path(out_dir, "KEGG_dotplot.pdf"), p_kegg,
+             width = 8, height = 7)
+      write.csv(dfKEGG, file.path(out_dir, "KEGG_dotplot_data.csv"),
+                row.names = FALSE)
+    } else {
+      message("No KEGG pathway passed the filters -- nothing to plot.")
+    }
+
 } else {
     message("Skipping KEGG -- could not retrieve gene sets.")
 }
 
-## -----------------------------------------------------------------------------
-## 8b. HOW MANY PATHWAYS PASS?
-## -----------------------------------------------------------------------------
-kegg_dmr[kegg_dmr$FDR_over <= 0.05, ]
-kegg_dms[kegg_dms$FDR_over <= 0.05, ]
-## None
-
-## Exploratory count, always reported WITH the chance expectation -- without it
-## a list of pathways at p <= 0.05 looks like a result when it may be noise.
-for (nm in c("kegg_dmr", "kegg_dms")) {
-  r <- get(nm); nt <- sum(r$numDEInCat > 0)
-  message(nm, ": ", sum(r$over_represented_pvalue <= 0.05, na.rm = TRUE),
-          " pathways at p <= 0.05")
-}
-## kegg_dmr: 4 pathways at p <= 0.05
-## kegg_dms: 3 pathways at p <= 0.05
-
 
 ## -----------------------------------------------------------------------------
-## 8c. WHICH GENES PUT EACH PATHWAY ON THE LIST
-## -----------------------------------------------------------------------------
-## The pathway name is only a label; these genes are the candidates.
-
-pathway_genes <- function(res, hit_genes, label, p_max = 0.05,
-                          min_in_cat = 5, min_hits = 2) {
-  keep <- !is.na(res$over_represented_pvalue) &
-          res$over_represented_pvalue <= p_max &
-          res$numInCat >= min_in_cat & res$numDEInCat >= min_hits
-  if (!any(keep)) { message(label, ": no pathway passed the filters."); return(NULL) }
-  d <- res[keep, , drop = FALSE]
-  d <- d[order(d$over_represented_pvalue), ]
-
-  out <- do.call(rbind, lapply(seq_len(nrow(d)), function(i) {
-    g <- sort(intersect(kegg_map$gene[kegg_map$pathway == d$category[i]], hit_genes))
-    data.frame(pathway      = d$category[i],
-               pathway_name = d$pathway_name[i],
-               p_value      = d$over_represented_pvalue[i],
-               FDR          = d$FDR_over[i],
-               n_hits       = d$numDEInCat[i],
-               n_in_pathway = d$numInCat[i],
-               genePercent  = round(100 * d$numDEInCat[i] / d$numInCat[i], 1),
-               genes        = paste(g, collapse = ", "),
-               stringsAsFactors = FALSE)
-  }))
-  message("\n--- ", label, " ---")
-  print(out[, c("pathway_name", "n_hits", "n_in_pathway", "p_value", "genes")],
-        row.names = FALSE, digits = 3)
-  out
-}
-
-kegg_genes_dmr <- pathway_genes(kegg_dmr, dmr_genes, "KEGG / DMR")
-kegg_genes_dms <- pathway_genes(kegg_dms, dms_genes, "KEGG / DMS")
-
-kg_all <- rbind(
-  if (!is.null(kegg_genes_dmr)) cbind(set = "DMR", kegg_genes_dmr),
-  if (!is.null(kegg_genes_dms)) cbind(set = "DMS", kegg_genes_dms))
-if (!is.null(kg_all))
-  write.csv(kg_all, file.path(out_dir, "KEGG_pathway_genes.csv"), row.names = FALSE)
-
-## -----------------------------------------------------------------------------
-## 8d. KEGG DOT PLOT -- same logic as the GO plot, no ontology facet
-## -----------------------------------------------------------------------------
-
-makeKEGGdf <- function(res, effect_label, p_max = 0.05,
-                       min_in_cat = 5, min_hits = 2) {
-  keep <- !is.na(res$over_represented_pvalue) &
-          res$over_represented_pvalue <= p_max &
-          res$numInCat >= min_in_cat & res$numDEInCat >= min_hits
-  nt <- sum(res$numDEInCat > 0)
-  message(effect_label, ": ", sum(keep), " pathways at p <= ", p_max,
-          " with >=", min_hits, " hits in a pathway of >=", min_in_cat,
-          "  (tested: ", nt, "; expected by chance: ", round(p_max * nt), ")")
-  if (!any(keep)) return(NULL)
-  d <- res[keep, , drop = FALSE]
-  data.frame(
-    KEGG.id     = d$category,
-    KEGG.name   = ifelse(is.na(d$pathway_name), d$category, d$pathway_name),
-    p.value     = d$over_represented_pvalue,
-    Count       = d$numDEInCat,
-    Size        = d$numInCat,
-    genePercent = 100 * d$numDEInCat / d$numInCat,
-    Effect      = effect_label,
-    stringsAsFactors = FALSE)
-}
-
-makeKEGGplot <- function(dfK, p_max = 0.05, posleg = "top") {
-  best <- tapply(dfK$p.value, dfK$KEGG.name, min)
-  dfK$KEGG.name <- factor(dfK$KEGG.name,
-                          levels = names(sort(best, decreasing = TRUE)))
-  dfK$Effect    <- factor(dfK$Effect, levels = unique(dfK$Effect))
-
-  ggplot(dfK, aes(x = Effect, y = KEGG.name)) +
-    geom_point(aes(colour = p.value, size = genePercent)) +
-    scale_colour_gradient(
-      name = "over-representation\np-value (uncorrected)",
-      low = "red", high = "blue",
-      limits = c(0, p_max),
-      breaks = c(0, p_max / 2, p_max),
-      labels = c("0", format(p_max / 2), format(p_max))) +
-    scale_size_continuous(name = "% of genes in pathway") +
-    theme_bw() + ylab("") + xlab("") +
-    theme(legend.box.background = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
-          legend.background     = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
-          legend.key            = element_rect(fill = "#ebebeb", colour = "#ebebeb"),
-          legend.position = posleg,
-          axis.text.y = element_text(size = 8),
-          axis.text.x = element_text(size = 8, hjust = 1))
-}
-
-dfKEGG <- do.call(rbind, list(makeKEGGdf(kegg_dmr, "DMR"),
-                              makeKEGGdf(kegg_dms, "DMS")))
-if (!is.null(dfKEGG)) {
-  p_kegg <- makeKEGGplot(dfKEGG)
-  ggsave(file.path(out_dir, "KEGG_dotplot.pdf"), p_kegg, width = 8, height = 7)
-  write.csv(dfKEGG, file.path(out_dir, "KEGG_dotplot_data.csv"), row.names = FALSE)
-} else {
-  message("No KEGG pathway passed the filters -- nothing to plot.")
-}
-
-
-## -----------------------------------------------------------------------------
-##  RECORD
+## 9. RECORD
 ## -----------------------------------------------------------------------------
 
 saveRDS(list(prom_up          = prom_up,
              prom_down        = prom_down,
              dms_p_threshold  = dms_p_threshold,
+             dml_fdr_threshold = dml_fdr_threshold,
+             min_cpg_per_gene = min_cpg_per_gene,
              max_dist_bp      = max_dist_bp,
              kegg_species     = kegg_species,
+             plot_p_max       = plot_p_max,
+             plot_min_in_cat  = plot_min_in_cat,
+             plot_min_hits    = plot_min_hits,
              n_universe       = length(universe),
              n_dmr_genes      = length(dmr_genes),
-             n_dms_genes      = length(dms_genes)),
+             n_dms_genes      = length(dms_genes),
+             n_dml_genes      = length(dml_genes)),
         file.path(out_dir, "annotation_parameters.rds"))
 
 writeLines(capture.output(sessionInfo()),

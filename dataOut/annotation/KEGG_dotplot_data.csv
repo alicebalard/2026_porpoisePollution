@@ -1,0 +1,8 @@
+"KEGG.id","KEGG.name","p.value","Count","Size","genePercent","Effect"
+"pphc03265","Virion - Ebolavirus, Lyssavirus and Morbillivirus",0.00519448036568505,2,14,14.2857142857143,"DMR"
+"pphc04657","IL-17 signaling pathway",0.0415811346753282,2,86,2.32558139534884,"DMR"
+"pphc04740","Olfactory transduction",0.0431837316986251,3,141,2.12765957446809,"DMR"
+"pphc05226","Gastric cancer",0.0453293146705097,4,147,2.72108843537415,"DMR"
+"pphc00120","Primary bile acid biosynthesis",0.029057992379334,4,17,23.5294117647059,"DMS"
+"pphc00280","Valine, leucine and isoleucine degradation",0.0340998735919878,9,51,17.6470588235294,"DMS"
+"pphc04517","IgSF CAM signaling",0.0414879588861456,55,300,18.3333333333333,"DMS"

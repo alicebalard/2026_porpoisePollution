@@ -1,0 +1,5 @@
+"category","observed","expected","obs_exp","std_resid","p_binom","p_adj"
+"promoter",0,0.8,0,-0.91,1,1
+"gene_body",17,17.9,0.95,-0.21,0.876463793503636,1
+"nearby",2,4.3,0.47,-1.1,0.315280201926906,1
+"distal_intergenic",23,19,1.21,0.91,0.277768555935593,1
