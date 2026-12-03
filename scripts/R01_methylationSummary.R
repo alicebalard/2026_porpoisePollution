@@ -206,4 +206,4 @@ p_yield
 ## Save both figures:
 ggsave(here("dataOut/figures/FigS1.png"),
        plot_grid(p, p_yield, nrow = 1, labels = c("A", "B")),
-       width = 16, height = 6, dpi = 300, bg = "white")
+       width = 12, height = 6, dpi = 300, bg = "white")
