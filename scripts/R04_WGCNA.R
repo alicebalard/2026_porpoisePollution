@@ -48,9 +48,6 @@ min_cpg_region <- 3L
 max_gap        <- 150L
  
 ## Region filters
-
-## bs_filt already guarantees >=5x per CpG per sample and regions need
-## >=3 CpGs, so the effective floor is 15 reads per region per sample.
 min_cov_region <- 100L     # 1,153,631 regions, reliability ~0.5
 target_n_reg   <- 100000L
 max_block      <- 20000L
@@ -80,7 +77,6 @@ stopifnot(!anyNA(pd$sample), nrow(pd) == ncol(bs))
 rownames(pd) <- paste0("S", pd$sample)
 
 pcb_conc_col <- "PCBConcentration"
- message("Using '", pcb_conc_col, "' as the continuous PCB variable.")
 
 message("Samples: ", ncol(bs), " | CpGs: ", format(nrow(bs), big.mark = ","))
 print(table(PCB = pd$PCB, AgeGroup = pd$AgeGroup))
@@ -142,10 +138,15 @@ summary(mean_depth); range(mean_depth)
 ## -----------------------------------------------------------------------------
 
 ok <- matrixStats::rowMins(Csum) >= min_cov_region
+
 message("Regions with >=", min_cov_region, "x in every sample: ",
         format(sum(ok), big.mark = ","))
-## Regions with >=5x in every sample: 2,115,627
-Msum <- Msum[ok, , drop = FALSE]; Csum <- Csum[ok, , drop = FALSE]
+## Regions with >=100x in every sample: 1,153,631
+
+Msum <- Msum[ok, , drop = FALSE]
+
+Csum <- Csum[ok, , drop = FALSE]
+
 regions <- regions[ok]
 
 ## M-values. Beta values are heteroscedastic (variance peaks at 0.5), so
@@ -154,7 +155,7 @@ regions <- regions[ok]
 beta <- Msum / Csum
 mval <- log2((Msum + 1) / (Csum - Msum + 1))
 
-## WGCNA's memory grows as the square of the number of features, so we must reduce to ~25,000
+## WGCNA's memory grows as the square of the number of features, so we must reduce 
 ## Variance selection MATCHED ON COVERAGE. Observed variance = biology +
 ## binomial noise, and the noise term scales as 1/coverage, so a naive top-N
 ## selects badly measured regions and builds the network out of measurement
@@ -202,106 +203,126 @@ write.csv(sens, file.path(out_dir, "threshold_sensitivity.csv"), row.names = FAL
 ## PCB effect. Inspect this table first.
 ##   PC1 loading on depth/batch  -> remove it
 ##   PC1 loading on PCB/global   -> removing it deletes the signal
-n_pc_remove <- 0L          # change only after reading the table below
+
+traits <- data.frame(
+  PCB_log  = log10(pd[[pcb_conc_col]]),
+  PCB_high = as.numeric(pd$PCB == "high"),
+  juvenile = as.numeric(pd$AgeGroup == "juvenile"),
+  global   = as.numeric(glob_meth),
+  depth    = as.numeric(mean_depth),
+  row.names = rownames(pd))
+
+n_pc_remove <- 0L 
 
 pca <- prcomp(datExpr, center = TRUE, scale. = FALSE)
+
 message("\nVariance explained by PC1-5: ",
         paste(round(100 * (pca$sdev^2 / sum(pca$sdev^2))[1:5], 1), collapse = ", "), "%")
+## Variance explained by PC1-5: 14.3, 7, 5.1, 4.8, 4.6%
+
 message("PC correlations with traits:")
 print(round(cor(pca$x[, 1:5], traits), 2))
+##     PCB_log PCB_high juvenile global depth
+## PC1   -0.02     0.18    -0.40  -0.61  0.21
+## PC2   -0.47    -0.44     0.65   0.68  0.38
+## PC3   -0.10    -0.24    -0.04  -0.07 -0.54
+## PC4    0.49     0.48    -0.03  -0.11  0.33
+## PC5   -0.19    -0.09     0.03   0.15  0.11
 
 if (n_pc_remove > 0L) {
   datExpr <- WGCNA::removePrincipalComponents(datExpr, n = n_pc_remove)
   message("Removed top ", n_pc_remove, " PCs.")
 }
 
-x
+pd[c("S24", "S18"), c("sample", "PCB", "AgeGroup")]
+##     sample PCB AgeGroup
+## S24     24 low    adult
+## S18     18 low juvenile
 
-## 
-## ## -----------------------------------------------------------------------------
-## ## 4. NETWORK
-## ## -----------------------------------------------------------------------------
-## 
-## sft <- WGCNA::pickSoftThreshold(datExpr, powerVector = c(1:10, seq(12, 30, 2)),
-##                                 networkType = network_type, verbose = 0)
-## power <- sft$powerEstimate
-## if (is.na(power)) {
-##   power <- fallback_power
-##   message("\nScale-free fit never reached threshold (expected at n = ",
-##           nrow(datExpr), "); using WGCNA's tabulated default: power = ", power)
-## } else message("\nChosen power: ", power)
-## 
-## net <- WGCNA::blockwiseModules(
-##   datExpr, power = power, networkType = network_type, TOMType = "signed",
-##   corType = "bicor", maxPOutliers = 0.1, minModuleSize = min_module,
-##   mergeCutHeight = merge_height, maxBlockSize = max_block,
-##   numericLabels = TRUE, pamRespectsDendro = FALSE, saveTOMs = FALSE, verbose = 1)
-## 
-## mod <- WGCNA::labels2colors(net$colors); names(mod) <- colnames(datExpr)
-## message("\nModules: ", length(setdiff(unique(mod), "grey")),
-##         " | unassigned (grey): ", sum(mod == "grey"), " of ", length(mod))
-## print(sort(table(mod), decreasing = TRUE))
-## 
-## MEs <- WGCNA::orderMEs(WGCNA::moduleEigengenes(datExpr, colors = mod)$eigengenes)
-## MEs <- MEs[, colnames(MEs) != "MEgrey", drop = FALSE]
-## 
-## ## -----------------------------------------------------------------------------
-## ## 5. MODULE-TRAIT ASSOCIATION
-## ## -----------------------------------------------------------------------------
-## ## Confounders are printed in the SAME table on purpose. R03 showed a dominant
-## ## global-methylation axis in these animals; WGCNA will find it as a large
-## ## module, and the only way to see that is to look at r_global beside r_PCB.
-## 
-## traits <- data.frame(
-##   PCB_log  = log10(pd[[pcb_conc_col]]),
-##   PCB_high = as.numeric(pd$PCB == "high"),
-##   juvenile = as.numeric(pd$AgeGroup == "juvenile"),
-##   global   = as.numeric(glob_meth),
-##   depth    = as.numeric(mean_depth),
-##   row.names = rownames(pd))
-## 
-## ME <- as.matrix(MEs)
-## r  <- cor(ME, traits, use = "pairwise.complete.obs")
-## 
-## ## Exact null: modules were built without seeing PCB, so holding them fixed
-## ## and shuffling the trait within age stratum is valid. p_fwer uses the
-## ## maximum |r| per draw, which absorbs the multiple testing across modules.
-## shuf <- function(x, g) { for (l in unique(g)) { i <- which(g == l); x[i] <- sample(x[i]) }; x }
-## perm_p <- function(tr) {
-##   obs <- abs(cor(ME, tr)[, 1])
-##   nul <- replicate(n_perm, abs(cor(ME, shuf(tr, pd$AgeGroup))[, 1]))
-##   list(p  = (1 + rowSums(nul >= obs)) / (1 + n_perm),
-##        fw = (1 + colSums(outer(matrixStats::colMaxs(nul), obs, ">="))) / (1 + n_perm))
-## }
-## pc <- perm_p(traits$PCB_log); pb <- perm_p(traits$PCB_high)
-## 
-## mt <- data.frame(
-##   module   = sub("^ME", "", colnames(ME)),
-##   n_region = as.integer(table(mod)[sub("^ME", "", colnames(ME))]),
-##   r_PCBlog = round(r[, "PCB_log"],  3), p_perm = round(pc$p,  4), p_fwer = round(pc$fw, 4),
-##   r_PCBbin = round(r[, "PCB_high"], 3), p_bin  = round(pb$p,  4),
-##   r_global = round(r[, "global"],   3),
-##   r_depth  = round(r[, "depth"],    3),
-##   r_age    = round(r[, "juvenile"], 3),
-##   row.names = NULL)
-## 
-## ## PCB association with global methylation partialled out. If it survives,
-## ## the module is locus-specific; if it vanishes, the module is reading out
-## ## the overall shift you already report elsewhere.
-## rp <- resid(lm(traits$PCB_log ~ traits$global))
-## mt$r_PCB_adjGlobal <- round(apply(ME, 2, function(m)
-##   cor(resid(lm(m ~ traits$global)), rp)), 3)
-## 
-## mt <- mt[order(mt$p_perm), ]
-## message("\n--- Module-trait ---")
-## print(mt, row.names = FALSE)
-## write.csv(mt, file.path(out_dir, "module_trait.csv"), row.names = FALSE)
-## 
-## best <- mt$module[1]
-## 
-## ## -----------------------------------------------------------------------------
-## ## 6. DO THE DMRs / DMSs CLUSTER INTO PARTICULAR MODULES?
-## ## -----------------------------------------------------------------------------
+round(data.frame(global = glob_meth, depth = mean_depth)[c("S24", "S18"), ], 3)
+##      global  depth
+## S24  0.842 29.120
+## S18  0.859 25.025
+
+## -----------------------------------------------------------------------------
+## 4. NETWORK
+## -----------------------------------------------------------------------------
+
+sft <- WGCNA::pickSoftThreshold(datExpr, powerVector = c(1:10, seq(12, 30, 2)),
+                                networkType = network_type, verbose = 0)
+power <- sft$powerEstimate
+
+power
+
+if (is.na(power)) {
+    power <- fallback_power
+    message("\nScale-free fit never reached threshold (expected at n = ",
+            nrow(datExpr), "); using WGCNA's tabulated default: power = ", power)
+} else message("\nChosen power: ", power)
+
+net <- WGCNA::blockwiseModules(
+                  datExpr, power = power, networkType = network_type, TOMType = "signed",
+                  corType = "bicor", maxPOutliers = 0.1, minModuleSize = min_module,
+                  mergeCutHeight = merge_height, maxBlockSize = max_block,
+                  numericLabels = TRUE, pamRespectsDendro = FALSE, saveTOMs = FALSE, verbose = 1)
+
+mod <- WGCNA::labels2colors(net$colors); names(mod) <- colnames(datExpr)
+message("\nModules: ", length(setdiff(unique(mod), "grey")),
+        " | unassigned (grey): ", sum(mod == "grey"), " of ", length(mod))
+print(sort(table(mod), decreasing = TRUE))
+
+MEs <- WGCNA::orderMEs(WGCNA::moduleEigengenes(datExpr, colors = mod)$eigengenes)
+MEs <- MEs[, colnames(MEs) != "MEgrey", drop = FALSE]
+ 
+## -----------------------------------------------------------------------------
+## 5. MODULE-TRAIT ASSOCIATION
+## -----------------------------------------------------------------------------
+## Confounders are printed in the SAME table on purpose. R03 showed a dominant
+## global-methylation axis in these animals; WGCNA will find it as a large
+## module, and the only way to see that is to look at r_global beside r_PCB.
+
+ME <- as.matrix(MEs)
+r  <- cor(ME, traits, use = "pairwise.complete.obs")
+ 
+## Exact null: modules were built without seeing PCB, so holding them fixed
+## and shuffling the trait within age stratum is valid. p_fwer uses the
+## maximum |r| per draw, which absorbs the multiple testing across modules.
+shuf <- function(x, g) { for (l in unique(g)) { i <- which(g == l); x[i] <- sample(x[i]) }; x }
+perm_p <- function(tr) {
+    obs <- abs(cor(ME, tr)[, 1])
+    nul <- replicate(n_perm, abs(cor(ME, shuf(tr, pd$AgeGroup))[, 1]))
+    list(p  = (1 + rowSums(nul >= obs)) / (1 + n_perm),
+         fw = (1 + colSums(outer(matrixStats::colMaxs(nul), obs, ">="))) / (1 + n_perm))
+}
+pc <- perm_p(traits$PCB_log); pb <- perm_p(traits$PCB_high)
+
+mt <- data.frame(
+    module   = sub("^ME", "", colnames(ME)),
+    n_region = as.integer(table(mod)[sub("^ME", "", colnames(ME))]),
+    r_PCBlog = round(r[, "PCB_log"],  3), p_perm = round(pc$p,  4), p_fwer = round(pc$fw, 4),
+    r_PCBbin = round(r[, "PCB_high"], 3), p_bin  = round(pb$p,  4),
+    r_global = round(r[, "global"],   3),
+    r_depth  = round(r[, "depth"],    3),
+    r_age    = round(r[, "juvenile"], 3),
+    row.names = NULL)
+
+## PCB association with global methylation partialled out. If it survives,
+## the module is locus-specific; if it vanishes, the module is reading out
+## the overall shift you already report elsewhere.
+rp <- resid(lm(traits$PCB_log ~ traits$global))
+mt$r_PCB_adjGlobal <- round(apply(ME, 2, function(m)
+    cor(resid(lm(m ~ traits$global)), rp)), 3)
+ 
+mt <- mt[order(mt$p_perm), ]
+message("\n--- Module-trait ---")
+print(mt, row.names = FALSE)
+write.csv(mt, file.path(out_dir, "module_trait.csv"), row.names = FALSE)
+ 
+best <- mt$module[1]
+ 
+## -----------------------------------------------------------------------------
+## 6. DO THE DMRs / DMSs CLUSTER INTO PARTICULAR MODULES?
+## -----------------------------------------------------------------------------
 
 mod_enrich <- function(gr, label) {
   hit <- GenomicRanges::countOverlaps(reg_sel, gr) > 0
@@ -332,113 +353,90 @@ mod_enrich <- function(gr, label) {
   res
 }
 
+## Per module: how many of its regions contain at least one DMR (or DMS),
+## against the rate across all regions in the network. Fisher, BH-corrected.
+##
+## This is NOT circular: module membership is defined by co-methylation across
+## all 22 animals and never sees PCB, so "the DMRs fall in one module" is a
+## real statement about correlation structure. What IS partly circular is
+## combining it with section 5 -- a module both enriched for DMRs and
+## correlated with PCB draws both facts from the same contrast. Report the two
+## separately and say so.
 
+dmr <- data.table::fread(dmr_file)
+dml <- data.table::fread(dml_file)
+feat <- list(
+    DMR = GRanges(dmr$chr, IRanges(dmr$start, dmr$end)),
+    DML = GRanges(dml$chr, IRanges(dml$pos, dml$pos)))
 
-## ## Per module: how many of its regions contain at least one DMR (or DMS),
-## ## against the rate across all regions in the network. Fisher, BH-corrected.
-## ##
-## ## This is NOT circular: module membership is defined by co-methylation across
-## ## all 22 animals and never sees PCB, so "the DMRs fall in one module" is a
-## ## real statement about correlation structure. What IS partly circular is
-## ## combining it with section 5 -- a module both enriched for DMRs and
-## ## correlated with PCB draws both facts from the same contrast. Report the two
-## ## separately and say so.
-## 
-## dmr <- data.table::fread(dmr_file)
-## dml <- data.table::fread(dml_file)
-## feat <- list(
-##   DMR = GRanges(dmr$chr, IRanges(dmr$start, dmr$end)),
-##   DML = GRanges(dml$chr, IRanges(dml$pos, dml$pos)))
-## 
-## mod_enrich <- function(gr, label) {
-##   hit <- GenomicRanges::countOverlaps(reg_sel, gr) > 0
-##   message("\n--- ", label, ": ", sum(hit), " of ", length(reg_sel),
-##           " network regions contain one (", length(gr), " features total) ---")
-##   if (!sum(hit)) return(NULL)
-##   res <- do.call(rbind, lapply(setdiff(unique(mod), "grey"), function(m) {
-##     i <- mod == m
-##     tab <- matrix(c(sum(hit & i), sum(!hit & i), sum(hit & !i), sum(!hit & !i)), 2)
-##     ft  <- fisher.test(tab)
-##     data.frame(feature = label, module = m, n_region = sum(i),
-##                n_with = sum(hit & i),
-##                pct = round(100 * mean(hit[i]), 2),
-##                pct_bg = round(100 * mean(hit), 2),
-##                odds_ratio = round(unname(ft$estimate), 2),
-##                p = ft$p.value)
-##   }))
-##   res$FDR <- p.adjust(res$p, "BH")
-##   res <- res[order(res$p), ]
-##   print(res, row.names = FALSE, digits = 3)
-##   res
-## }
-## enr <- rbind(mod_enrich(feat$DMR, "DMR"), mod_enrich(feat$DML, "DML"))
-## if (!is.null(enr)) write.csv(enr, file.path(out_dir, "module_DMR_enrichment.csv"),
-##                              row.names = FALSE)
-## 
-## ## Which module does each DMR land in? Useful follow-up table.
-## ov_d <- GenomicRanges::findOverlaps(feat$DMR, reg_sel)
-## dmr_mod <- data.frame(
-##   dmr_rank = dmr$rank[S4Vectors::queryHits(ov_d)],
-##   chrom    = dmr$chrom[S4Vectors::queryHits(ov_d)],
-##   start    = dmr$start[S4Vectors::queryHits(ov_d)],
-##   diff_pct = round(dmr$diff_pct[S4Vectors::queryHits(ov_d)], 2),
-##   module   = mod[S4Vectors::subjectHits(ov_d)])
-## write.csv(dmr_mod, file.path(out_dir, "DMR_module_assignment.csv"), row.names = FALSE)
-## message("\nDMRs falling in a network region: ", nrow(dmr_mod), " of ", nrow(dmr))
-## print(sort(table(dmr_mod$module), decreasing = TRUE))
-## 
-## ## -----------------------------------------------------------------------------
-## ## 7. HUB REGIONS AND PLOTS
-## ## -----------------------------------------------------------------------------
-## ## kME ranks regions by centrality: a handful of hubs usually reproduces the
-## ## eigengene, and those are what you would design probes against.
-## 
-## kME <- WGCNA::signedKME(datExpr, MEs, corFnc = "bicor",
-##                         corOptions = "maxPOutliers = 0.1")
-## hi <- traits$PCB_high == 1
-## hubs <- do.call(rbind, lapply(mt$module, function(m) {
-##   t_ <- names(mod)[mod == m]
-##   k  <- kME[t_, paste0("kME", m)]
-##   o  <- order(abs(k), decreasing = TRUE)
-##   data.frame(module = m, region = t_[o], kME = round(k[o], 3),
-##              diff_pct = round(100 * (rowMeans(beta_sel[t_[o], hi, drop = FALSE]) -
-##                                      rowMeans(beta_sel[t_[o], !hi, drop = FALSE])), 2))
-## }))
-## write.csv(hubs, file.path(out_dir, "module_regions_kME.csv"), row.names = FALSE)
-## 
-## pdf(file.path(out_dir, "wgcna_diagnostics.pdf"), width = 8, height = 6)
-## plot(sft$fitIndices$Power, -sign(sft$fitIndices$slope) * sft$fitIndices$SFT.R.sq,
-##      xlab = "Power", ylab = "Scale-free fit R^2", type = "b"); abline(h = 0.8, lty = 2)
-## for (b in seq_along(net$dendrograms))
-##   WGCNA::plotDendroAndColors(net$dendrograms[[b]], mod[net$blockGenes[[b]]],
-##                              "Module", dendroLabels = FALSE, addGuide = TRUE,
-##                              main = paste("Region clustering, block", b))
-## par(mar = c(7, 9, 3, 1))
-## WGCNA::labeledHeatmap(r, xLabels = colnames(traits), yLabels = rownames(r),
-##                       ySymbols = rownames(r), colors = WGCNA::blueWhiteRed(50),
-##                       textMatrix = signif(r, 2), setStdMargins = FALSE,
-##                       cex.text = 0.5, zlim = c(-1, 1), main = "Module-trait r")
-## dev.off()
-## 
-## d <- data.frame(ME = ME[, paste0("ME", best)], PCB = traits$PCB_log,
-##                 grp = pd$PCB, Age = pd$AgeGroup)
-## ggsave(file.path(out_dir, "best_module.pdf"),
-##        ggplot(d, aes(PCB, ME)) +
-##          geom_point(aes(shape = Age, colour = grp), size = 3) +
-##          geom_smooth(method = "lm", se = TRUE, colour = "grey40", linetype = 2) +
-##          scale_colour_grey(start = 0.1, end = 0.6) +
-##          labs(x = expression(log[10]~"PCB concentration"),
-##               y = paste0("Eigengene, module ", best), colour = "PCB class",
-##               title = paste0("Module ", best, ": r = ", mt$r_PCBlog[1],
-##                              ", permutation p = ", mt$p_perm[1]),
-##               subtitle = paste0("FWER across ", ncol(ME), " modules: p = ",
-##                                 mt$p_fwer[1], "; r with global methylation = ",
-##                                 mt$r_global[1])) +
-##          theme_minimal(base_size = 11),
-##        width = 6, height = 4.5)
-## 
-## saveRDS(list(MEs = MEs, modules = mod, regions = reg_sel, traits = traits,
-##              power = power, mt = mt),
-##         file.path(cache_dir, "wgcna.rds"))
-## writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo.txt"))
-## message("\nDone. ", out_dir)
+enr <- rbind(mod_enrich(feat$DMR, "DMR"), mod_enrich(feat$DML, "DML"))
+if (!is.null(enr)) write.csv(enr, file.path(out_dir, "module_DMR_enrichment.csv"),
+                             row.names = FALSE)
+
+## Which module does each DMR land in? Useful follow-up table.
+ov_d <- GenomicRanges::findOverlaps(feat$DMR, reg_sel)
+dmr_mod <- data.frame(
+    dmr_rank = dmr$rank[S4Vectors::queryHits(ov_d)],
+    chrom    = dmr$chrom[S4Vectors::queryHits(ov_d)],
+    start    = dmr$start[S4Vectors::queryHits(ov_d)],
+    diff_pct = round(dmr$diff_pct[S4Vectors::queryHits(ov_d)], 2),
+    module   = mod[S4Vectors::subjectHits(ov_d)])
+write.csv(dmr_mod, file.path(out_dir, "DMR_module_assignment.csv"), row.names = FALSE)
+message("\nDMRs falling in a network region: ", nrow(dmr_mod), " of ", nrow(dmr))
+print(sort(table(dmr_mod$module), decreasing = TRUE))
+
+## -----------------------------------------------------------------------------
+## 7. HUB REGIONS AND PLOTS
+## -----------------------------------------------------------------------------
+## kME ranks regions by centrality: a handful of hubs usually reproduces the
+## eigengene, and those are what you would design probes against.
+
+kME <- WGCNA::signedKME(datExpr, MEs, corFnc = "bicor",
+                        corOptions = "maxPOutliers = 0.1")
+hi <- traits$PCB_high == 1
+hubs <- do.call(rbind, lapply(mt$module, function(m) {
+                           t_ <- names(mod)[mod == m]
+                           k  <- kME[t_, paste0("kME", m)]
+                           o  <- order(abs(k), decreasing = TRUE)
+                           data.frame(module = m, region = t_[o], kME = round(k[o], 3),
+                                      diff_pct = round(100 * (rowMeans(beta_sel[t_[o], hi, drop = FALSE]) -
+                                                              rowMeans(beta_sel[t_[o], !hi, drop = FALSE])), 2))
+                       }))
+write.csv(hubs, file.path(out_dir, "module_regions_kME.csv"), row.names = FALSE)
+
+pdf(file.path(out_dir, "wgcna_diagnostics.pdf"), width = 8, height = 6)
+plot(sft$fitIndices$Power, -sign(sft$fitIndices$slope) * sft$fitIndices$SFT.R.sq,
+     xlab = "Power", ylab = "Scale-free fit R^2", type = "b"); abline(h = 0.8, lty = 2)
+for (b in seq_along(net$dendrograms))
+    WGCNA::plotDendroAndColors(net$dendrograms[[b]], mod[net$blockGenes[[b]]],
+                               "Module", dendroLabels = FALSE, addGuide = TRUE,
+                               main = paste("Region clustering, block", b))
+par(mar = c(7, 9, 3, 1))
+WGCNA::labeledHeatmap(r, xLabels = colnames(traits), yLabels = rownames(r),
+                      ySymbols = rownames(r), colors = WGCNA::blueWhiteRed(50),
+                      textMatrix = signif(r, 2), setStdMargins = FALSE,
+                      cex.text = 0.5, zlim = c(-1, 1), main = "Module-trait r")
+dev.off()
+
+d <- data.frame(ME = ME[, paste0("ME", best)], PCB = traits$PCB_log,
+                grp = pd$PCB, Age = pd$AgeGroup)
+ggsave(file.path(out_dir, "best_module.pdf"),
+       ggplot(d, aes(PCB, ME)) +
+       geom_point(aes(shape = Age, colour = grp), size = 3) +
+       geom_smooth(method = "lm", se = TRUE, colour = "grey40", linetype = 2) +
+       scale_colour_grey(start = 0.1, end = 0.6) +
+       labs(x = expression(log[10]~"PCB concentration"),
+            y = paste0("Eigengene, module ", best), colour = "PCB class",
+            title = paste0("Module ", best, ": r = ", mt$r_PCBlog[1],
+                           ", permutation p = ", mt$p_perm[1]),
+            subtitle = paste0("FWER across ", ncol(ME), " modules: p = ",
+                              mt$p_fwer[1], "; r with global methylation = ",
+                              mt$r_global[1])) +
+       theme_minimal(base_size = 11),
+       width = 6, height = 4.5)
+
+saveRDS(list(MEs = MEs, modules = mod, regions = reg_sel, traits = traits,
+             power = power, mt = mt),
+        file.path(cache_dir, "wgcna.rds"))
+writeLines(capture.output(sessionInfo()), file.path(out_dir, "sessionInfo.txt"))
+message("\nDone. ", out_dir)
