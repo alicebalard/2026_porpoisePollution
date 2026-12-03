@@ -175,11 +175,24 @@ message("Selected: ", length(sel),
 
 ## Selected: 100009 | median coverage selected 6687 vs all 6687  (close = matching worked)
 
-datExpr <- t(mval[sel, , drop = FALSE]) # 22 animals x 25,000 regions -- WGCNA wants samples in ROWS
+## Force-include every region containing a DMR or FDR-passing CpG,
+## regardless of variance. A real effect with low between-animal spread would
+## otherwise be filtered out, and section 6 is only valid if the
+## DMR-containing regions are actually in the network.
+dmr <- data.table::fread(dmr_file); dml <- data.table::fread(dml_file)
+feat <- list(DMR = GRanges(dmr$chr, IRanges(dmr$start, dmr$end)),
+             DML = GRanges(dml$chr, IRanges(dml$pos, dml$pos)))
+known <- which(GenomicRanges::countOverlaps(regions, c(feat$DMR, feat$DML)) > 0)
+message("Forcing in ", length(setdiff(known, sel)), " DMR/DML regions")
+sel <- sort(union(sel, known))
+
+datExpr <- t(mval[sel, , drop = FALSE]) # WGCNA wants samples in ROWS
 colnames(datExpr) <- paste0(seqnames(regions)[sel], ":",
                             start(regions)[sel], "-", end(regions)[sel])
 reg_sel  <- regions[sel]
 beta_sel <- beta[sel, , drop = FALSE]
+
+rownames(beta_sel) <- colnames(datExpr)
 
 ## -- Sample QC (comethyl getDendro equivalent) ------------------------------
 pdf(file.path(out_dir, "sample_dendrogram.pdf"), width = 7, height = 5)
@@ -190,7 +203,7 @@ dev.off()
 ## -- Threshold sensitivity (comethyl getRegionTotals equivalent) ------------
 ## Report how the region count moves with the filters, so the thresholds in
 ## the methods are shown to be a choice rather than asserted.
-sens <- expand.grid(covMin = c(5, 10, 20), sdMin = c(0.02, 0.05, 0.10))
+sens <- expand.grid(covMin = c(50, 100, 200, 400), sdMin = c(0.02, 0.05, 0.10))
 sens$n_regions <- apply(sens, 1, function(x)
   sum(matrixStats::rowMins(Csum) >= x[1] &
       matrixStats::rowSds(beta)  >= x[2]))
@@ -248,7 +261,12 @@ round(data.frame(global = glob_meth, depth = mean_depth)[c("S24", "S18"), ], 3)
 ## 4. NETWORK
 ## -----------------------------------------------------------------------------
 
-sft <- WGCNA::pickSoftThreshold(datExpr, powerVector = c(1:10, seq(12, 30, 2)),
+## Power selection on a random 20,000-region subset. The scale-free
+## topology estimate is stable at that size and this turns hours into minutes.
+set.seed(1234)
+sft_sub <- sample(ncol(datExpr), min(20000, ncol(datExpr)))
+sft <- WGCNA::pickSoftThreshold(datExpr[, sft_sub],
+                                powerVector = c(1:10, seq(12, 30, 2)),
                                 networkType = network_type, verbose = 0)
 power <- sft$powerEstimate
 
@@ -362,12 +380,6 @@ mod_enrich <- function(gr, label) {
 ## combining it with section 5 -- a module both enriched for DMRs and
 ## correlated with PCB draws both facts from the same contrast. Report the two
 ## separately and say so.
-
-dmr <- data.table::fread(dmr_file)
-dml <- data.table::fread(dml_file)
-feat <- list(
-    DMR = GRanges(dmr$chr, IRanges(dmr$start, dmr$end)),
-    DML = GRanges(dml$chr, IRanges(dml$pos, dml$pos)))
 
 enr <- rbind(mod_enrich(feat$DMR, "DMR"), mod_enrich(feat$DML, "DML"))
 if (!is.null(enr)) write.csv(enr, file.path(out_dir, "module_DMR_enrichment.csv"),
