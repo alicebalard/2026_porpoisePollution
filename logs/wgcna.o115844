@@ -1,0 +1,348 @@
+==========================================
+Job:      115844
+Host:     node-t00a-007.myriad.ucl.ac.uk
+Started:  Fri  4 Dec 16:22:58 GMT 2026
+Slots:    8
+Workdir:  /myriadfs/home/ucbt021/Scratch/2026_porpoisePollution
+==========================================
+Rscript: /shared/ucl/apps/R/R-4.2.0-OpenBLAS/bin/Rscript
+Threads: OMP=8 OPENBLAS=8
+--- R environment ---
+R:         R version 4.2.0 (2022-04-22) 
+libPaths:  /myriadfs/home/ucbt021/R/x86_64-pc-linux-gnu-library/4.2, /myriadfs/shared/ucl/apps/R/R-4.2.0-OpenBLAS/lib64/R/library 
+--- package and input check ---
+  WGCNA          1.74
+  bsseq          1.32.0
+  HDF5Array      1.24.2
+  GenomicRanges  1.48.0
+  data.table     1.18.6.1
+  readxl         1.4.0
+  matrixStats    1.5.0
+  ggplot2        4.0.4
+  here           1.0.2
+All inputs present.
+PCBConcentration: numeric, range  1.04 - 180.7 
+--- running R04_WGCNA.R ---
+Allowing parallel execution with up to 8 working processes.
+      AgeGroup
+PCB    adult juvenile
+  high    10        2
+  low      6        4
+ covMin sdMin n_regions
+     15  0.00   2115627
+     30  0.00   2059091
+     50  0.00   1879849
+    100  0.00   1153631
+    200  0.00    601518
+    400  0.00    221763
+     15  0.02   1786874
+     30  0.02   1731586
+     50  0.02   1559084
+    100  0.02    891700
+    200  0.02    407634
+    400  0.02    122145
+     15  0.05    802045
+     30  0.05    762407
+     50  0.05    648988
+    100  0.05    265146
+    200  0.05     70254
+    400  0.05     13898
+     15  0.10    137867
+     30  0.10    125339
+     50  0.10     96997
+    100  0.10     24856
+    200  0.10      5405
+    400  0.10       975
+null device 
+          1 
+    PCB_log PCB_high juvenile global depth
+PC1   -0.02     0.18    -0.40  -0.61  0.21
+PC2   -0.48    -0.44     0.65   0.68  0.38
+PC3   -0.11    -0.25    -0.04  -0.07 -0.54
+PC4    0.49     0.48    -0.02  -0.12  0.32
+PC5   -0.23    -0.11     0.00   0.14  0.14
+   Power SFT.R.sq slope truncated.R.sq mean.k. median.k. max.k.
+1      1    0.166 -1.36          0.545 2030.00  1.89e+03 3560.0
+2      2    0.773 -2.15          0.708  639.00  5.21e+02 1850.0
+3      3    0.830 -1.89          0.819  265.00  1.78e+02 1260.0
+4      4    0.813 -1.62          0.774  133.00  6.95e+01  974.0
+5      5    0.812 -1.51          0.759   78.00  3.01e+01  801.0
+6      6    0.799 -1.43          0.758   50.70  1.41e+01  679.0
+7      7    0.804 -1.36          0.789   35.60  7.01e+00  587.0
+8      8    0.805 -1.31          0.821   26.40  3.68e+00  513.0
+9      9    0.803 -1.26          0.845   20.30  2.02e+00  452.0
+10    10    0.783 -1.24          0.852   16.10  1.16e+00  401.0
+11    12    0.782 -1.23          0.889   10.60  4.16e-01  319.0
+12    14    0.782 -1.23          0.916    7.37  1.66e-01  258.0
+13    16    0.775 -1.25          0.931    5.29  7.21e-02  211.0
+14    18    0.792 -1.26          0.953    3.89  3.29e-02  174.0
+15    20    0.804 -1.29          0.962    2.91  1.58e-02  144.0
+16    22    0.812 -1.31          0.970    2.21  7.77e-03  121.0
+17    24    0.809 -1.34          0.966    1.70  3.96e-03  101.0
+18    26    0.818 -1.35          0.973    1.33  2.06e-03   85.6
+19    28    0.818 -1.38          0.967    1.04  1.09e-03   72.7
+20    30    0.830 -1.39          0.972    0.83  5.84e-04   62.0
+ Calculating module eigengenes block-wise from all genes
+mod
+         grey     turquoise          blue         brown        yellow 
+        71859         10254          9268          3522           895 
+        green           red         black          pink       magenta 
+          532           457           292           250           208 
+       purple   greenyellow           tan        salmon          cyan 
+          197           193           190           177           174 
+ midnightblue     lightcyan        grey60    lightgreen   lightyellow 
+          166           158           151           148           146 
+    royalblue       darkred     darkgreen darkturquoise      darkgrey 
+          146           145           141           138           129 
+       orange    darkorange 
+          120            85 
+        module n_region r_PCBlog p_perm p_fwer r_PCBbin  p_bin r_spear p_spear
+   greenyellow      193   -0.491 0.0207 0.3557   -0.481 0.0205  -0.448  0.0373
+     turquoise    10254   -0.375 0.0644 0.8384   -0.452 0.0328  -0.391  0.0294
+   lightyellow      146   -0.373 0.0770 0.8430   -0.376 0.0866  -0.313  0.1579
+        salmon      177   -0.368 0.0908 0.8604   -0.509 0.0160  -0.413  0.0604
+        orange      120   -0.327 0.1258 0.9527   -0.319 0.1709  -0.339  0.0965
+     royalblue      146   -0.316 0.1443 0.9655   -0.318 0.1441  -0.378  0.0864
+         black      292   -0.314 0.1490 0.9675   -0.353 0.1028  -0.190  0.3945
+          pink      250   -0.289 0.1840 0.9866   -0.346 0.1224  -0.199  0.3630
+        yellow      895   -0.284 0.2020 0.9883   -0.167 0.4578  -0.207  0.3569
+    darkorange       85   -0.281 0.2135 0.9895   -0.099 0.6584  -0.237  0.2948
+         green      532    0.252 0.2672 0.9977    0.069 0.7954  -0.156  0.4850
+       magenta      208   -0.244 0.2823 0.9983   -0.402 0.0723  -0.298  0.1712
+     lightcyan      158   -0.230 0.2950 0.9994   -0.156 0.4809  -0.115  0.6111
+     darkgreen      141   -0.229 0.2993 0.9994   -0.156 0.4815  -0.123  0.5868
+           tan      190   -0.223 0.3097 0.9999   -0.356 0.1055  -0.280  0.2121
+      darkgrey      129   -0.203 0.3420 1.0000   -0.279 0.2201  -0.206  0.3459
+        grey60      151    0.201 0.3702 1.0000    0.105 0.6337   0.083  0.7107
+    lightgreen      148    0.115 0.6055 1.0000    0.210 0.3419   0.164  0.4524
+           red      457   -0.112 0.6190 1.0000   -0.136 0.5363  -0.055  0.8086
+        purple      197   -0.108 0.6286 1.0000    0.068 0.7635  -0.094  0.6737
+  midnightblue      166    0.106 0.6295 1.0000    0.067 0.7882   0.027  0.9042
+          cyan      174   -0.075 0.7479 1.0000   -0.214 0.3360  -0.117  0.6125
+         brown     3522   -0.057 0.8034 1.0000    0.108 0.6514   0.120  0.5943
+          blue     9268    0.058 0.8116 1.0000   -0.142 0.5722  -0.287  0.1819
+ darkturquoise      138   -0.030 0.8953 1.0000    0.005 0.9825   0.027  0.9018
+       darkred      145   -0.011 0.9567 1.0000    0.065 0.7741  -0.103  0.6279
+        module r_global r_depth  r_age r_PCB_adjGlobal r_loo_weakest
+   greenyellow    0.042  -0.053 -0.021          -0.532        -0.378
+     turquoise    0.923   0.214  0.755           0.154        -0.323
+   lightyellow    0.237   0.167  0.149          -0.306        -0.266
+        salmon    0.263  -0.442  0.012          -0.288        -0.318
+        orange    0.401   0.175  0.491          -0.174        -0.267
+     royalblue    0.645   0.103  0.194          -0.026        -0.224
+         black    0.061  -0.104  0.115          -0.323        -0.164
+          pink    0.224  -0.013  0.411          -0.215        -0.220
+        yellow   -0.106   0.106 -0.101          -0.378        -0.018
+    darkorange   -0.185   0.242 -0.021          -0.422        -0.037
+         green    0.274  -0.328  0.101           0.445         0.225
+       magenta    0.584  -0.378  0.322           0.037        -0.154
+     lightcyan    0.005  -0.229  0.033          -0.256        -0.017
+     darkgreen   -0.038   0.219  0.130          -0.278        -0.003
+           tan    0.228  -0.502  0.098          -0.136        -0.154
+      darkgrey    0.669  -0.139  0.330           0.162        -0.112
+        grey60    0.074  -0.089  0.088           0.266         0.019
+    lightgreen   -0.201   0.040 -0.264           0.026         0.060
+           red    0.021  -0.038  0.135          -0.115         0.031
+        purple   -0.044   0.313  0.088          -0.145        -0.025
+  midnightblue    0.350   0.190  0.559           0.323         0.009
+          cyan   -0.041  -0.578 -0.009          -0.106         0.004
+         brown   -0.440   0.177 -0.219          -0.328        -0.018
+          blue    0.520  -0.268  0.315           0.394         0.023
+ darkturquoise    0.196  -0.004  0.148           0.070        -0.007
+       darkred    0.623   0.319  0.466           0.401        -0.002
+ r_loo_strongest loo_driver
+          -0.644        S24
+          -0.537        S21
+          -0.487        S24
+          -0.579        S26
+          -0.422        S20
+          -0.441        S20
+          -0.400        S24
+          -0.377        S12
+          -0.410        S24
+          -0.377        S24
+           0.354         S1
+          -0.548        S21
+          -0.315        S24
+          -0.340        S24
+          -0.430        S21
+          -0.366        S20
+           0.276        S24
+           0.311        S12
+          -0.205        S24
+          -0.187        S26
+           0.223         S1
+          -0.330        S26
+           0.359         S1
+          -0.504         S1
+          -0.100        S15
+          -0.089        S23
+ feature        module n_region n_with  pct pct_bg OR_adj        p      FDR
+     DMR     turquoise    10254     76 0.74   0.23   4.19 3.14e-24 8.16e-23
+     DMR       magenta      208      3 1.44   0.23   6.55 1.33e-03 1.73e-02
+     DMR          blue     9268     10 0.11   0.23   0.39 3.81e-03 3.30e-02
+     DMR         black      292      3 1.03   0.23   4.68 8.23e-03 5.35e-02
+     DMR         brown     3522      1 0.03   0.23   0.11 3.07e-02 1.34e-01
+     DMR   greenyellow      193      2 1.04   0.23   4.67 3.09e-02 1.34e-01
+     DMR    darkorange       85      1 1.18   0.23   5.17 1.03e-01 3.84e-01
+     DMR    lightgreen      148      1 0.68   0.23   3.02 2.72e-01 7.89e-01
+     DMR   lightyellow      146      1 0.68   0.23   3.01 2.73e-01 7.89e-01
+     DMR        salmon      177      1 0.56   0.23   2.52 3.59e-01 9.33e-01
+     DMR        yellow      895      1 0.11   0.23   0.48 4.64e-01 9.72e-01
+     DMR         green      532      1 0.19   0.23   0.77 7.92e-01 9.72e-01
+     DMR       darkred      145      0 0.00   0.23   0.00 9.58e-01 9.72e-01
+     DMR     darkgreen      141      0 0.00   0.23   0.00 9.58e-01 9.72e-01
+     DMR darkturquoise      138      0 0.00   0.23   0.00 9.59e-01 9.72e-01
+     DMR      darkgrey      129      0 0.00   0.23   0.00 9.60e-01 9.72e-01
+     DMR        orange      120      0 0.00   0.23   0.00 9.62e-01 9.72e-01
+     DMR          pink      250      0 0.00   0.23   0.00 9.63e-01 9.72e-01
+     DMR           red      457      0 0.00   0.23   0.00 9.67e-01 9.72e-01
+     DMR        purple      197      0 0.00   0.23   0.00 9.67e-01 9.72e-01
+     DMR           tan      190      0 0.00   0.23   0.00 9.68e-01 9.72e-01
+     DMR          cyan      174      0 0.00   0.23   0.00 9.69e-01 9.72e-01
+     DMR  midnightblue      166      0 0.00   0.23   0.00 9.70e-01 9.72e-01
+     DMR     lightcyan      158      0 0.00   0.23   0.00 9.71e-01 9.72e-01
+     DMR        grey60      151      0 0.00   0.23   0.00 9.71e-01 9.72e-01
+     DMR     royalblue      146      0 0.00   0.23   0.00 9.72e-01 9.72e-01
+ feature        module n_region n_with  pct pct_bg OR_adj     p   FDR
+     DML     turquoise    10254      1 0.01   0.01   1.67 0.643 0.995
+     DML          blue     9268      0 0.00   0.01   0.00 0.991 0.995
+     DML         brown     3522      0 0.00   0.01   0.00 0.992 0.995
+     DML         black      292      0 0.00   0.01   0.00 0.992 0.995
+     DML          pink      250      0 0.00   0.01   0.00 0.992 0.995
+     DML         green      532      0 0.00   0.01   0.00 0.992 0.995
+     DML       magenta      208      0 0.00   0.01   0.00 0.993 0.995
+     DML           red      457      0 0.00   0.01   0.00 0.993 0.995
+     DML        purple      197      0 0.00   0.01   0.00 0.993 0.995
+     DML           tan      190      0 0.00   0.01   0.00 0.993 0.995
+     DML   greenyellow      193      0 0.00   0.01   0.00 0.993 0.995
+     DML    darkorange       85      0 0.00   0.01   0.00 0.993 0.995
+     DML        salmon      177      0 0.00   0.01   0.00 0.993 0.995
+     DML          cyan      174      0 0.00   0.01   0.00 0.994 0.995
+     DML        yellow      895      0 0.00   0.01   0.00 0.994 0.995
+     DML  midnightblue      166      0 0.00   0.01   0.00 0.994 0.995
+     DML     lightcyan      158      0 0.00   0.01   0.00 0.994 0.995
+     DML        grey60      151      0 0.00   0.01   0.00 0.994 0.995
+     DML     royalblue      146      0 0.00   0.01   0.00 0.994 0.995
+     DML    lightgreen      148      0 0.00   0.01   0.00 0.994 0.995
+     DML   lightyellow      146      0 0.00   0.01   0.00 0.994 0.995
+     DML       darkred      145      0 0.00   0.01   0.00 0.994 0.995
+     DML     darkgreen      141      0 0.00   0.01   0.00 0.994 0.995
+     DML darkturquoise      138      0 0.00   0.01   0.00 0.994 0.995
+     DML      darkgrey      129      0 0.00   0.01   0.00 0.994 0.995
+     DML        orange      120      0 0.00   0.01   0.00 0.995 0.995
+       grey   turquoise        blue       black       green     magenta 
+        130          74          10           3           3           3 
+greenyellow       brown  darkorange  lightgreen lightyellow      salmon 
+          2           1           1           1           1           1 
+     yellow 
+          1 
+      module n_DMR pct_hypo median_diff_pct
+        grey   130       60            -5.9
+   turquoise    74      100           -12.1
+        blue    10      100           -15.9
+       black     3      100            -7.8
+       green     3      100           -20.1
+     magenta     3      100           -14.1
+ greenyellow     2      100            -9.3
+       brown     1      100           -14.7
+  darkorange     1      100           -12.2
+  lightgreen     1        0             8.5
+ lightyellow     1      100            -8.6
+      salmon     1      100           -15.3
+      yellow     1      100           -11.0
+      module chrom    start      end width_kb n_hub_regions assigned_gene
+ greenyellow     9 68393952 68429693     35.7            10        IMMP2L
+ assignment
+  gene_body
+ chrom     start       end   kME diff_pct assigned_gene        assignment
+     9  68417218  68417439 0.943    -7.67        IMMP2L         gene_body
+     9  68425512  68425876 0.916    -2.42        IMMP2L         gene_body
+     9  68410443  68410696 0.903   -11.52        IMMP2L         gene_body
+     9  68412277  68412541 0.873    -3.08        IMMP2L         gene_body
+     9  68405409  68406088 0.865    -2.70        IMMP2L         gene_body
+     9  68417868  68418042 0.844    -1.49        IMMP2L         gene_body
+     9  68406395  68407182 0.841    -4.25        IMMP2L         gene_body
+     9  68428155  68428403 0.837    -3.02        IMMP2L         gene_body
+     9  68393952  68394237 0.833    -4.77        IMMP2L         gene_body
+     9  68429519  68429693 0.808    -1.63        IMMP2L         gene_body
+    12  25317586  25318474 0.806    -2.93          <NA> distal_intergenic
+     1  43813407  43813640 0.767    -0.32          TUT4         gene_body
+     7 115325256 115325630 0.747    -7.23          <NA> distal_intergenic
+    11  62146429  62146916 0.743    -0.34        LETMD1          promoter
+     3  77471958  77472339 0.740    -0.59         SKIC3         gene_body
+    16  56116761  56117620 0.737    -0.92        KCNMA1         gene_body
+    13  48288613  48289662 0.735    -1.24          SS18         gene_body
+    13  19273199  19273567 0.734    -0.84          TCF4         gene_body
+     2 172042425 172042927 0.719    -1.70          PTER         gene_body
+     2 163923262 163923865 0.704    -0.17          <NA> distal_intergenic
+     6  22002786  22002884 0.703    -5.01          <NA> distal_intergenic
+     2  85510939  85511469 0.702    -0.82        ZNF106         gene_body
+     6 102209271 102211304 0.696    -1.64           GSN            nearby
+    10  31451008  31451220 0.691    -2.37         SLMAP         gene_body
+    17  25377821  25377971 0.682    -0.93          <NA> distal_intergenic
+ dist_to_gene
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+            0
+        14401
+            0
+        15979
+            0
+            0
+            0
+            0
+            0
+            0
+        60765
+       369186
+            0
+         6935
+            0
+       159836
+         module   n n_sig_unadj n_sig_adj median_pct_retained
+          black   3           3         3                 113
+           blue   9           7         7                  79
+          brown   1           1         1                  98
+     darkorange   1           1         1                 101
+          green   2           2         2                 105
+    greenyellow   2           2         2                 111
+           grey 128         121       109                  98
+     lightgreen   1           1         1                 124
+    lightyellow   1           1         1                 104
+        magenta   3           3         3                  82
+ not_in_network 144         141       135                  92
+         salmon   1           1         1                  69
+      turquoise  72          68        60                  80
+         yellow   1           1         0                  80
+null device 
+          1 
+==========================================
+Finished: Fri  4 Dec 16:47:59 GMT 2026
+Outputs:
+total 4.2M
+-rw-r--r-- 1 ucbt021 ucbts0 6.1K Dec  4 16:46 best_module_leaveOneOut.pdf
+-rw-r--r-- 1 ucbt021 ucbts0 8.0K Dec  4 16:47 best_module.pdf
+-rw-r--r-- 1 ucbt021 ucbts0  327 Dec  4 16:46 DMR_direction_by_module.csv
+-rw-r--r-- 1 ucbt021 ucbts0  30K Dec  4 16:47 DMR_global_adjustment.csv
+-rw-r--r-- 1 ucbt021 ucbts0  27K Dec  4 16:47 DMR_global_adjustment.pdf
+-rw-r--r-- 1 ucbt021 ucbts0 7.5K Dec  4 16:46 DMR_module_assignment.csv
+drwxr-xr-x 2 ucbt021 ucbts0 4.0K Dec  4 16:31 figures
+-rw-r--r-- 1 ucbt021 ucbts0  288 Dec  4 16:46 hub_blocks_annotated.csv
+-rw-r--r-- 1 ucbt021 ucbts0 3.6K Dec  4 16:46 module_DMR_enrichment.csv
+-rw-r--r-- 1 ucbt021 ucbts0 4.1M Dec  4 16:46 module_regions_kME.csv
+-rw-r--r-- 1 ucbt021 ucbts0 2.9K Dec  4 16:46 module_trait.csv
+-rw-r--r-- 1 ucbt021 ucbts0  12K Dec  4 16:46 module_trait_leaveOneOut.csv
+-rw-r--r-- 1 ucbt021 ucbts0 5.0K Dec  4 16:24 sample_dendrogram.pdf
+-rw-r--r-- 1 ucbt021 ucbts0 4.0K Dec  4 16:47 sessionInfo.txt
+-rw-r--r-- 1 ucbt021 ucbts0  375 Dec  4 16:24 threshold_sensitivity.csv
+-rw-r--r-- 1 ucbt021 ucbts0 4.0K Dec  4 16:46 top_hubs_greenyellow.csv
+-rw-r--r-- 1 ucbt021 ucbts0 1.9M Dec  4 16:47 wgcna_diagnostics.pdf
+==========================================

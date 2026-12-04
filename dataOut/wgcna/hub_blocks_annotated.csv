@@ -1,0 +1,2 @@
+"module","n_hub_regions","width_kb","chrom","start","end","assigned_gene","assignment","nearest_gene","dist_to_gene","geneDescription","genes_in_block"
+"greenyellow",10,35.7,"9",68393952,68429693,"IMMP2L","gene_body","IMMP2L",0,"inner mitochondrial membrane peptidase subunit 2","IMMP2L"

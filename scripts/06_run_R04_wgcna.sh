@@ -17,7 +17,7 @@
 
 #$ -N wgcna
 #$ -S /bin/bash
-#$ -l h_rt=10:00:00
+#$ -l h_rt=1:00:00
 #$ -l mem=8G
 #$ -pe smp 8
 #$ -l tmpfs=20G
