@@ -499,3 +499,105 @@ message("\nDone. Figures in ", fig_dir)
 message("  Figure_WGCNA.pdf              main four-panel figure")
 message("  panel_A.pdf ... panel_D.pdf   individual panels for recomposition")
 message("  FigureS_WGCNA_supplementary.pdf")
+
+## -----------------------------------------------------------------------------
+## 14. RAW CpG METHYLATION ACROSS THE TOP HUB LOCUS
+## -----------------------------------------------------------------------------
+## Everything above is modelled: eigengenes, pooled region methylation,
+## M-values. This plots the raw per-CpG beta values in the hub block so the
+## effect can be seen without any transformation standing in the way. If the
+## block is real, the high-PCB animals' traces sit below the low-PCB ones
+## across the whole window, not at one or two CpGs.
+##
+## NB loads bs_filt (~1-2 GB). Run under qrsh, not on the login node.
+
+suppressPackageStartupMessages({library(bsseq); library(HDF5Array)})
+
+target_gene <- "IMMP2L"     # gene whose hub block to draw
+locus_pad   <- 5000         # bp of flanking sequence either side
+hub_top_n   <- 25L          # defined in R04_WGCNA.R; repeated so this block
+                            # is self-contained. Restricting to the top 25 by
+                            # kME is what excludes the rank-111 IMMP2L region
+                            # 190 kb away, which is not part of the block.
+
+## Window from the module's own hub regions, so the coordinates come from the
+## analysis rather than being typed in by hand. The accession is recovered from
+## the region ID, because `hubs$chrom` holds the readable name and bs_filt is
+## keyed on RefSeq accessions.
+hb  <- hubs[hubs$module == best & !is.na(hubs$assigned_gene) &
+            hubs$assigned_gene == target_gene & hubs$rank_in_module <= hub_top_n, ]
+stopifnot(nrow(hb) > 0)
+acc <- sub(":.*", "", hb$region[1])
+x0  <- min(hb$start) - locus_pad
+x1  <- max(hb$end)   + locus_pad
+message("Raw CpGs in ", target_gene, " block: ", acc, ":", x0, "-", x1)
+
+## Every covered CpG in the window, not only those inside the hub regions --
+## the regions outside the clusters are the internal control.
+bs   <- HDF5Array::loadHDF5SummarizedExperiment(here("gitignore/cache/bs_filt"))
+cpg  <- bsseq::granges(bs)
+i    <- which(as.character(seqnames(cpg)) == acc &
+              start(cpg) >= x0 & start(cpg) <= x1)
+beta <- as.matrix(assay(bs, "M")[i, , drop = FALSE]) /
+        as.matrix(assay(bs, "Cov")[i, , drop = FALSE])
+## bs columns are in the same order as the rows of `traits` (R04 built pd by
+## matching on pData(bs)$sample), so this alignment is safe.
+colnames(beta) <- rownames(traits)
+message("  ", length(i), " CpGs x ", ncol(beta), " animals")
+
+dL <- data.frame(pos    = rep(start(cpg)[i], ncol(beta)),
+                 sample = rep(colnames(beta), each = length(i)),
+                 beta   = as.vector(beta))
+dL$PCB <- traits$PCB_log[match(dL$sample, rownames(traits))]
+dL$age <- factor(ifelse(traits$juvenile[match(dL$sample, rownames(traits))] == 1,
+                        "juvenile", "adult"), c("adult", "juvenile"))
+
+pLocus <- ggplot(dL, aes(pos / 1e6, 100 * beta)) +
+  ## Shaded bands = the hub regions themselves.
+  annotate("rect", xmin = hb$start / 1e6, xmax = hb$end / 1e6,
+           ymin = -Inf, ymax = Inf, fill = "grey70", alpha = 0.25) +
+  geom_point(aes(colour = PCB, shape = age), size = 1.1, alpha = 0.6) +
+  ## One trace per animal. Without these, 22 x n CpGs is an unreadable cloud;
+  ## with them the separation by PCB is immediate.
+  geom_smooth(aes(group = sample, colour = PCB), method = "loess",
+              formula = y ~ x, span = 0.3, se = FALSE, linewidth = 0.4) +
+  scale_colour_viridis_c(option = "plasma", direction = -1,
+                         name = expression(log[10]*" PCB")) +
+  scale_shape_manual(values = c(adult = 16, juvenile = 17), name = "age") +
+  labs(x = paste0("Position on chromosome ", hb$chrom[1], " (Mb)"),
+       y = "Methylation (%)",
+       title = paste0("Raw CpG methylation across the ", target_gene, " hub block"),
+       subtitle = paste0(length(i), " CpGs; shaded bands = the ", nrow(hb),
+                         " hub regions of module ", best)) +
+  theme_fig()
+
+ggsave(file.path(fig_dir, paste0("locus_rawCpG_", target_gene, ".pdf")),
+       pLocus, width = 9, height = 5)
+
+## -- Is the module just this locus? -------------------------------------------
+## The quantitative version of the same question: mean methylation across the
+## block per animal, against PCB, and against the module eigengene. If the
+## second correlation is near 1 the "module" should be reported as a locus.
+blk  <- colMeans(beta[start(cpg)[i] >= min(hb$start) &
+                      start(cpg)[i] <= max(hb$end), , drop = FALSE], na.rm = TRUE)
+ct   <- cor.test(blk, traits$PCB_log)
+message("\nBlock mean methylation vs log10 PCB:  r = ", round(ct$estimate, 3),
+        ", p = ", signif(ct$p.value, 3))
+message("Block mean vs ME", best, ":  r = ",
+        round(cor(blk, MEs[[paste0("ME", best)]]), 3),
+        "   (near 1 = the module is this locus)")
+
+ggsave(file.path(fig_dir, paste0("locus_mean_vs_PCB_", target_gene, ".pdf")),
+  ggplot(data.frame(blk = 100 * blk, PCB = traits$PCB_log, age = dL$age[match(
+           rownames(traits), dL$sample)]), aes(PCB, blk)) +
+    geom_smooth(method = "lm", formula = y ~ x, colour = col_mid,
+                fill = col_faint, linetype = 2, linewidth = 0.5) +
+    geom_point(aes(shape = age), size = 2.6, colour = col_hi) +
+    scale_shape_manual(values = c(adult = 16, juvenile = 17), name = "age") +
+    labs(x = expression(log[10]*" PCB concentration"),
+         y = paste0("Mean methylation across the ", target_gene, " block (%)"),
+         title = paste0(target_gene, " block methylation against PCB burden"),
+         subtitle = paste0("r = ", round(ct$estimate, 3), ", p = ",
+                           signif(ct$p.value, 3), ", n = 22")) +
+    theme_fig(),
+  width = 5.5, height = 4.5)
