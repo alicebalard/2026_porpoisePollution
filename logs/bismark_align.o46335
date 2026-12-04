@@ -1,0 +1,1046 @@
+Miniconda: To make conda operate correctly, please run: 
+            source $UCL_CONDA_PATH/etc/profile.d/conda.sh 
+Bowtie 2 seems to be working fine (tested command 'bowtie2 --version' [2.4.5])
+Output format is BAM (default)
+Alignments will be written out in BAM format. Samtools found here: '/home/ucbt021/Scratch/conda_envs/wgbs_test_oldbt2/bin/samtools'
+Reference genome folder provided is /myriadfs/home/ucbt021/Scratch/porpoise_data/reference/	(absolute path is '/myriadfs/home/ucbt021/Scratch/porpoise_data/reference/)'
+FastQ format assumed (by default)
+
+Input files to be analysed (in current folder '/myriadfs/home/ucbt021/Scratch/2026_porpoisePollution/logs'):
+/myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R1.fastq.gz
+/myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R2.fastq.gz
+Library is assumed to be strand-specific (directional), alignments to strands complementary to the original top or bottom strands will be ignored (i.e. not performed!)
+Output will be written into the directory: /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align/test_oldbt2/
+Setting parallelization to single-threaded (default)
+
+Summary of all aligner options:	-q --score-min L,0,-0.2 --ignore-quals --no-mixed --no-discordant --dovetail --maxins 500
+Current working directory is: /myriadfs/home/ucbt021/Scratch/2026_porpoisePollution/logs
+
+Now reading in and storing sequence information of the genome specified in: /myriadfs/home/ucbt021/Scratch/porpoise_data/reference/
+
+chr NC_089219.1 (187254698 bp)
+chr NC_089220.1 (177804542 bp)
+chr NC_089221.1 (173522312 bp)
+chr NC_089222.1 (146741836 bp)
+chr NC_089223.1 (139587845 bp)
+chr NC_089224.1 (115563531 bp)
+chr NC_089225.1 (115377316 bp)
+chr NC_089226.1 (110192646 bp)
+chr NC_089227.1 (106168296 bp)
+chr NC_089228.1 (105442846 bp)
+chr NC_089229.1 (102342668 bp)
+chr NC_089230.1 (90796454 bp)
+chr NC_089231.1 (90610627 bp)
+chr NC_089232.1 (90175403 bp)
+chr NC_089233.1 (87815141 bp)
+chr NC_089234.1 (84398381 bp)
+chr NC_089235.1 (81043393 bp)
+chr NC_089236.1 (80650552 bp)
+chr NC_089237.1 (60497951 bp)
+chr NC_089238.1 (59627287 bp)
+chr NC_089239.1 (36425219 bp)
+chr NC_089240.1 (130306819 bp)
+chr NW_027077355.1 (227000 bp)
+chr NW_027077356.1 (187103 bp)
+chr NW_027077357.1 (99041 bp)
+chr NW_027077358.1 (432575 bp)
+chr NW_027077359.1 (255785 bp)
+chr NW_027077360.1 (302000 bp)
+chr NW_027077361.1 (114615 bp)
+chr NW_027077362.1 (87466 bp)
+chr NW_027077363.1 (391070 bp)
+chr NW_027077364.1 (12743 bp)
+chr NW_027077365.1 (65000 bp)
+chr NW_027077366.1 (4000 bp)
+chr NW_027077367.1 (50000 bp)
+chr NW_027077368.1 (74023 bp)
+chr NW_027077369.1 (18000 bp)
+chr NW_027077370.1 (845837 bp)
+chr NW_027077371.1 (494234 bp)
+chr NW_027077372.1 (161267 bp)
+chr NW_027077373.1 (631476 bp)
+chr NW_027077374.1 (103663 bp)
+chr NW_027077375.1 (55533 bp)
+chr NW_027077376.1 (730000 bp)
+chr NW_027077377.1 (27308 bp)
+chr NW_027077378.1 (84000 bp)
+chr NW_027077379.1 (414958 bp)
+chr NW_027077380.1 (130000 bp)
+chr NW_027077381.1 (247000 bp)
+chr NW_027077382.1 (874311 bp)
+chr NW_027077383.1 (181000 bp)
+chr NW_027077384.1 (129000 bp)
+chr NW_027077385.1 (789248 bp)
+chr NW_027077386.1 (93970 bp)
+chr NW_027077387.1 (286197 bp)
+chr NW_027077388.1 (1000 bp)
+chr NW_027077389.1 (107803 bp)
+chr NW_027077390.1 (1552057 bp)
+chr NW_027077391.1 (155000 bp)
+chr NW_027077392.1 (39738 bp)
+chr NW_027077393.1 (98000 bp)
+chr NW_027077394.1 (755000 bp)
+chr NW_027077395.1 (45377 bp)
+chr NW_027077396.1 (934073 bp)
+chr NW_027077397.1 (71000 bp)
+chr NW_027077398.1 (37000 bp)
+chr NW_027077399.1 (336612 bp)
+chr NW_027077400.1 (1154361 bp)
+chr NW_027077401.1 (1000 bp)
+chr NW_027077402.1 (2657000 bp)
+chr NW_027077403.1 (555909 bp)
+chr NW_027077404.1 (213729 bp)
+chr NW_027077405.1 (58465 bp)
+chr NW_027077406.1 (12150 bp)
+chr NW_027077407.1 (75481 bp)
+chr NW_027077408.1 (52425 bp)
+chr NW_027077409.1 (316389 bp)
+chr NW_027077410.1 (26106 bp)
+chr NW_027077411.1 (103066 bp)
+chr NW_027077412.1 (178000 bp)
+chr NW_027077413.1 (1846000 bp)
+chr NW_027077414.1 (236937 bp)
+chr NW_027077415.1 (584000 bp)
+chr NW_027077416.1 (112000 bp)
+chr NW_027077417.1 (123298 bp)
+chr NW_027077418.1 (358000 bp)
+chr NW_027077419.1 (76823 bp)
+chr NW_027077420.1 (272000 bp)
+chr NW_027077421.1 (92000 bp)
+chr NW_027077422.1 (292609 bp)
+chr NW_027077423.1 (436000 bp)
+chr NW_027077424.1 (65000 bp)
+chr NW_027077425.1 (1368714 bp)
+chr NW_027077426.1 (135000 bp)
+chr NW_027077427.1 (65000 bp)
+chr NW_027077428.1 (704748 bp)
+chr NW_027077429.1 (144000 bp)
+chr NW_027077430.1 (337743 bp)
+chr NW_027077431.1 (30000 bp)
+chr NW_027077432.1 (1000 bp)
+chr NW_027077433.1 (1633404 bp)
+chr NW_027077434.1 (100377 bp)
+chr NW_027077435.1 (154569 bp)
+chr NW_027077436.1 (34000 bp)
+chr NW_027077437.1 (15000 bp)
+chr NW_027077438.1 (336000 bp)
+chr NW_027077439.1 (170000 bp)
+chr NW_027077440.1 (2531153 bp)
+chr NW_027077441.1 (179036 bp)
+chr NW_027077442.1 (47000 bp)
+chr NW_027077443.1 (24999 bp)
+chr NW_027077444.1 (150179 bp)
+chr NW_027077445.1 (1210000 bp)
+chr NW_027077446.1 (123000 bp)
+chr NW_027077447.1 (746405 bp)
+chr NW_027077448.1 (594378 bp)
+chr NW_027077449.1 (57399 bp)
+chr NW_027077450.1 (457991 bp)
+chr NW_027077451.1 (995000 bp)
+chr NW_027077452.1 (1598000 bp)
+chr NW_027077453.1 (66739 bp)
+chr NW_027077454.1 (130000 bp)
+chr NW_027077455.1 (91728 bp)
+chr NW_027077456.1 (198618 bp)
+chr NW_027077457.1 (271000 bp)
+chr NW_027077458.1 (383023 bp)
+chr NW_027077459.1 (66000 bp)
+chr NW_027077460.1 (136973 bp)
+chr NW_027077461.1 (804247 bp)
+chr NW_027077462.1 (654632 bp)
+chr NW_027077463.1 (438136 bp)
+chr NW_027077464.1 (64000 bp)
+chr NW_027077465.1 (142009 bp)
+chr NW_027077466.1 (240303 bp)
+chr NW_027077467.1 (752051 bp)
+chr NW_027077468.1 (175810 bp)
+chr NW_027077469.1 (294097 bp)
+chr NW_027077470.1 (204710 bp)
+chr NW_027077471.1 (54316 bp)
+chr NW_027077472.1 (112000 bp)
+chr NW_027077473.1 (571000 bp)
+chr NW_027077474.1 (58000 bp)
+chr NW_027077475.1 (965000 bp)
+chr NW_027077476.1 (307640 bp)
+chr NW_027077477.1 (368000 bp)
+chr NW_027077478.1 (21890 bp)
+chr NW_027077479.1 (1197000 bp)
+chr NW_027077480.1 (486796 bp)
+chr NW_027077481.1 (49000 bp)
+chr NW_027077482.1 (77000 bp)
+chr NW_027077483.1 (61474 bp)
+chr NW_027077484.1 (148759 bp)
+chr NW_027077485.1 (267921 bp)
+chr NW_027077486.1 (204000 bp)
+chr NW_027077487.1 (91000 bp)
+chr NW_027077488.1 (296562 bp)
+chr NW_027077489.1 (58000 bp)
+chr NW_027077490.1 (114000 bp)
+chr NW_027077491.1 (121000 bp)
+chr NW_027077492.1 (13935 bp)
+chr NW_027077493.1 (131001 bp)
+chr NW_027077494.1 (241468 bp)
+chr NW_027077495.1 (477000 bp)
+chr NW_027077496.1 (1894000 bp)
+chr NW_027077497.1 (1349000 bp)
+chr NW_027077498.1 (80000 bp)
+chr NW_027077499.1 (100089 bp)
+chr NW_027077500.1 (852818 bp)
+chr NW_027077501.1 (67000 bp)
+chr NW_027077502.1 (24632 bp)
+chr NW_027077503.1 (76000 bp)
+chr NW_027077504.1 (69000 bp)
+chr NW_027077505.1 (340863 bp)
+chr NW_027077506.1 (32369 bp)
+chr NW_027077507.1 (890121 bp)
+chr NW_027077508.1 (168307 bp)
+chr NW_027077509.1 (333593 bp)
+chr NW_027077510.1 (786414 bp)
+chr NW_027077511.1 (305045 bp)
+chr NW_027077512.1 (488650 bp)
+chr NW_027077513.1 (73016 bp)
+chr NW_027077514.1 (1575000 bp)
+chr NW_027077515.1 (49427 bp)
+chr NW_027077516.1 (117000 bp)
+chr NW_027077517.1 (163302 bp)
+chr NW_027077518.1 (642783 bp)
+chr NW_027077519.1 (41000 bp)
+chr NW_027077520.1 (305357 bp)
+chr NW_027077521.1 (104042 bp)
+chr NW_027077522.1 (55000 bp)
+chr NW_027077523.1 (196574 bp)
+chr NW_027077524.1 (603000 bp)
+chr NW_027077525.1 (137000 bp)
+chr NW_027077526.1 (46086 bp)
+chr NW_027077527.1 (252649 bp)
+chr NW_027077528.1 (384242 bp)
+chr NW_027077529.1 (227483 bp)
+chr NW_027077530.1 (87000 bp)
+chr NW_027077531.1 (126452 bp)
+chr NW_027077532.1 (39000 bp)
+chr NW_027077533.1 (826764 bp)
+chr NW_027077534.1 (168000 bp)
+chr NW_027077535.1 (12000 bp)
+chr NW_027077536.1 (108119 bp)
+chr NW_027077537.1 (155993 bp)
+chr NW_027077538.1 (275933 bp)
+chr NW_027077539.1 (1704629 bp)
+chr NW_027077540.1 (93000 bp)
+chr NW_027077541.1 (98000 bp)
+chr NW_027077542.1 (540387 bp)
+chr NW_027077543.1 (51370 bp)
+chr NW_027077544.1 (70000 bp)
+chr NW_027077545.1 (1000 bp)
+chr NW_027077546.1 (232880 bp)
+chr NW_027077547.1 (402000 bp)
+chr NW_027077548.1 (243281 bp)
+chr NW_027077549.1 (219541 bp)
+chr NW_027077550.1 (36000 bp)
+chr NW_027077551.1 (83000 bp)
+chr NW_027077552.1 (59000 bp)
+chr NW_027077553.1 (61339 bp)
+chr NW_027077554.1 (19000 bp)
+chr NW_027077555.1 (29003 bp)
+chr NW_027077556.1 (183000 bp)
+chr NW_027077557.1 (1000 bp)
+chr NW_027077558.1 (40000 bp)
+chr NW_027077559.1 (45000 bp)
+chr NW_027077560.1 (906471 bp)
+chr NW_027077561.1 (9534 bp)
+chr NW_027077562.1 (1271386 bp)
+chr NW_027077563.1 (64098 bp)
+chr NW_027077564.1 (3000 bp)
+chr NW_027077565.1 (96000 bp)
+chr NW_027077566.1 (1523102 bp)
+chr NW_027077567.1 (80000 bp)
+chr NW_027077568.1 (21816 bp)
+chr NW_027077569.1 (719145 bp)
+chr NW_027077570.1 (72035 bp)
+chr NW_027077571.1 (158948 bp)
+chr NW_027077572.1 (1061431 bp)
+chr NW_027077573.1 (380033 bp)
+chr NW_027077574.1 (31000 bp)
+chr NW_027077575.1 (28657 bp)
+chr NW_027077576.1 (250000 bp)
+chr NW_027077577.1 (137000 bp)
+chr NW_027077578.1 (183560 bp)
+chr NW_027077579.1 (84318 bp)
+chr NW_027077580.1 (23016 bp)
+chr NW_027077581.1 (107522 bp)
+chr NW_027077582.1 (1091000 bp)
+chr NW_027077583.1 (1306000 bp)
+chr NW_027077584.1 (259000 bp)
+chr NW_027077585.1 (88998 bp)
+chr NW_027077586.1 (240009 bp)
+chr NW_027077587.1 (118487 bp)
+chr NW_027077588.1 (177000 bp)
+chr NW_027077589.1 (17781 bp)
+chr NW_027077590.1 (100000 bp)
+chr NW_027077591.1 (505733 bp)
+chr NW_027077592.1 (950000 bp)
+chr NW_027077593.1 (186000 bp)
+chr NW_027077594.1 (105000 bp)
+chr NW_027077595.1 (50611 bp)
+chr NW_027077596.1 (1179000 bp)
+chr NW_027077597.1 (13000 bp)
+chr NW_027077598.1 (2865175 bp)
+chr NW_027077599.1 (53000 bp)
+chr NW_027077600.1 (559946 bp)
+chr NW_027077601.1 (48000 bp)
+chr NW_027077602.1 (148959 bp)
+chr NW_027077603.1 (335528 bp)
+chr NW_027077604.1 (806107 bp)
+chr NW_027077605.1 (4000 bp)
+chr NW_027077606.1 (226430 bp)
+chr NW_027077607.1 (69000 bp)
+chr NW_027077608.1 (394469 bp)
+chr NW_027077609.1 (161000 bp)
+chr NW_027077610.1 (30000 bp)
+chr NW_027077611.1 (479113 bp)
+chr NW_027077612.1 (62096 bp)
+chr NW_027077613.1 (134000 bp)
+chr NW_027077614.1 (999000 bp)
+chr NW_027077615.1 (90000 bp)
+chr NW_027077616.1 (265000 bp)
+chr NW_027077617.1 (119000 bp)
+chr NW_027077618.1 (1363950 bp)
+chr NW_027077619.1 (196662 bp)
+chr NW_027077620.1 (664919 bp)
+chr NW_027077621.1 (198000 bp)
+chr NW_027077622.1 (57000 bp)
+chr NW_027077623.1 (24000 bp)
+chr NW_027077624.1 (1227611 bp)
+chr NW_027077625.1 (115000 bp)
+chr NW_027077626.1 (87144 bp)
+chr NW_027077627.1 (2182459 bp)
+chr NW_027077628.1 (8000 bp)
+chr NW_027077629.1 (255022 bp)
+chr NW_027077630.1 (302182 bp)
+chr NW_027077631.1 (76583 bp)
+chr NW_027077632.1 (171636 bp)
+chr NW_027077633.1 (345708 bp)
+chr NW_027077634.1 (449624 bp)
+chr NW_027077635.1 (55000 bp)
+chr NW_027077636.1 (600539 bp)
+chr NW_027077637.1 (167000 bp)
+chr NW_027077638.1 (58649 bp)
+chr NW_027077639.1 (52000 bp)
+chr NW_027077640.1 (26780 bp)
+chr NW_027077641.1 (2032826 bp)
+chr NW_027077642.1 (547000 bp)
+chr NW_027077643.1 (215000 bp)
+chr NW_027077644.1 (272000 bp)
+chr NW_027077645.1 (92000 bp)
+chr NW_027077646.1 (66000 bp)
+chr NW_027077647.1 (76604 bp)
+chr NW_027077648.1 (145000 bp)
+chr NW_027077649.1 (446224 bp)
+chr NW_027077650.1 (353692 bp)
+chr NW_027077651.1 (125000 bp)
+chr NW_027077652.1 (135000 bp)
+chr NW_027077653.1 (1000 bp)
+chr NW_027077654.1 (109000 bp)
+chr NW_027077655.1 (564175 bp)
+chr NW_027077656.1 (54000 bp)
+chr NW_027077657.1 (323000 bp)
+chr NW_027077658.1 (290000 bp)
+chr NW_027077659.1 (110527 bp)
+chr NW_027077660.1 (35380 bp)
+chr NW_027077661.1 (413743 bp)
+chr NW_027077662.1 (343000 bp)
+chr NW_027077663.1 (32000 bp)
+chr NW_027077664.1 (114427 bp)
+chr NW_027077665.1 (75000 bp)
+chr NW_027077666.1 (1086956 bp)
+chr NW_027077667.1 (299990 bp)
+chr NW_027077668.1 (173271 bp)
+chr NW_027077669.1 (76000 bp)
+chr NW_027077670.1 (147000 bp)
+chr NW_027077671.1 (1272638 bp)
+chr NW_027077672.1 (55000 bp)
+chr NW_027077673.1 (43273 bp)
+chr NW_027077674.1 (189946 bp)
+chr NW_027077675.1 (618767 bp)
+chr NW_027077676.1 (42937 bp)
+chr NW_027077677.1 (120963 bp)
+chr NW_027077678.1 (2024000 bp)
+chr NW_027077679.1 (162000 bp)
+chr NW_027077680.1 (265231 bp)
+chr NW_027077681.1 (90301 bp)
+chr NW_027077682.1 (801862 bp)
+chr NW_027077683.1 (56371 bp)
+chr NW_027077684.1 (333000 bp)
+chr NW_027077685.1 (87891 bp)
+chr NW_027077686.1 (791000 bp)
+chr NW_027077687.1 (24000 bp)
+chr NW_027077688.1 (133063 bp)
+chr NW_027077689.1 (62944 bp)
+chr NW_027077690.1 (7000 bp)
+chr NW_027077691.1 (197378 bp)
+chr NW_027077692.1 (257000 bp)
+chr NW_027077693.1 (569463 bp)
+chr NW_027077694.1 (53000 bp)
+chr NW_027077695.1 (110000 bp)
+chr NW_027077696.1 (324329 bp)
+chr NW_027077697.1 (63393 bp)
+chr NW_027077698.1 (556305 bp)
+chr NW_027077699.1 (16000 bp)
+chr NW_027077700.1 (731314 bp)
+chr NW_027077701.1 (289001 bp)
+chr NW_027077702.1 (36887 bp)
+chr NW_027077703.1 (443271 bp)
+chr NW_027077704.1 (58019 bp)
+chr NW_027077705.1 (207000 bp)
+chr NW_027077706.1 (425000 bp)
+chr NW_027077707.1 (1055000 bp)
+chr NW_027077708.1 (145419 bp)
+chr NW_027077709.1 (174854 bp)
+chr NW_027077710.1 (66000 bp)
+chr NW_027077711.1 (27000 bp)
+chr NW_027077712.1 (1000 bp)
+chr NW_027077713.1 (1244000 bp)
+chr NW_027077714.1 (280150 bp)
+chr NW_027077715.1 (221000 bp)
+chr NW_027077716.1 (93136 bp)
+chr NW_027077717.1 (661670 bp)
+chr NW_027077718.1 (126669 bp)
+chr NW_027077719.1 (108000 bp)
+chr NW_027077720.1 (56142 bp)
+chr NW_027077721.1 (77000 bp)
+chr NW_027077722.1 (364654 bp)
+chr NW_027077723.1 (28056 bp)
+chr NW_027077724.1 (197136 bp)
+chr NW_027077725.1 (2312473 bp)
+chr NW_027077726.1 (85000 bp)
+chr NW_027077727.1 (236000 bp)
+chr NW_027077728.1 (183000 bp)
+chr NW_027077729.1 (51000 bp)
+chr NW_027077730.1 (251000 bp)
+chr NW_027077731.1 (525702 bp)
+chr NW_027077732.1 (65000 bp)
+chr NW_027077733.1 (156000 bp)
+chr NW_027077734.1 (72376 bp)
+chr NW_027077735.1 (1643119 bp)
+chr NW_027077736.1 (178000 bp)
+chr NW_027077737.1 (43347 bp)
+chr NW_027077738.1 (400000 bp)
+chr NW_027077739.1 (11286 bp)
+chr NW_027077740.1 (136000 bp)
+chr NW_027077741.1 (811000 bp)
+chr NW_027077742.1 (644001 bp)
+chr NW_027077743.1 (1000 bp)
+chr NW_027077744.1 (97000 bp)
+chr NW_027077745.1 (40000 bp)
+chr NW_027077746.1 (2135480 bp)
+chr NW_027077747.1 (73000 bp)
+chr NW_027077748.1 (225642 bp)
+chr NW_027077749.1 (154156 bp)
+chr NW_027077750.1 (1391000 bp)
+chr NW_027077751.1 (398000 bp)
+chr NW_027077752.1 (686773 bp)
+chr NW_027077753.1 (1000 bp)
+chr NW_027077754.1 (40205 bp)
+chr NW_027077755.1 (29675 bp)
+chr NW_027077756.1 (668400 bp)
+chr NW_027077757.1 (109171 bp)
+chr NW_027077758.1 (100104 bp)
+chr NW_027077759.1 (67000 bp)
+chr NW_027077760.1 (1817000 bp)
+chr NW_027077761.1 (16159 bp)
+chr NW_027077762.1 (464928 bp)
+chr NW_027077763.1 (287000 bp)
+chr NW_027077764.1 (336000 bp)
+chr NW_027077765.1 (86747 bp)
+chr NW_027077766.1 (51000 bp)
+chr NW_027077767.1 (104814 bp)
+chr NW_027077768.1 (15000 bp)
+chr NW_027077769.1 (252449 bp)
+chr NW_027077770.1 (506347 bp)
+chr NW_027077771.1 (46448 bp)
+
+Single-core mode: setting pid to 1
+
+Paired-end alignments will be performed
+=======================================
+
+The provided filenames for paired-end alignments are /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R1.fastq.gz and /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R2.fastq.gz
+Input files are in FastQ format
+Writing a C -> T converted version of the input file test_R1.fastq.gz to test_R1.fastq.gz_C_to_T.fastq
+
+Created C -> T converted version of the FastQ file test_R1.fastq.gz (100000 sequences in total)
+
+Writing a G -> A converted version of the input file test_R2.fastq.gz to test_R2.fastq.gz_G_to_A.fastq
+
+Created G -> A converted version of the FastQ file test_R2.fastq.gz (100000 sequences in total)
+
+Input files are test_R1.fastq.gz_C_to_T.fastq and test_R2.fastq.gz_G_to_A.fastq (FastQ)
+Now running 2 instances of Bowtie 2 against the bisulfite genome of /myriadfs/home/ucbt021/Scratch/porpoise_data/reference/ with the specified options: -q --score-min L,0,-0.2 --ignore-quals --no-mixed --no-discordant --dovetail --maxins 500
+
+Now starting a Bowtie 2 paired-end alignment for CTread1GAread2CTgenome (reading in sequences from test_R1.fastq.gz_C_to_T.fastq and test_R2.fastq.gz_G_to_A.fastq, with the options: -q --score-min L,0,-0.2 --ignore-quals --no-mixed --no-discordant --dovetail --maxins 500 --norc))
+Found first alignment:
+LH00528:60:22H7YNLT4:1:1428:51714:15638_1:N:0:CCACAACA+TGTGGTAC/1	77	*	0	0	*	*	0	0	TAATTTTTTTTTTTTTGGGTTGAGTTGTGTTTTTTATTATAGTTTTTGTGTGTGTGTGTGTGTGTGTGTGTGTGTATGTGAAATTTTTTTTTTTTTGTTTTATAGGGAAGATTATTTTTGTTTTTGTAAAAATAAAAAAATAGATAGGAA	IIIIIIIIIII9IIIIII9IIIIIIII9IIIIIIIIII-IIIIIIII9IIIIIIIIIIIIIIIIIIIIII9IIIIIII9II999--IIIIIIIIII-9--II--999-9---9-I99-I-99-I9---9-99-99-9-99-9-9999999	YT:Z:UP
+LH00528:60:22H7YNLT4:1:1428:51714:15638_2:N:0:CCACAACA+TGTGGTAC/2	141	*	0	0	*	*	0	0	AATAAATTTTACATTATACCTAAATAAATAAATAAATAAATAAAATATCATCTAAATCTCAATAATAAACATAAAATTTTTCCACTTAAACTAAAAAAATAAATAAATCTAAAATTCCTATCTAAAAAAAATAATATCTCCTAATCTCTA	IIIIIII9IIIIIIIIIIIIII9IIII9IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII9IIIIIIIIIII9IIIIIIIIIIIIIIIII9IIIIIIIIIII9IIIIIIIIII-IIIIIIIIIIIIIIIIIIIIIIIIII	YT:Z:UP
+Now starting a Bowtie 2 paired-end alignment for CTread1GAread2GAgenome (reading in sequences from test_R1.fastq.gz_C_to_T.fastq and test_R2.fastq.gz_G_to_A.fastq, with the options: -q --score-min L,0,-0.2 --ignore-quals --no-mixed --no-discordant --dovetail --maxins 500 --nofw))
+Found first alignment:
+LH00528:60:22H7YNLT4:1:1428:51714:15638_1:N:0:CCACAACA+TGTGGTAC/1	77	*	0	0	*	*	0	0	TAATTTTTTTTTTTTTGGGTTGAGTTGTGTTTTTTATTATAGTTTTTGTGTGTGTGTGTGTGTGTGTGTGTGTGTATGTGAAATTTTTTTTTTTTTGTTTTATAGGGAAGATTATTTTTGTTTTTGTAAAAATAAAAAAATAGATAGGAA	IIIIIIIIIII9IIIIII9IIIIIIII9IIIIIIIIII-IIIIIIII9IIIIIIIIIIIIIIIIIIIIII9IIIIIII9II999--IIIIIIIIII-9--II--999-9---9-I99-I-99-I9---9-99-99-9-99-9-9999999	YT:Z:UP
+LH00528:60:22H7YNLT4:1:1428:51714:15638_2:N:0:CCACAACA+TGTGGTAC/2	141	*	0	0	*	*	0	0	AATAAATTTTACATTATACCTAAATAAATAAATAAATAAATAAAATATCATCTAAATCTCAATAATAAACATAAAATTTTTCCACTTAAACTAAAAAAATAAATAAATCTAAAATTCCTATCTAAAAAAAATAATATCTCCTAATCTCTA	IIIIIII9IIIIIIIIIIIIII9IIII9IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII9IIIIIIIIIII9IIIIIIIIIIIIIIIII9IIIIIIIIIII9IIIIIIIIII-IIIIIIIIIIIIIIIIIIIIIIIIII	YT:Z:UP
+
+>>> Writing bisulfite mapping results to test_R1_bismark_bt2_pe.bam <<<
+
+
+Reading in the sequence files /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R1.fastq.gz and /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R2.fastq.gz
+100000 reads; of these:
+  100000 (100.00%) were paired; of these:
+    79308 (79.31%) aligned concordantly 0 times
+    17610 (17.61%) aligned concordantly exactly 1 time
+    3082 (3.08%) aligned concordantly >1 times
+20.69% overall alignment rate
+100000 reads; of these:
+  100000 (100.00%) were paired; of these:
+    79535 (79.53%) aligned concordantly 0 times
+    17352 (17.35%) aligned concordantly exactly 1 time
+    3113 (3.11%) aligned concordantly >1 times
+20.46% overall alignment rate
+Processed 100000 sequences in total
+
+
+Successfully deleted the temporary files test_R1.fastq.gz_C_to_T.fastq and test_R2.fastq.gz_G_to_A.fastq
+
+Final Alignment report
+======================
+Sequence pairs analysed in total:	100000
+Number of paired-end alignments with a unique best hit:	35530
+Mapping efficiency:	35.5%
+
+Sequence pairs with no alignments under any condition:	61879
+Sequence pairs did not map uniquely:	2591
+Sequence pairs which were discarded because genomic sequence could not be extracted:	0
+
+Number of sequence pairs with unique best (first) alignment came from the bowtie output:
+CT/GA/CT:	17650	((converted) top strand)
+GA/CT/CT:	0	(complementary to (converted) top strand)
+GA/CT/GA:	0	(complementary to (converted) bottom strand)
+CT/GA/GA:	17880	((converted) bottom strand)
+
+Number of alignments to (merely theoretical) complementary strands being rejected in total:	0
+
+Final Cytosine Methylation Report
+=================================
+Total number of C's analysed:	2178055
+
+Total methylated C's in CpG context:	115421
+Total methylated C's in CHG context:	180336
+Total methylated C's in CHH context:	541716
+Total methylated C's in Unknown context:	116
+
+Total unmethylated C's in CpG context:	19621
+Total unmethylated C's in CHG context:	297003
+Total unmethylated C's in CHH context:	1023958
+Total unmethylated C's in Unknown context:	527
+
+C methylated in CpG context:	85.5%
+C methylated in CHG context:	37.8%
+C methylated in CHH context:	34.6%
+C methylated in Unknown context (CN or CHN):	18.0%
+
+
+Bismark completed in 0d 0h 2m 9s
+
+====================
+Bismark run complete
+====================
+
+Deduplicating alignments
+Output filename was given as: /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/Sample1
+Processing paired-end Bismark output file(s) (SAM format):
+/myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/test_R1_bismark_bt2_pe.bam
+
+
+If there are several alignments to a single position in the genome the first alignment will be chosen. Since the input files are not in any way sorted this is a near-enough random selection of reads.
+
+Checking file >>/myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/test_R1_bismark_bt2_pe.bam<< for signs of file truncation...
+
+
+
+Now testing Bismark result file /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/test_R1_bismark_bt2_pe.bam for positional sorting (which would be bad...)	...passed!
+Output file is: Sample1.deduplicated.bam
+
+skipping header line:	@HD	VN:1.0	SO:unsorted
+skipping header line:	@SQ	SN:NC_089219.1	LN:187254698
+skipping header line:	@SQ	SN:NC_089220.1	LN:177804542
+skipping header line:	@SQ	SN:NC_089221.1	LN:173522312
+skipping header line:	@SQ	SN:NC_089222.1	LN:146741836
+skipping header line:	@SQ	SN:NC_089223.1	LN:139587845
+skipping header line:	@SQ	SN:NC_089224.1	LN:115563531
+skipping header line:	@SQ	SN:NC_089225.1	LN:115377316
+skipping header line:	@SQ	SN:NC_089226.1	LN:110192646
+skipping header line:	@SQ	SN:NC_089227.1	LN:106168296
+skipping header line:	@SQ	SN:NC_089228.1	LN:105442846
+skipping header line:	@SQ	SN:NC_089229.1	LN:102342668
+skipping header line:	@SQ	SN:NC_089230.1	LN:90796454
+skipping header line:	@SQ	SN:NC_089231.1	LN:90610627
+skipping header line:	@SQ	SN:NC_089232.1	LN:90175403
+skipping header line:	@SQ	SN:NC_089233.1	LN:87815141
+skipping header line:	@SQ	SN:NC_089234.1	LN:84398381
+skipping header line:	@SQ	SN:NC_089235.1	LN:81043393
+skipping header line:	@SQ	SN:NC_089236.1	LN:80650552
+skipping header line:	@SQ	SN:NC_089237.1	LN:60497951
+skipping header line:	@SQ	SN:NC_089238.1	LN:59627287
+skipping header line:	@SQ	SN:NC_089239.1	LN:36425219
+skipping header line:	@SQ	SN:NC_089240.1	LN:130306819
+skipping header line:	@SQ	SN:NW_027077355.1	LN:227000
+skipping header line:	@SQ	SN:NW_027077356.1	LN:187103
+skipping header line:	@SQ	SN:NW_027077357.1	LN:99041
+skipping header line:	@SQ	SN:NW_027077358.1	LN:432575
+skipping header line:	@SQ	SN:NW_027077359.1	LN:255785
+skipping header line:	@SQ	SN:NW_027077360.1	LN:302000
+skipping header line:	@SQ	SN:NW_027077361.1	LN:114615
+skipping header line:	@SQ	SN:NW_027077362.1	LN:87466
+skipping header line:	@SQ	SN:NW_027077363.1	LN:391070
+skipping header line:	@SQ	SN:NW_027077364.1	LN:12743
+skipping header line:	@SQ	SN:NW_027077365.1	LN:65000
+skipping header line:	@SQ	SN:NW_027077366.1	LN:4000
+skipping header line:	@SQ	SN:NW_027077367.1	LN:50000
+skipping header line:	@SQ	SN:NW_027077368.1	LN:74023
+skipping header line:	@SQ	SN:NW_027077369.1	LN:18000
+skipping header line:	@SQ	SN:NW_027077370.1	LN:845837
+skipping header line:	@SQ	SN:NW_027077371.1	LN:494234
+skipping header line:	@SQ	SN:NW_027077372.1	LN:161267
+skipping header line:	@SQ	SN:NW_027077373.1	LN:631476
+skipping header line:	@SQ	SN:NW_027077374.1	LN:103663
+skipping header line:	@SQ	SN:NW_027077375.1	LN:55533
+skipping header line:	@SQ	SN:NW_027077376.1	LN:730000
+skipping header line:	@SQ	SN:NW_027077377.1	LN:27308
+skipping header line:	@SQ	SN:NW_027077378.1	LN:84000
+skipping header line:	@SQ	SN:NW_027077379.1	LN:414958
+skipping header line:	@SQ	SN:NW_027077380.1	LN:130000
+skipping header line:	@SQ	SN:NW_027077381.1	LN:247000
+skipping header line:	@SQ	SN:NW_027077382.1	LN:874311
+skipping header line:	@SQ	SN:NW_027077383.1	LN:181000
+skipping header line:	@SQ	SN:NW_027077384.1	LN:129000
+skipping header line:	@SQ	SN:NW_027077385.1	LN:789248
+skipping header line:	@SQ	SN:NW_027077386.1	LN:93970
+skipping header line:	@SQ	SN:NW_027077387.1	LN:286197
+skipping header line:	@SQ	SN:NW_027077388.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077389.1	LN:107803
+skipping header line:	@SQ	SN:NW_027077390.1	LN:1552057
+skipping header line:	@SQ	SN:NW_027077391.1	LN:155000
+skipping header line:	@SQ	SN:NW_027077392.1	LN:39738
+skipping header line:	@SQ	SN:NW_027077393.1	LN:98000
+skipping header line:	@SQ	SN:NW_027077394.1	LN:755000
+skipping header line:	@SQ	SN:NW_027077395.1	LN:45377
+skipping header line:	@SQ	SN:NW_027077396.1	LN:934073
+skipping header line:	@SQ	SN:NW_027077397.1	LN:71000
+skipping header line:	@SQ	SN:NW_027077398.1	LN:37000
+skipping header line:	@SQ	SN:NW_027077399.1	LN:336612
+skipping header line:	@SQ	SN:NW_027077400.1	LN:1154361
+skipping header line:	@SQ	SN:NW_027077401.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077402.1	LN:2657000
+skipping header line:	@SQ	SN:NW_027077403.1	LN:555909
+skipping header line:	@SQ	SN:NW_027077404.1	LN:213729
+skipping header line:	@SQ	SN:NW_027077405.1	LN:58465
+skipping header line:	@SQ	SN:NW_027077406.1	LN:12150
+skipping header line:	@SQ	SN:NW_027077407.1	LN:75481
+skipping header line:	@SQ	SN:NW_027077408.1	LN:52425
+skipping header line:	@SQ	SN:NW_027077409.1	LN:316389
+skipping header line:	@SQ	SN:NW_027077410.1	LN:26106
+skipping header line:	@SQ	SN:NW_027077411.1	LN:103066
+skipping header line:	@SQ	SN:NW_027077412.1	LN:178000
+skipping header line:	@SQ	SN:NW_027077413.1	LN:1846000
+skipping header line:	@SQ	SN:NW_027077414.1	LN:236937
+skipping header line:	@SQ	SN:NW_027077415.1	LN:584000
+skipping header line:	@SQ	SN:NW_027077416.1	LN:112000
+skipping header line:	@SQ	SN:NW_027077417.1	LN:123298
+skipping header line:	@SQ	SN:NW_027077418.1	LN:358000
+skipping header line:	@SQ	SN:NW_027077419.1	LN:76823
+skipping header line:	@SQ	SN:NW_027077420.1	LN:272000
+skipping header line:	@SQ	SN:NW_027077421.1	LN:92000
+skipping header line:	@SQ	SN:NW_027077422.1	LN:292609
+skipping header line:	@SQ	SN:NW_027077423.1	LN:436000
+skipping header line:	@SQ	SN:NW_027077424.1	LN:65000
+skipping header line:	@SQ	SN:NW_027077425.1	LN:1368714
+skipping header line:	@SQ	SN:NW_027077426.1	LN:135000
+skipping header line:	@SQ	SN:NW_027077427.1	LN:65000
+skipping header line:	@SQ	SN:NW_027077428.1	LN:704748
+skipping header line:	@SQ	SN:NW_027077429.1	LN:144000
+skipping header line:	@SQ	SN:NW_027077430.1	LN:337743
+skipping header line:	@SQ	SN:NW_027077431.1	LN:30000
+skipping header line:	@SQ	SN:NW_027077432.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077433.1	LN:1633404
+skipping header line:	@SQ	SN:NW_027077434.1	LN:100377
+skipping header line:	@SQ	SN:NW_027077435.1	LN:154569
+skipping header line:	@SQ	SN:NW_027077436.1	LN:34000
+skipping header line:	@SQ	SN:NW_027077437.1	LN:15000
+skipping header line:	@SQ	SN:NW_027077438.1	LN:336000
+skipping header line:	@SQ	SN:NW_027077439.1	LN:170000
+skipping header line:	@SQ	SN:NW_027077440.1	LN:2531153
+skipping header line:	@SQ	SN:NW_027077441.1	LN:179036
+skipping header line:	@SQ	SN:NW_027077442.1	LN:47000
+skipping header line:	@SQ	SN:NW_027077443.1	LN:24999
+skipping header line:	@SQ	SN:NW_027077444.1	LN:150179
+skipping header line:	@SQ	SN:NW_027077445.1	LN:1210000
+skipping header line:	@SQ	SN:NW_027077446.1	LN:123000
+skipping header line:	@SQ	SN:NW_027077447.1	LN:746405
+skipping header line:	@SQ	SN:NW_027077448.1	LN:594378
+skipping header line:	@SQ	SN:NW_027077449.1	LN:57399
+skipping header line:	@SQ	SN:NW_027077450.1	LN:457991
+skipping header line:	@SQ	SN:NW_027077451.1	LN:995000
+skipping header line:	@SQ	SN:NW_027077452.1	LN:1598000
+skipping header line:	@SQ	SN:NW_027077453.1	LN:66739
+skipping header line:	@SQ	SN:NW_027077454.1	LN:130000
+skipping header line:	@SQ	SN:NW_027077455.1	LN:91728
+skipping header line:	@SQ	SN:NW_027077456.1	LN:198618
+skipping header line:	@SQ	SN:NW_027077457.1	LN:271000
+skipping header line:	@SQ	SN:NW_027077458.1	LN:383023
+skipping header line:	@SQ	SN:NW_027077459.1	LN:66000
+skipping header line:	@SQ	SN:NW_027077460.1	LN:136973
+skipping header line:	@SQ	SN:NW_027077461.1	LN:804247
+skipping header line:	@SQ	SN:NW_027077462.1	LN:654632
+skipping header line:	@SQ	SN:NW_027077463.1	LN:438136
+skipping header line:	@SQ	SN:NW_027077464.1	LN:64000
+skipping header line:	@SQ	SN:NW_027077465.1	LN:142009
+skipping header line:	@SQ	SN:NW_027077466.1	LN:240303
+skipping header line:	@SQ	SN:NW_027077467.1	LN:752051
+skipping header line:	@SQ	SN:NW_027077468.1	LN:175810
+skipping header line:	@SQ	SN:NW_027077469.1	LN:294097
+skipping header line:	@SQ	SN:NW_027077470.1	LN:204710
+skipping header line:	@SQ	SN:NW_027077471.1	LN:54316
+skipping header line:	@SQ	SN:NW_027077472.1	LN:112000
+skipping header line:	@SQ	SN:NW_027077473.1	LN:571000
+skipping header line:	@SQ	SN:NW_027077474.1	LN:58000
+skipping header line:	@SQ	SN:NW_027077475.1	LN:965000
+skipping header line:	@SQ	SN:NW_027077476.1	LN:307640
+skipping header line:	@SQ	SN:NW_027077477.1	LN:368000
+skipping header line:	@SQ	SN:NW_027077478.1	LN:21890
+skipping header line:	@SQ	SN:NW_027077479.1	LN:1197000
+skipping header line:	@SQ	SN:NW_027077480.1	LN:486796
+skipping header line:	@SQ	SN:NW_027077481.1	LN:49000
+skipping header line:	@SQ	SN:NW_027077482.1	LN:77000
+skipping header line:	@SQ	SN:NW_027077483.1	LN:61474
+skipping header line:	@SQ	SN:NW_027077484.1	LN:148759
+skipping header line:	@SQ	SN:NW_027077485.1	LN:267921
+skipping header line:	@SQ	SN:NW_027077486.1	LN:204000
+skipping header line:	@SQ	SN:NW_027077487.1	LN:91000
+skipping header line:	@SQ	SN:NW_027077488.1	LN:296562
+skipping header line:	@SQ	SN:NW_027077489.1	LN:58000
+skipping header line:	@SQ	SN:NW_027077490.1	LN:114000
+skipping header line:	@SQ	SN:NW_027077491.1	LN:121000
+skipping header line:	@SQ	SN:NW_027077492.1	LN:13935
+skipping header line:	@SQ	SN:NW_027077493.1	LN:131001
+skipping header line:	@SQ	SN:NW_027077494.1	LN:241468
+skipping header line:	@SQ	SN:NW_027077495.1	LN:477000
+skipping header line:	@SQ	SN:NW_027077496.1	LN:1894000
+skipping header line:	@SQ	SN:NW_027077497.1	LN:1349000
+skipping header line:	@SQ	SN:NW_027077498.1	LN:80000
+skipping header line:	@SQ	SN:NW_027077499.1	LN:100089
+skipping header line:	@SQ	SN:NW_027077500.1	LN:852818
+skipping header line:	@SQ	SN:NW_027077501.1	LN:67000
+skipping header line:	@SQ	SN:NW_027077502.1	LN:24632
+skipping header line:	@SQ	SN:NW_027077503.1	LN:76000
+skipping header line:	@SQ	SN:NW_027077504.1	LN:69000
+skipping header line:	@SQ	SN:NW_027077505.1	LN:340863
+skipping header line:	@SQ	SN:NW_027077506.1	LN:32369
+skipping header line:	@SQ	SN:NW_027077507.1	LN:890121
+skipping header line:	@SQ	SN:NW_027077508.1	LN:168307
+skipping header line:	@SQ	SN:NW_027077509.1	LN:333593
+skipping header line:	@SQ	SN:NW_027077510.1	LN:786414
+skipping header line:	@SQ	SN:NW_027077511.1	LN:305045
+skipping header line:	@SQ	SN:NW_027077512.1	LN:488650
+skipping header line:	@SQ	SN:NW_027077513.1	LN:73016
+skipping header line:	@SQ	SN:NW_027077514.1	LN:1575000
+skipping header line:	@SQ	SN:NW_027077515.1	LN:49427
+skipping header line:	@SQ	SN:NW_027077516.1	LN:117000
+skipping header line:	@SQ	SN:NW_027077517.1	LN:163302
+skipping header line:	@SQ	SN:NW_027077518.1	LN:642783
+skipping header line:	@SQ	SN:NW_027077519.1	LN:41000
+skipping header line:	@SQ	SN:NW_027077520.1	LN:305357
+skipping header line:	@SQ	SN:NW_027077521.1	LN:104042
+skipping header line:	@SQ	SN:NW_027077522.1	LN:55000
+skipping header line:	@SQ	SN:NW_027077523.1	LN:196574
+skipping header line:	@SQ	SN:NW_027077524.1	LN:603000
+skipping header line:	@SQ	SN:NW_027077525.1	LN:137000
+skipping header line:	@SQ	SN:NW_027077526.1	LN:46086
+skipping header line:	@SQ	SN:NW_027077527.1	LN:252649
+skipping header line:	@SQ	SN:NW_027077528.1	LN:384242
+skipping header line:	@SQ	SN:NW_027077529.1	LN:227483
+skipping header line:	@SQ	SN:NW_027077530.1	LN:87000
+skipping header line:	@SQ	SN:NW_027077531.1	LN:126452
+skipping header line:	@SQ	SN:NW_027077532.1	LN:39000
+skipping header line:	@SQ	SN:NW_027077533.1	LN:826764
+skipping header line:	@SQ	SN:NW_027077534.1	LN:168000
+skipping header line:	@SQ	SN:NW_027077535.1	LN:12000
+skipping header line:	@SQ	SN:NW_027077536.1	LN:108119
+skipping header line:	@SQ	SN:NW_027077537.1	LN:155993
+skipping header line:	@SQ	SN:NW_027077538.1	LN:275933
+skipping header line:	@SQ	SN:NW_027077539.1	LN:1704629
+skipping header line:	@SQ	SN:NW_027077540.1	LN:93000
+skipping header line:	@SQ	SN:NW_027077541.1	LN:98000
+skipping header line:	@SQ	SN:NW_027077542.1	LN:540387
+skipping header line:	@SQ	SN:NW_027077543.1	LN:51370
+skipping header line:	@SQ	SN:NW_027077544.1	LN:70000
+skipping header line:	@SQ	SN:NW_027077545.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077546.1	LN:232880
+skipping header line:	@SQ	SN:NW_027077547.1	LN:402000
+skipping header line:	@SQ	SN:NW_027077548.1	LN:243281
+skipping header line:	@SQ	SN:NW_027077549.1	LN:219541
+skipping header line:	@SQ	SN:NW_027077550.1	LN:36000
+skipping header line:	@SQ	SN:NW_027077551.1	LN:83000
+skipping header line:	@SQ	SN:NW_027077552.1	LN:59000
+skipping header line:	@SQ	SN:NW_027077553.1	LN:61339
+skipping header line:	@SQ	SN:NW_027077554.1	LN:19000
+skipping header line:	@SQ	SN:NW_027077555.1	LN:29003
+skipping header line:	@SQ	SN:NW_027077556.1	LN:183000
+skipping header line:	@SQ	SN:NW_027077557.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077558.1	LN:40000
+skipping header line:	@SQ	SN:NW_027077559.1	LN:45000
+skipping header line:	@SQ	SN:NW_027077560.1	LN:906471
+skipping header line:	@SQ	SN:NW_027077561.1	LN:9534
+skipping header line:	@SQ	SN:NW_027077562.1	LN:1271386
+skipping header line:	@SQ	SN:NW_027077563.1	LN:64098
+skipping header line:	@SQ	SN:NW_027077564.1	LN:3000
+skipping header line:	@SQ	SN:NW_027077565.1	LN:96000
+skipping header line:	@SQ	SN:NW_027077566.1	LN:1523102
+skipping header line:	@SQ	SN:NW_027077567.1	LN:80000
+skipping header line:	@SQ	SN:NW_027077568.1	LN:21816
+skipping header line:	@SQ	SN:NW_027077569.1	LN:719145
+skipping header line:	@SQ	SN:NW_027077570.1	LN:72035
+skipping header line:	@SQ	SN:NW_027077571.1	LN:158948
+skipping header line:	@SQ	SN:NW_027077572.1	LN:1061431
+skipping header line:	@SQ	SN:NW_027077573.1	LN:380033
+skipping header line:	@SQ	SN:NW_027077574.1	LN:31000
+skipping header line:	@SQ	SN:NW_027077575.1	LN:28657
+skipping header line:	@SQ	SN:NW_027077576.1	LN:250000
+skipping header line:	@SQ	SN:NW_027077577.1	LN:137000
+skipping header line:	@SQ	SN:NW_027077578.1	LN:183560
+skipping header line:	@SQ	SN:NW_027077579.1	LN:84318
+skipping header line:	@SQ	SN:NW_027077580.1	LN:23016
+skipping header line:	@SQ	SN:NW_027077581.1	LN:107522
+skipping header line:	@SQ	SN:NW_027077582.1	LN:1091000
+skipping header line:	@SQ	SN:NW_027077583.1	LN:1306000
+skipping header line:	@SQ	SN:NW_027077584.1	LN:259000
+skipping header line:	@SQ	SN:NW_027077585.1	LN:88998
+skipping header line:	@SQ	SN:NW_027077586.1	LN:240009
+skipping header line:	@SQ	SN:NW_027077587.1	LN:118487
+skipping header line:	@SQ	SN:NW_027077588.1	LN:177000
+skipping header line:	@SQ	SN:NW_027077589.1	LN:17781
+skipping header line:	@SQ	SN:NW_027077590.1	LN:100000
+skipping header line:	@SQ	SN:NW_027077591.1	LN:505733
+skipping header line:	@SQ	SN:NW_027077592.1	LN:950000
+skipping header line:	@SQ	SN:NW_027077593.1	LN:186000
+skipping header line:	@SQ	SN:NW_027077594.1	LN:105000
+skipping header line:	@SQ	SN:NW_027077595.1	LN:50611
+skipping header line:	@SQ	SN:NW_027077596.1	LN:1179000
+skipping header line:	@SQ	SN:NW_027077597.1	LN:13000
+skipping header line:	@SQ	SN:NW_027077598.1	LN:2865175
+skipping header line:	@SQ	SN:NW_027077599.1	LN:53000
+skipping header line:	@SQ	SN:NW_027077600.1	LN:559946
+skipping header line:	@SQ	SN:NW_027077601.1	LN:48000
+skipping header line:	@SQ	SN:NW_027077602.1	LN:148959
+skipping header line:	@SQ	SN:NW_027077603.1	LN:335528
+skipping header line:	@SQ	SN:NW_027077604.1	LN:806107
+skipping header line:	@SQ	SN:NW_027077605.1	LN:4000
+skipping header line:	@SQ	SN:NW_027077606.1	LN:226430
+skipping header line:	@SQ	SN:NW_027077607.1	LN:69000
+skipping header line:	@SQ	SN:NW_027077608.1	LN:394469
+skipping header line:	@SQ	SN:NW_027077609.1	LN:161000
+skipping header line:	@SQ	SN:NW_027077610.1	LN:30000
+skipping header line:	@SQ	SN:NW_027077611.1	LN:479113
+skipping header line:	@SQ	SN:NW_027077612.1	LN:62096
+skipping header line:	@SQ	SN:NW_027077613.1	LN:134000
+skipping header line:	@SQ	SN:NW_027077614.1	LN:999000
+skipping header line:	@SQ	SN:NW_027077615.1	LN:90000
+skipping header line:	@SQ	SN:NW_027077616.1	LN:265000
+skipping header line:	@SQ	SN:NW_027077617.1	LN:119000
+skipping header line:	@SQ	SN:NW_027077618.1	LN:1363950
+skipping header line:	@SQ	SN:NW_027077619.1	LN:196662
+skipping header line:	@SQ	SN:NW_027077620.1	LN:664919
+skipping header line:	@SQ	SN:NW_027077621.1	LN:198000
+skipping header line:	@SQ	SN:NW_027077622.1	LN:57000
+skipping header line:	@SQ	SN:NW_027077623.1	LN:24000
+skipping header line:	@SQ	SN:NW_027077624.1	LN:1227611
+skipping header line:	@SQ	SN:NW_027077625.1	LN:115000
+skipping header line:	@SQ	SN:NW_027077626.1	LN:87144
+skipping header line:	@SQ	SN:NW_027077627.1	LN:2182459
+skipping header line:	@SQ	SN:NW_027077628.1	LN:8000
+skipping header line:	@SQ	SN:NW_027077629.1	LN:255022
+skipping header line:	@SQ	SN:NW_027077630.1	LN:302182
+skipping header line:	@SQ	SN:NW_027077631.1	LN:76583
+skipping header line:	@SQ	SN:NW_027077632.1	LN:171636
+skipping header line:	@SQ	SN:NW_027077633.1	LN:345708
+skipping header line:	@SQ	SN:NW_027077634.1	LN:449624
+skipping header line:	@SQ	SN:NW_027077635.1	LN:55000
+skipping header line:	@SQ	SN:NW_027077636.1	LN:600539
+skipping header line:	@
+Total number of alignments analysed in /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/test_R1_bismark_bt2_pe.bam:	35530
+Total number duplicated alignments removed:	4933 (13.88%)
+Duplicated alignments were found at:	3295 different position(s)
+
+Total count of deduplicated leftover sequences: 30597 (86.12% of total)
+
+SQ	SN:NW_027077637.1	LN:167000
+skipping header line:	@SQ	SN:NW_027077638.1	LN:58649
+skipping header line:	@SQ	SN:NW_027077639.1	LN:52000
+skipping header line:	@SQ	SN:NW_027077640.1	LN:26780
+skipping header line:	@SQ	SN:NW_027077641.1	LN:2032826
+skipping header line:	@SQ	SN:NW_027077642.1	LN:547000
+skipping header line:	@SQ	SN:NW_027077643.1	LN:215000
+skipping header line:	@SQ	SN:NW_027077644.1	LN:272000
+skipping header line:	@SQ	SN:NW_027077645.1	LN:92000
+skipping header line:	@SQ	SN:NW_027077646.1	LN:66000
+skipping header line:	@SQ	SN:NW_027077647.1	LN:76604
+skipping header line:	@SQ	SN:NW_027077648.1	LN:145000
+skipping header line:	@SQ	SN:NW_027077649.1	LN:446224
+skipping header line:	@SQ	SN:NW_027077650.1	LN:353692
+skipping header line:	@SQ	SN:NW_027077651.1	LN:125000
+skipping header line:	@SQ	SN:NW_027077652.1	LN:135000
+skipping header line:	@SQ	SN:NW_027077653.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077654.1	LN:109000
+skipping header line:	@SQ	SN:NW_027077655.1	LN:564175
+skipping header line:	@SQ	SN:NW_027077656.1	LN:54000
+skipping header line:	@SQ	SN:NW_027077657.1	LN:323000
+skipping header line:	@SQ	SN:NW_027077658.1	LN:290000
+skipping header line:	@SQ	SN:NW_027077659.1	LN:110527
+skipping header line:	@SQ	SN:NW_027077660.1	LN:35380
+skipping header line:	@SQ	SN:NW_027077661.1	LN:413743
+skipping header line:	@SQ	SN:NW_027077662.1	LN:343000
+skipping header line:	@SQ	SN:NW_027077663.1	LN:32000
+skipping header line:	@SQ	SN:NW_027077664.1	LN:114427
+skipping header line:	@SQ	SN:NW_027077665.1	LN:75000
+skipping header line:	@SQ	SN:NW_027077666.1	LN:1086956
+skipping header line:	@SQ	SN:NW_027077667.1	LN:299990
+skipping header line:	@SQ	SN:NW_027077668.1	LN:173271
+skipping header line:	@SQ	SN:NW_027077669.1	LN:76000
+skipping header line:	@SQ	SN:NW_027077670.1	LN:147000
+skipping header line:	@SQ	SN:NW_027077671.1	LN:1272638
+skipping header line:	@SQ	SN:NW_027077672.1	LN:55000
+skipping header line:	@SQ	SN:NW_027077673.1	LN:43273
+skipping header line:	@SQ	SN:NW_027077674.1	LN:189946
+skipping header line:	@SQ	SN:NW_027077675.1	LN:618767
+skipping header line:	@SQ	SN:NW_027077676.1	LN:42937
+skipping header line:	@SQ	SN:NW_027077677.1	LN:120963
+skipping header line:	@SQ	SN:NW_027077678.1	LN:2024000
+skipping header line:	@SQ	SN:NW_027077679.1	LN:162000
+skipping header line:	@SQ	SN:NW_027077680.1	LN:265231
+skipping header line:	@SQ	SN:NW_027077681.1	LN:90301
+skipping header line:	@SQ	SN:NW_027077682.1	LN:801862
+skipping header line:	@SQ	SN:NW_027077683.1	LN:56371
+skipping header line:	@SQ	SN:NW_027077684.1	LN:333000
+skipping header line:	@SQ	SN:NW_027077685.1	LN:87891
+skipping header line:	@SQ	SN:NW_027077686.1	LN:791000
+skipping header line:	@SQ	SN:NW_027077687.1	LN:24000
+skipping header line:	@SQ	SN:NW_027077688.1	LN:133063
+skipping header line:	@SQ	SN:NW_027077689.1	LN:62944
+skipping header line:	@SQ	SN:NW_027077690.1	LN:7000
+skipping header line:	@SQ	SN:NW_027077691.1	LN:197378
+skipping header line:	@SQ	SN:NW_027077692.1	LN:257000
+skipping header line:	@SQ	SN:NW_027077693.1	LN:569463
+skipping header line:	@SQ	SN:NW_027077694.1	LN:53000
+skipping header line:	@SQ	SN:NW_027077695.1	LN:110000
+skipping header line:	@SQ	SN:NW_027077696.1	LN:324329
+skipping header line:	@SQ	SN:NW_027077697.1	LN:63393
+skipping header line:	@SQ	SN:NW_027077698.1	LN:556305
+skipping header line:	@SQ	SN:NW_027077699.1	LN:16000
+skipping header line:	@SQ	SN:NW_027077700.1	LN:731314
+skipping header line:	@SQ	SN:NW_027077701.1	LN:289001
+skipping header line:	@SQ	SN:NW_027077702.1	LN:36887
+skipping header line:	@SQ	SN:NW_027077703.1	LN:443271
+skipping header line:	@SQ	SN:NW_027077704.1	LN:58019
+skipping header line:	@SQ	SN:NW_027077705.1	LN:207000
+skipping header line:	@SQ	SN:NW_027077706.1	LN:425000
+skipping header line:	@SQ	SN:NW_027077707.1	LN:1055000
+skipping header line:	@SQ	SN:NW_027077708.1	LN:145419
+skipping header line:	@SQ	SN:NW_027077709.1	LN:174854
+skipping header line:	@SQ	SN:NW_027077710.1	LN:66000
+skipping header line:	@SQ	SN:NW_027077711.1	LN:27000
+skipping header line:	@SQ	SN:NW_027077712.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077713.1	LN:1244000
+skipping header line:	@SQ	SN:NW_027077714.1	LN:280150
+skipping header line:	@SQ	SN:NW_027077715.1	LN:221000
+skipping header line:	@SQ	SN:NW_027077716.1	LN:93136
+skipping header line:	@SQ	SN:NW_027077717.1	LN:661670
+skipping header line:	@SQ	SN:NW_027077718.1	LN:126669
+skipping header line:	@SQ	SN:NW_027077719.1	LN:108000
+skipping header line:	@SQ	SN:NW_027077720.1	LN:56142
+skipping header line:	@SQ	SN:NW_027077721.1	LN:77000
+skipping header line:	@SQ	SN:NW_027077722.1	LN:364654
+skipping header line:	@SQ	SN:NW_027077723.1	LN:28056
+skipping header line:	@SQ	SN:NW_027077724.1	LN:197136
+skipping header line:	@SQ	SN:NW_027077725.1	LN:2312473
+skipping header line:	@SQ	SN:NW_027077726.1	LN:85000
+skipping header line:	@SQ	SN:NW_027077727.1	LN:236000
+skipping header line:	@SQ	SN:NW_027077728.1	LN:183000
+skipping header line:	@SQ	SN:NW_027077729.1	LN:51000
+skipping header line:	@SQ	SN:NW_027077730.1	LN:251000
+skipping header line:	@SQ	SN:NW_027077731.1	LN:525702
+skipping header line:	@SQ	SN:NW_027077732.1	LN:65000
+skipping header line:	@SQ	SN:NW_027077733.1	LN:156000
+skipping header line:	@SQ	SN:NW_027077734.1	LN:72376
+skipping header line:	@SQ	SN:NW_027077735.1	LN:1643119
+skipping header line:	@SQ	SN:NW_027077736.1	LN:178000
+skipping header line:	@SQ	SN:NW_027077737.1	LN:43347
+skipping header line:	@SQ	SN:NW_027077738.1	LN:400000
+skipping header line:	@SQ	SN:NW_027077739.1	LN:11286
+skipping header line:	@SQ	SN:NW_027077740.1	LN:136000
+skipping header line:	@SQ	SN:NW_027077741.1	LN:811000
+skipping header line:	@SQ	SN:NW_027077742.1	LN:644001
+skipping header line:	@SQ	SN:NW_027077743.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077744.1	LN:97000
+skipping header line:	@SQ	SN:NW_027077745.1	LN:40000
+skipping header line:	@SQ	SN:NW_027077746.1	LN:2135480
+skipping header line:	@SQ	SN:NW_027077747.1	LN:73000
+skipping header line:	@SQ	SN:NW_027077748.1	LN:225642
+skipping header line:	@SQ	SN:NW_027077749.1	LN:154156
+skipping header line:	@SQ	SN:NW_027077750.1	LN:1391000
+skipping header line:	@SQ	SN:NW_027077751.1	LN:398000
+skipping header line:	@SQ	SN:NW_027077752.1	LN:686773
+skipping header line:	@SQ	SN:NW_027077753.1	LN:1000
+skipping header line:	@SQ	SN:NW_027077754.1	LN:40205
+skipping header line:	@SQ	SN:NW_027077755.1	LN:29675
+skipping header line:	@SQ	SN:NW_027077756.1	LN:668400
+skipping header line:	@SQ	SN:NW_027077757.1	LN:109171
+skipping header line:	@SQ	SN:NW_027077758.1	LN:100104
+skipping header line:	@SQ	SN:NW_027077759.1	LN:67000
+skipping header line:	@SQ	SN:NW_027077760.1	LN:1817000
+skipping header line:	@SQ	SN:NW_027077761.1	LN:16159
+skipping header line:	@SQ	SN:NW_027077762.1	LN:464928
+skipping header line:	@SQ	SN:NW_027077763.1	LN:287000
+skipping header line:	@SQ	SN:NW_027077764.1	LN:336000
+skipping header line:	@SQ	SN:NW_027077765.1	LN:86747
+skipping header line:	@SQ	SN:NW_027077766.1	LN:51000
+skipping header line:	@SQ	SN:NW_027077767.1	LN:104814
+skipping header line:	@SQ	SN:NW_027077768.1	LN:15000
+skipping header line:	@SQ	SN:NW_027077769.1	LN:252449
+skipping header line:	@SQ	SN:NW_027077770.1	LN:506347
+skipping header line:	@SQ	SN:NW_027077771.1	LN:46448
+skipping header line:	@PG	ID:Bismark	VN:v0.25.1	CL:"bismark --genome /myriadfs/home/ucbt021/Scratch/porpoise_data/reference -1 /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R1.fastq.gz -2 /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_R2.fastq.gz -o /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/"
+skipping header line:	@PG	ID:samtools	PN:samtools	PP:Bismark	VN:1.21	CL:/home/ucbt021/Scratch/conda_envs/wgbs_test_oldbt2/bin/samtools view -bSh -
+skipping header line:	@PG	ID:samtools.1	PN:samtools	PP:samtools	VN:1.21	CL:/home/ucbt021/Scratch/conda_envs/wgbs_test_oldbt2/bin/samtools view -h --threads 1 /myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/test_R1_bismark_bt2_pe.bam
+Identification of coverage for each CpG
+
+ *** Bismark methylation extractor version v0.25.1 ***
+
+Setting option '--no_overlap' since this is (normally) the right thing to do for paired-end data
+
+Summarising Bismark methylation extractor parameters:
+===============================================================
+Bismark paired-end SAM format specified (default)
+Number of cores to be used: 8
+Strand-specific outputs will be skipped. Separate output files for cytosines in CpG, CHG and CHH context will be generated
+Output will be written to the current directory ('/myriadfs/home/ucbt021/Scratch/2026_porpoisePollution/logs')
+
+
+Summarising bedGraph parameters:
+===============================================================
+Generating additional output in bedGraph and coverage format
+bedGraph format:	<Chromosome> <Start Position> <End Position> <Methylation Percentage>
+coverage format:	<Chromosome> <Start Position> <End Position> <Methylation Percentage> <count methylated> <count non-methylated>
+
+Using a cutoff of 1 read(s) to report cytosine positions
+Reporting and sorting cytosine methylation information in CpG context only (default)
+The bedGraph UNIX sort command will use the following memory setting:	'2G'. Temporary directory used for sorting is the output directory
+
+Checking file >>/myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/Sample1.deduplicated.bam<< for signs of file truncation...
+Captured error message: '[E::hts_open_format] Failed to open file "/myriadfs/home/ucbt021/Scratch/porpoise_data/bismark_align//test_oldbt2/Sample1.deduplicated.bam" : No such file or directory'
+
+[ERROR] The file appears to be truncated, please ensure that there were no errors while copying the file!!! Exiting...
+

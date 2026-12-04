@@ -1,0 +1,64 @@
+Unloading gcc-libs/4.9.2 <aL>
+  Unloading dependent: compilers/intel/2018/update3 mrxvt/0.5.4 tmux/3.3a
+    giflib/5.1.1 dos2unix/7.3 nedit/5.6-aug15 nano/2.4.2 screen/4.9.0
+    subversion/1.14.1 apr-util/1.6.1 apr/1.7.0 git/2.32.0 flex/2.5.39
+    cmake/3.21.1
+Loading r/r-4.2.0_bc-3.15
+  Loading requirement: beta-modules gcc-libs/10.2.0 compilers/gnu/10.2.0
+    openblas/0.3.13-serial/gnu-10.2.0 java/1.8.0_92 fftw/3.3.9/gnu-10.2.0
+    ghostscript/9.19/gnu-4.9.2 texinfo/6.6/gnu-4.9.2 texlive/2019
+    gsl/2.7/gnu-10.2.0 hdf/5-1.10.6/gnu-10.2.0 udunits/2.2.28/gnu-10.2.0
+    netcdf/4.8.1/gnu-10.2.0 pcre2/10.37/gnu-10.2.0 numactl/2.0.12
+    binutils/2.36.1/gnu-10.2.0 ucx/1.9.0/gnu-10.2.0 mpi/openmpi/4.0.5/gnu-10.2.0
+    perl/5.22.0 libtool/2.4.6 freetype/2.8.1/gnu-4.9.2 graphicsmagick/1.3.21
+    python/3.9.6-gnu-10.2.0 python3/3.9-gnu-10.2.0 sqlite/3.36.0/gnu-10.2.0
+    proj.4/8.1.1/gnu-10.2.0 gdal/3.3.2/gnu-10.2.0 geos/3.9.1/gnu-10.2.0
+    gmt/6.2.0/gnu-10.2.0 v8/3.15 pandoc/1.19.2.1 protobuf/3.17.3/gnu-10.2.0
+    jq/1.5/gnu-4.9.2 plink/1.90b3.40 r/4.2.0-openblas/gnu-10.2.0
+Unloading compilers/gnu/10.2.0 <aL>
+  Unloading dependent: r/4.2.0-openblas/gnu-10.2.0 gmt/6.2.0/gnu-10.2.0
+    gdal/3.3.2/gnu-10.2.0 mpi/openmpi/4.0.5/gnu-10.2.0 netcdf/4.8.1/gnu-10.2.0
+    hdf/5-1.10.6/gnu-10.2.0
+  Unloading useless requirement: geos/3.9.1/gnu-10.2.0 proj.4/8.1.1/gnu-10.2.0
+    sqlite/3.36.0/gnu-10.2.0 python3/3.9-gnu-10.2.0 python/3.9.6-gnu-10.2.0
+    openblas/0.3.13-serial/gnu-10.2.0 graphicsmagick/1.3.21 libtool/2.4.6
+    perl/5.22.0 ucx/1.9.0/gnu-10.2.0 binutils/2.36.1/gnu-10.2.0 numactl/2.0.12
+    pcre2/10.37/gnu-10.2.0 udunits/2.2.28/gnu-10.2.0 gsl/2.7/gnu-10.2.0
+    texlive/2019 texinfo/6.6/gnu-4.9.2 ghostscript/9.19/gnu-4.9.2
+    fftw/3.3.9/gnu-10.2.0 java/1.8.0_92 beta-modules
+
+Unloading gcc-libs/10.2.0 <aL>
+  Unloading dependent: tmux/3.3a plink/1.90b3.40 jq/1.5/gnu-4.9.2
+    protobuf/3.17.3/gnu-10.2.0 pandoc/1.19.2.1 v8/3.15 freetype/2.8.1/gnu-4.9.2
+Loading r/4.2.0-openblas/gnu-10.2.0
+  Loading requirement: beta-modules gcc-libs/10.2.0 compilers/gnu/10.2.0
+    openblas/0.3.13-serial/gnu-10.2.0 java/1.8.0_92 fftw/3.3.9/gnu-10.2.0
+    ghostscript/9.19/gnu-4.9.2 texinfo/6.6/gnu-4.9.2 texlive/2019
+    gsl/2.7/gnu-10.2.0 hdf/5-1.10.6/gnu-10.2.0 udunits/2.2.28/gnu-10.2.0
+    netcdf/4.8.1/gnu-10.2.0 pcre2/10.37/gnu-10.2.0
+Samples: 22 | CpGs: 26,333,203
+
+CpG clusters with >=3 CpGs, and 150bp max gaps: 2,115,627
+Regions with >=100x in every sample: 1,153,631
+Selected: 100009 | median coverage selected 6687 vs all 6687  (close = matching worked)
+Forcing in 132 DMR/DML regions
+
+Variance explained by PC1-5: 14.3, 7, 5.1, 4.8, 4.6%
+PC correlations with traits:
+
+Scale-free fit never reached threshold (expected at n = 22); using WGCNA's tabulated default: power = 8
+
+Modules: 26 | unassigned (grey): 71859 of 100141
+
+--- Module-trait ---
+
+--- DMR: 230 of 100141 network regions contain one (390 features) ---
+  region width: median 290 bp; DMR-containing regions: 326 bp
+
+--- DML: 6 of 100141 network regions contain one (42 features) ---
+  region width: median 290 bp; DMR-containing regions: 450 bp
+
+DMRs falling in a network region: 235 of 390
+`geom_smooth()` using formula = 'y ~ x'
+
+Done. /myriadfs/home/ucbt021/Scratch/2026_porpoisePollution/dataOut/wgcna

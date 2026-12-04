@@ -27,8 +27,8 @@ suppressPackageStartupMessages({
   library(WGCNA); library(ggplot2)
 })
 
-if (Sys.getenv("NSLOTS", "1") > 1){
-    WGCNA::enableWGCNAThreads(nThreads = as.integer(Sys.getenv("NSLOTS", "1")))
+if (as.integer(Sys.getenv("NSLOTS", "1")) > 1){
+  WGCNA::enableWGCNAThreads(nThreads = as.integer(Sys.getenv("NSLOTS", "1")))
 }
 
 options(stringsAsFactors = FALSE)
